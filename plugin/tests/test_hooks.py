@@ -246,6 +246,38 @@ class PostCompact(unittest.TestCase):
         self.assertIn("no-such-manifesto", out["additionalContext"])
 
 
+def registered_hooks():
+    """Return the hook registrations of hooks.json, keyed by event name."""
+    with open(os.path.join(HOOKS, "hooks.json")) as f:
+        return json.load(f)["hooks"]
+
+
+def hook_command(script):
+    """Return the command hooks.json registers to run one hook script from the plugin folder."""
+    return 'bash "${CLAUDE_PLUGIN_ROOT}/hooks/' + script + '"'
+
+
+class HookRegistration(unittest.TestCase):
+    def test_no_post_compact_event_is_registered(self):
+        self.assertNotIn("PostCompact", registered_hooks())
+
+    def test_session_start_runs_session_start_at_startup_and_resume_and_post_compact_after_compaction(self):
+        commands = {entry["matcher"]: [hook["command"] for hook in entry["hooks"]] for entry in registered_hooks()["SessionStart"]}
+        self.assertEqual(commands, {
+            "startup|resume": [hook_command("session-start.sh")],
+            "compact": [hook_command("post-compact.sh")],
+        })
+
+    def test_the_compaction_hook_keeps_its_timeout_and_status_message(self):
+        compact_entry = next(entry for entry in registered_hooks()["SessionStart"] if entry["matcher"] == "compact")
+        self.assertEqual(compact_entry["hooks"], [{
+            "type": "command",
+            "command": hook_command("post-compact.sh"),
+            "timeout": 30,
+            "statusMessage": "Re-binding constitution...",
+        }])
+
+
 class SubagentStart(unittest.TestCase):
     def test_happy_path_emits_subagent_json(self):
         r = run_hook("subagent-start.sh", SUBAGENTS.format(name="first-principles"),

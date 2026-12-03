@@ -12,11 +12,9 @@
             "statusMessage": "Binding constitution..."
           }
         ]
-      }
-    ],
-    "PostCompact": [
+      },
       {
-        "matcher": "*",
+        "matcher": "compact",
         "hooks": [
           {
             "type": "command",
