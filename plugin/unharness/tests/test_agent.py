@@ -127,6 +127,15 @@ def test_an_agent_with_no_file_in_its_keys_folder_gets_a_prompt_that_ends_at_the
     assert run.stdout.endswith("</constitution>\n")
 
 
+def test_an_agent_with_no_file_in_its_keys_folder_takes_nothing_from_the_current_main_pair(login, project):
+    write_session_files(project, login)
+
+    run = unharness(login, "prompt", "--agent", "implementer", cwd=project)
+
+    assert (run.returncode, run.stderr) == (0, "")
+    assert run.stdout.endswith("</constitution>\n")
+
+
 def test_a_stale_agent_file_names_what_changed_and_the_key_to_recompile(login, project):
     write_agent_files(project, login, "implementer")
     write(project / ".manifestos" / "agents" / "implementer" / "commitments.md", f"<stack>\nstale\n</stack>\n\n<commitments>\nOld.\n</commitments>\n")
