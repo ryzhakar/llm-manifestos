@@ -321,6 +321,35 @@ def test_a_subagents_key_without_session_files_warns_with_the_path_and_the_keys_
     assert status == 0
 
 
+def test_a_keys_line_reports_its_first_fail_else_its_first_warn_among_the_four_files(host, project, capsys):
+    write(project, AGENT_CONFIG)
+    write_agent_files(project, host / "login", "implementer")
+    absent, stale = AGENT_PAIRS["implementer"][0], AGENT_PAIRS["implementer"][3]
+    (project.parent.parent / absent).unlink()
+    write(project.parent.parent / stale, f"<stack>\ndry {'0' * 64}\n</stack>\n\nBound.\n")
+
+    _, minified = doctor(capsys, "--config", str(project), "--agent", "implementer", "--minified")
+    _, full = doctor(capsys, "--config", str(project), "--agent", "implementer")
+
+    assert finding(minified, "stack subagents.implementer") == (
+        f"FAIL stack subagents.implementer: {stale} is stale (changed: dry); run {WRITING_SKILL} implementer"
+    )
+    assert finding(full, "stack subagents.implementer") == (
+        f"WARN stack subagents.implementer: {absent} is missing; run {WRITING_SKILL} implementer"
+    )
+
+
+def test_a_keys_line_reports_the_first_of_its_warns_in_file_order_whether_the_file_is_absent_or_faulty(host, project, capsys):
+    write(project, AGENT_CONFIG)
+    write(project.parent.parent / AGENT_PAIRS["implementer"][0], "no block\n")
+
+    _, lines = doctor(capsys, "--config", str(project))
+
+    assert finding(lines, "stack subagents.implementer") == (
+        f"WARN stack subagents.implementer: {AGENT_PAIRS['implementer'][0]} has no <stack> block; run {WRITING_SKILL} implementer"
+    )
+
+
 def test_a_stale_minified_agent_file_is_the_problem_when_the_full_pair_is_current(host, project, capsys):
     write(project, AGENT_CONFIG)
     write_agent_files(project, host / "login", "implementer", count=2)
@@ -408,8 +437,10 @@ def test_a_type_that_matches_no_key_in_a_config_without_subagents_fails_with_key
     assert finding(lines, "agent match") == "FAIL agent match: reviewer matches no subagents key and the config has no other:; keys: none"
 
 
-def test_a_problem_in_the_matched_keys_files_fails_while_the_other_keys_only_warn(host, project, capsys):
+def test_a_faulty_file_of_the_matched_key_fails_while_the_other_keys_only_warn(host, project, capsys):
     write(project, AGENT_CONFIG)
+    write(project.parent.parent / AGENT_PAIRS["implementer"][0], "no block\n")
+    write(project.parent.parent / AGENT_PAIRS["other"][0], "no block\n")
 
     _, lines = doctor(capsys, "--config", str(project), "--agent", "implementer")
 
@@ -427,6 +458,8 @@ def test_a_problem_in_the_matched_keys_elements_fails(host, project, capsys):
 
 def test_a_fall_through_type_fails_the_other_keys_problems(host, project, capsys):
     write(project, AGENT_CONFIG)
+    write(project.parent.parent / AGENT_PAIRS["implementer"][0], "no block\n")
+    write(project.parent.parent / AGENT_PAIRS["other"][0], "no block\n")
 
     _, lines = doctor(capsys, "--config", str(project), "--agent", "reviewer")
 
@@ -437,6 +470,7 @@ def test_a_fall_through_type_fails_the_other_keys_problems(host, project, capsys
 def test_the_matched_keys_minified_pair_fails_only_under_the_minified_flag(host, project, capsys):
     write(project, AGENT_CONFIG)
     write_agent_files(project, host / "login", "implementer", count=2)
+    write(project.parent.parent / AGENT_PAIRS["implementer"][2], "no block\n")
 
     _, plain = doctor(capsys, "--config", str(project), "--agent", "implementer")
     _, minified = doctor(capsys, "--config", str(project), "--agent", "implementer", "--minified")

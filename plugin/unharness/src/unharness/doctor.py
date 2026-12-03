@@ -233,19 +233,24 @@ def _subagent_findings(config: Config, login: Path, modes: Modes, matched: str |
 
 
 def _subagent_finding(key: str, elements: list[Element], config: Config, login: Path, modes: Modes, is_matched: bool) -> Finding:
-    """Report the first problem in the key's elements, its empty list, and its four files, else that all is current."""
+    """Report the first problem in the key's elements or their empty list, else the first FAIL among its four files, else their first WARN, else that all is current."""
     name = f"stack subagents.{key}"
     outcomes = [_resolve_element(element, config, login) for element in elements]
     problem = _elements_problem(outcomes, empty_key_message(key))
     if problem:
         return Finding(Status.FAIL if is_matched else Status.WARN, name, problem)
     documents = [document for _, document in outcomes]
+    file_problems = []
     for pair in (FULL_FILES, MINIFIED_FILES):
         files = agent_files(pair, key)
         for path in files.paths:
-            problem = session_file_problem(path, read_if_present(config.directory / path), documents, files.fix_command)
+            text = read_if_present(config.directory / path)
+            problem = session_file_problem(path, text, documents, files.fix_command)
             if problem:
-                return Finding(Status.FAIL if is_matched and pair == _loaded_pair(modes) else Status.WARN, name, problem)
+                status = _session_problem_status(text, loaded=is_matched and pair == _loaded_pair(modes))
+                file_problems.append(Finding(status, name, problem))
+    if file_problems:
+        return next((finding for finding in file_problems if finding.status is Status.FAIL), file_problems[0])
     return Finding(Status.OK, name, f"{len(documents)} elements resolved; session files current")
 
 
@@ -474,7 +479,12 @@ def _session_finding(name: str, fix_command: str, directory: Path, documents: li
     problem = session_file_problem(name, text, documents, fix_command)
     if problem is None:
         return Finding(Status.OK, name, "current")
-    return Finding(Status.FAIL if loaded and text is not None else Status.WARN, name, problem)
+    return Finding(_session_problem_status(text, loaded), name, problem)
+
+
+def _session_problem_status(text: str | None, loaded: bool) -> Status:
+    """Say how serious a session file's problem is: a FAIL for a faulty file the prompt would load, else a WARN, an absent file included."""
+    return Status.FAIL if loaded and text is not None else Status.WARN
 
 
 def _is_plugin_skill(element: Element) -> bool:
