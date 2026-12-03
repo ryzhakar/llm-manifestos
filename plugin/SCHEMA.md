@@ -147,7 +147,7 @@ The login folder is `$CLAUDE_CONFIG_DIR`, else `~/.claude`. Versions compare by 
 
 ## Errors
 
-Every error is one line, except the old-layout error, which holds one line per command. `unharness` prints `unharness: <message>` on stderr and exits 1. When `config.py --json` exits 1, or a config, parse, or resolve error otherwise stops a hook, SessionStart, PostCompact, and SubagentStart each print the whole message on stderr, then one line on stdout in the hook's own output form, plain text for SessionStart and `hookSpecificOutput.additionalContext` for the other two, and exit 0. The line enters the session's context:
+Every error is one line, except the old-layout error, which holds one line per command. `unharness` prints `unharness: <message>` on stderr and exits 1. When `config.py --json` exits 1, or a config, parse, or resolve error otherwise stops a hook, the SessionStart hook at startup and resume, the SessionStart hook after compaction, and SubagentStart each print the whole message on stderr, then one line on stdout in the hook's own output form, plain text for the first and `hookSpecificOutput.additionalContext` for the other two, and exit 0. The line enters the session's context:
 
     No manifesto bound: <the message's first line>; run unharness doctor for the fix.
 
@@ -181,7 +181,8 @@ In a line, `<agent>` stands for `you` or `subagents.<key>`, and `<list>` for an 
 | `key 'K' holds a block scalar; block scalars are not supported; write the value on one line`, `the line 'L' holds a block scalar; ...` | a value that is `>` or `|` with an optional `-` or `+` and digit, as a mapping value or a list item, in the config or in manifesto frontmatter |
 | `subagents key 'K' cannot name a folder` | a `subagents:` key that holds `/` or is `.` or `..` |
 | `the stack is empty` | `unharness prompt`, or `stack` with no slug, and no element in `you` |
-| `<file> is missing`, `<file> is stale (...)`, `<file> has no <stack> block` | a session file of `unharness prompt`, the min pair under `--minified`; each names the file by its path under the project folder and ends `run /compile-commitments`, or `run /compile-commitments <key>` for `.manifestos/agents/<key>/` under `--agent` |
+| `<file> is stale (...)`, `<file> has no <stack> block` | a session file of `unharness prompt` that is stale or holds no `<stack>` block, the min pair under `--minified`; each names the file by its path under the project folder and ends `run /compile-commitments`, or `run /compile-commitments <key>` for `.manifestos/agents/<key>/` under `--agent` |
+| `<file> is missing; run /compile-commitments`, `<file> is missing; run /compile-commitments <key>` | not an error: the detail of doctor's WARN for an absent session file, which stops nothing |
 | `<type> matches no subagents key and the config has no other:; keys: <key>, <key>` | `--agent` with a type no key matches and no `other:`; `keys: none` when the config has no subagents |
 | `subagents.<key> is empty` | the matched `subagents:` key holds no element |
 | `<type> matches no subagents key; using other:, the default stack` | not an error: the one line `--agent` prints on stderr when the type lands on `other:` by the last step |
@@ -210,7 +211,7 @@ Block mappings and lists of string scalars, indented with spaces. A list must be
 
 | Key | Meaning |
 |-----|---------|
-| `you:` | Orchestrator constitution. Injected by SessionStart and PostCompact hooks as natural language prose. |
+| `you:` | Orchestrator constitution. Injected as natural language prose by the SessionStart hooks at startup, at resume, and after compaction. |
 | `subagents:` | Mapping of agent-type keys. Each key holds the agent for that agent type: a list of elements, or a mapping with `stack:` and `blocks:`. |
 | `other:` (under `subagents:`) | The default stack: the key for agents matching no specific key. |
 
@@ -220,7 +221,7 @@ Block mappings and lists of string scalars, indented with spaces. A list must be
 
 Every hook reads an agent's stack alone, through `config.py --json`, and ignores its blocks: a subagent that SubagentStart binds gets its binding and its stack, never its blocks. Since a malformed block still stops the load, each binding hook prints its `No manifesto bound` line until the owner fixes the block.
 
-### SessionStart / PostCompact
+### SessionStart
 
 Read the config through `config.py --json`, render `you:` elements as natural language prose, one sentence per element: `"<name>" governs your <purpose>` or `"<name>" is part of your constitution`, then `— <where>`. The where depends on the element's source:
 
@@ -261,7 +262,7 @@ Output accumulates in conversation history (platform behavior) — this is inten
 
 ### Standing down under unharness
 
-When `UNHARNESS` is set and not `0`, SessionStart, PostCompact, and UserPromptSubmit each print nothing and exit 0, because the compiled system prompt already carries the binding. SubagentStart runs as in a plain session, since a subagent's prompt is not the compiled prompt.
+When `UNHARNESS` is set and not `0`, both SessionStart hooks and UserPromptSubmit each print nothing and exit 0, because the compiled system prompt already carries the binding. SubagentStart runs as in a plain session, since a subagent's prompt is not the compiled prompt.
 
 ### Launch switches
 
@@ -274,7 +275,7 @@ Composable parts live in `hooks/templates/parts/`:
 | File | Used by |
 |------|---------|
 | `preamble-session.txt` | SessionStart |
-| `preamble-compact.txt` | PostCompact |
+| `preamble-compact.txt` | SessionStart after compaction |
 | `preamble-subagent.txt` | SubagentStart |
 | `binding-core.txt` | All three hooks (shared) |
 
