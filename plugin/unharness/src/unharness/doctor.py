@@ -247,7 +247,7 @@ def _subagent_finding(key: str, elements: list[Element], config: Config, login: 
             text = read_if_present(config.directory / path)
             problem = session_file_problem(path, text, documents, files.fix_command)
             if problem:
-                status = _session_problem_status(text, loaded=is_matched and pair == _loaded_pair(modes))
+                status = _session_problem_status(absent=text is None, loaded=is_matched and pair == _loaded_pair(modes))
                 file_problems.append(Finding(status, name, problem))
     if file_problems:
         return next((finding for finding in file_problems if finding.status is Status.FAIL), file_problems[0])
@@ -479,12 +479,12 @@ def _session_finding(name: str, fix_command: str, directory: Path, documents: li
     problem = session_file_problem(name, text, documents, fix_command)
     if problem is None:
         return Finding(Status.OK, name, "current")
-    return Finding(_session_problem_status(text, loaded), name, problem)
+    return Finding(_session_problem_status(absent=text is None, loaded=loaded), name, problem)
 
 
-def _session_problem_status(text: str | None, loaded: bool) -> Status:
+def _session_problem_status(*, absent: bool, loaded: bool) -> Status:
     """Say how serious a session file's problem is: a FAIL for a faulty file the prompt would load, else a WARN, an absent file included."""
-    return Status.FAIL if loaded and text is not None else Status.WARN
+    return Status.FAIL if loaded and not absent else Status.WARN
 
 
 def _is_plugin_skill(element: Element) -> bool:
