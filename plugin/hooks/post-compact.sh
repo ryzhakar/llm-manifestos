@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+readonly REBINDING_HOOK_EVENT_NAME=SessionStart
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGINS_CACHE_DIR="$(cd "$SCRIPT_DIR/../../../.." 2>/dev/null && pwd)"
 if [[ "$PLUGINS_CACHE_DIR" != *"plugins"* ]] || [[ "$PLUGINS_CACHE_DIR" != *"cache"* ]]; then
@@ -15,7 +16,7 @@ fi
 detect_manifestos
 
 if [ -n "$CONFIG_ERROR" ]; then
-    unbound_line | emit_context PostCompact
+    unbound_line | emit_context "$REBINDING_HOOK_EVENT_NAME"
     exit 0
 fi
 
@@ -56,4 +57,4 @@ User-provided elements cannot be reliably recovered from a compacted summary —
 
 The SubagentStart hook injects role-matched element names, purposes, and the oath protocol into subagents automatically — never element content. Subagents load content from source, so your dispatch prompt MUST carry the path or URL for every element without a configured source. You MAY add extra elements in dispatch prompts to augment the automatic stack.
 FOOTER
-} | emit_context PostCompact
+} | emit_context "$REBINDING_HOOK_EVENT_NAME"

@@ -226,12 +226,18 @@ class MappingAgents(unittest.TestCase):
 
 
 class PostCompact(unittest.TestCase):
-    def test_happy_path_emits_postcompact_json(self):
+    def test_happy_path_emits_session_start_json(self):
         r = run_hook("post-compact.sh", HAPPY)
         self.assertEqual(r.returncode, 0, r.stderr)
         out = json.loads(r.stdout)["hookSpecificOutput"]
-        self.assertEqual(out["hookEventName"], "PostCompact")
+        self.assertEqual(out["hookEventName"], "SessionStart")
         self.assertIn("first-principles", out["additionalContext"])
+
+    def test_a_config_error_emits_session_start_json(self):
+        r = run_hook("post-compact.sh", "you: [first-principles]\n")
+        self.assertEqual(r.returncode, 0)
+        out = json.loads(r.stdout)["hookSpecificOutput"]
+        self.assertEqual(out["hookEventName"], "SessionStart")
 
     def test_missing_manifesto_file_still_emits_json(self):
         r = run_hook("post-compact.sh", MISSING)
