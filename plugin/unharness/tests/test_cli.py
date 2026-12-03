@@ -194,6 +194,15 @@ def test_an_absent_minified_file_leaves_its_part_out_and_the_other_minified_file
     assert "I must" not in run.stdout
 
 
+def test_the_minified_flag_takes_nothing_from_the_current_full_pair_in_place_of_an_absent_minified_pair(login, project):
+    write_session_files(project, login)
+
+    run = unharness(login, "prompt", "--minified", cwd=project)
+
+    assert (run.returncode, run.stderr) == (0, "")
+    assert run.stdout.endswith("</constitution>\n")
+
+
 def test_a_minified_file_made_for_another_stack_is_stale_though_the_full_pair_is_current(login, project):
     write_session_files(project, login)
     write_minified_files(project, login)
