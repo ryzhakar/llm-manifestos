@@ -48,10 +48,11 @@ def compile_prompt(
     documents: list[Document], preamble: str, interplay: str | None, commitments: str | None,
     constitution: Sequence[Document] | None = None, files: SessionFiles = FULL_FILES, agent_blocks: Sequence[Document] = (),
 ) -> str:
-    """Return the system prompt: preamble, the agent's blocks, constitution, interplay, commitments; stop if a session file is stale."""
+    """Return the system prompt: preamble, the agent's blocks, constitution, interplay, commitments; leave out an absent session file and stop if a present one is faulty."""
     session_files = [
-        _current_body(files.interplay, interplay, documents, files.fix_command),
-        _current_body(files.commitments, commitments, documents, files.fix_command),
+        _current_body(name, text, documents, files.fix_command)
+        for name, text in ((files.interplay, interplay), (files.commitments, commitments))
+        if text is not None
     ]
     return "\n\n".join([
         harness_block(preamble),
@@ -95,10 +96,8 @@ def _tagged(block: Document) -> str:
     return f"<{block.name}{governs}>\n{block.text}\n</{block.name}>"
 
 
-def _current_body(file_name: str, text: str | None, documents: list[Document], fix_command: str) -> str:
-    """Return the session file without its stack block, or stop if the file is missing or stale."""
-    if text is None:
-        raise UnharnessError(f"{file_name} is missing; run {fix_command}")
+def _current_body(file_name: str, text: str, documents: list[Document], fix_command: str) -> str:
+    """Return the session file without its stack block, or stop if it has no stack block or is stale."""
     recorded = STACK_BLOCK.match(text)
     if not recorded:
         raise UnharnessError(f"{file_name} has no <stack> block; run {fix_command}")
@@ -127,7 +126,9 @@ def session_file_diff(file_name: str, text: str | None, documents: list[Document
 
 
 def session_file_problem(file_name: str, text: str | None, documents: list[Document], fix_command: str) -> str | None:
-    """Return why the session file would stop the prompt, None when it is current."""
+    """Return why the session file is not current, None when it is."""
+    if text is None:
+        return f"{file_name} is missing; run {fix_command}"
     try:
         _current_body(file_name, text, documents, fix_command)
     except UnharnessError as error:

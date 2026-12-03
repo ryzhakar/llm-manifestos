@@ -6,22 +6,23 @@ from unharness.resolve import Document
 DRY = Document("dry", "one home", "DRY TEXT", "a" * 64)
 KISS = Document("kiss", None, "KISS TEXT\nsecond line", "b" * 64)
 STACK = f"<stack>\ndry {'a' * 64} one home\nkiss {'b' * 64}\n</stack>"
-INTERPLAY = f"{STACK}\n\n<interplay>\nThe elements agree.\n</interplay>\n"
-COMMITMENTS = f"{STACK}\n\n<commitments>\nI must, and I will.\n</commitments>\n"
+INTERPLAY_BODY = "<interplay>\nThe elements agree.\n</interplay>"
+COMMITMENTS_BODY = "<commitments>\nI must, and I will.\n</commitments>"
+INTERPLAY = f"{STACK}\n\n{INTERPLAY_BODY}\n"
+COMMITMENTS = f"{STACK}\n\n{COMMITMENTS_BODY}\n"
+PREAMBLE_AND_CONSTITUTION = (
+    "<harness>\nPREAMBLE\n</harness>\n\n"
+    "<constitution>\n"
+    '<dry governs="one home">\nDRY TEXT\n</dry>\n'
+    "<kiss>\nKISS TEXT\nsecond line\n</kiss>\n"
+    "</constitution>"
+)
 
 
 def test_the_prompt_is_the_preamble_the_constitution_and_the_two_session_files_without_their_stack_blocks():
     prompt = compile_prompt([DRY, KISS], "PREAMBLE", INTERPLAY, COMMITMENTS)
 
-    assert prompt == (
-        "<harness>\nPREAMBLE\n</harness>\n\n"
-        "<constitution>\n"
-        '<dry governs="one home">\nDRY TEXT\n</dry>\n'
-        "<kiss>\nKISS TEXT\nsecond line\n</kiss>\n"
-        "</constitution>\n\n"
-        "<interplay>\nThe elements agree.\n</interplay>\n\n"
-        "<commitments>\nI must, and I will.\n</commitments>"
-    )
+    assert prompt == f"{PREAMBLE_AND_CONSTITUTION}\n\n{INTERPLAY_BODY}\n\n{COMMITMENTS_BODY}"
 
 
 def test_the_stack_view_is_the_stack_block_with_one_sha256_line_per_element_then_the_constitution():
@@ -36,9 +37,9 @@ def stopped_by(interplay, commitments, documents=(DRY, KISS)) -> str:
     return str(failure.value)
 
 
-def test_a_missing_session_file_stops_the_prompt_and_names_the_skill_that_writes_it():
-    assert stopped_by(INTERPLAY, None) == ".manifestos/commitments.md is missing; run /compile-commitments"
-    assert stopped_by(None, None) == ".manifestos/interplay.md is missing; run /compile-commitments"
+def test_an_absent_session_file_leaves_its_part_out_and_two_absent_ones_end_the_prompt_at_the_constitution():
+    assert compile_prompt([DRY, KISS], "PREAMBLE", None, COMMITMENTS) == f"{PREAMBLE_AND_CONSTITUTION}\n\n{COMMITMENTS_BODY}"
+    assert compile_prompt([DRY, KISS], "PREAMBLE", None, None) == PREAMBLE_AND_CONSTITUTION
 
 
 def test_a_session_file_written_for_another_stack_names_each_changed_element():

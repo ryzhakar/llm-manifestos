@@ -120,10 +120,11 @@ def test_an_empty_matched_list_stops_the_verb(login, project, verb):
     assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: subagents.empty is empty\n")
 
 
-def test_a_missing_agent_file_names_its_path_and_the_compile_command_with_the_key(login, project):
+def test_an_agent_with_no_file_in_its_keys_folder_gets_a_prompt_that_ends_at_the_constitution(login, project):
     run = unharness(login, "prompt", "--agent", "implementer", cwd=project)
 
-    assert run.stderr == "unharness: .manifestos/agents/implementer/interplay.md is missing; run /compile-commitments implementer\n"
+    assert (run.returncode, run.stderr) == (0, "")
+    assert run.stdout.endswith("</constitution>\n")
 
 
 def test_a_stale_agent_file_names_what_changed_and_the_key_to_recompile(login, project):
