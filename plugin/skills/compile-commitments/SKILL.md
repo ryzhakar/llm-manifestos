@@ -80,7 +80,7 @@ After writing each file, report its path; never print its content to the convers
 </report-the-files>
 
 <confirm-the-compile>
-Run `${CLAUDE_PLUGIN_ROOT}/bin/unharness prompt --config <path> > /dev/null` and `${CLAUDE_PLUGIN_ROOT}/bin/unharness prompt --minified --config <path> > /dev/null`, adding `--agent <key>` to both with `<key>`; never report the files as done without both runs.
+Run `${CLAUDE_PLUGIN_ROOT}/bin/unharness prompt --config <path> > /dev/null` and `${CLAUDE_PLUGIN_ROOT}/bin/unharness prompt --minified --config <path> > /dev/null`, adding `--agent <key>` to both with `<key>`, and list the target folder, since `prompt` exits 0 with a file absent; never report the files as done without both runs and all four files in the listing.
 
 Report the exit code of each run; never report a pass on a code other than 0.
 
