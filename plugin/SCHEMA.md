@@ -181,8 +181,8 @@ In a line, `<agent>` stands for `you` or `subagents.<key>`, and `<list>` for an 
 | `key 'K' holds a block scalar; block scalars are not supported; write the value on one line`, `the line 'L' holds a block scalar; ...` | a value that is `>` or `|` with an optional `-` or `+` and digit, as a mapping value or a list item, in the config or in manifesto frontmatter |
 | `subagents key 'K' cannot name a folder` | a `subagents:` key that holds `/` or is `.` or `..` |
 | `the stack is empty` | `unharness prompt`, or `stack` with no slug, and no element in `you` |
-| `<file> is stale (...)`, `<file> has no <stack> block` | a session file of `unharness prompt` that is stale or holds no `<stack>` block, the min pair under `--minified`; each names the file by its path under the project folder and ends `run /compile-commitments`, or `run /compile-commitments <key>` for `.manifestos/agents/<key>/` under `--agent` |
-| `<file> is missing; run /compile-commitments`, `<file> is missing; run /compile-commitments <key>` | not an error: the detail of doctor's WARN for an absent session file, which stops nothing |
+| `<file> is stale (...)`, `<file> has no <stack> block` | a session file of `unharness prompt`, the min pair under `--minified`, that is stale or holds no `<stack>` block; each names the file by its path under the project folder and ends `run /compile-commitments`, or `run /compile-commitments <key>` for `.manifestos/agents/<key>/` under `--agent` |
+| `<file> is missing; run /compile-commitments`, `<file> is missing; run /compile-commitments <key>` | not an error: the detail of doctor's WARN for an absent session file; the WARN stops nothing |
 | `<type> matches no subagents key and the config has no other:; keys: <key>, <key>` | `--agent` with a type no key matches and no `other:`; `keys: none` when the config has no subagents |
 | `subagents.<key> is empty` | the matched `subagents:` key holds no element |
 | `<type> matches no subagents key; using other:, the default stack` | not an error: the one line `--agent` prints on stderr when the type lands on `other:` by the last step |
