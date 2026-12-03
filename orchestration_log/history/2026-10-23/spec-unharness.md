@@ -798,3 +798,99 @@ The list below gives each change to the starting text, with its cause:
 13. `.manifestos/blocks/` is a convention that the README names; no reader looks there on its own.
 14. A file the resolvers cannot read stops with one line naming its place and path, for an element's file as for a block's, since one reader serves both; the rejected alternative fixed block files alone and left `file` elements to crash through the same reader (queue 94).
 15. Only a null reads as empty, for `subagents:` as for `you:`, `stack:`, and `blocks:`; a quoted empty value refuses (queue 94).
+
+# 4.3.0: compiled parts opt-in; re-binding after compaction
+
+The owner ordered on 2026-12-03: "commitments and other compiled parts are opt-in: prompt compiles great, warning for uncompiled commitments and such in doctor." Entries 99-104 of `queue-long-run.md` bind this part, which cites them as queue N. A compiled file is one of the session files that `/compile-commitments` writes: the main pair, `.manifestos/interplay.md` and `.manifestos/commitments.md`; the min pair, `interplay.min.md` and `commitments.min.md` beside them; and a key's pairs, the same four names under `.manifestos/agents/<key>/`. The loaded pair is the pair `prompt` reads under its flags, as in 4.2.0: the main pair by default, the min pair under `--minified`, and under `--agent TYPE` the matched key's full or min pair. An absent file does not exist. A faulty file exists but either holds no `<stack>` block or is stale, its `<stack>` lines differing from the current stack's. In each message below, `<file>` is the file's path under the project folder, and `<command>` is `/compile-commitments` for a main file and `/compile-commitments <key>` for a key's file. Package and plugin read 4.3.0.
+
+## `prompt` (queue 99, 100)
+
+R1. `prompt` leaves out each absent file of the loaded pair, writes nothing to stderr for it, and exits 0. The remaining parts keep their order, one blank line apart. With both files absent, the prompt ends at `</constitution>`. The rule holds for the main pair, the min pair, and a key's pairs.
+
+R2. No other pair stands in for an absent file. Under `--minified`, an absent `interplay.min.md` leaves its part out though `interplay.md` is current; under `--agent`, an absent file of the key leaves its part out though the main pair holds a current file of the same name.
+
+R3. A current file enters as in 4.2.0: `prompt` strips the file's body, the text after its `<stack>` block, and prints the body after `</constitution>`, the interplay before the commitments. With one file absent and the other current, the prompt carries the current file's body alone.
+
+R4. A stale file stops `prompt` as in 4.2.0. Stderr holds `unharness: <file> is stale (changed: <name>, ...); run <command>`, or `(reordered)` in place of `(changed: ...)` when the lines differ in order alone; stdout holds nothing; the exit status is 1.
+
+R5. A file without a `<stack>` block stops `prompt` as in 4.2.0, with `unharness: <file> has no <stack> block; run <command>` on stderr, nothing on stdout, and exit status 1.
+
+R6. `prompt` checks the interplay file before the commitments file, passes an absent one, and stops at the first faulty one. An absent interplay file beside a stale commitments file therefore stops `prompt` with the commitments file's message.
+
+## `stack --diff` (queue 102)
+
+R7. `stack --diff` compares the four files of `you:`, or of the key that `--agent` matches, and prints no line for an absent file. It prints the 4.2.0 unified diff for a stale file and `<file>: no <stack> block` for a file without the block. It exits 1 when it prints a line and 0 otherwise; with all four files absent, it prints nothing and exits 0.
+
+## Doctor (queue 100, 101)
+
+R8. Each of the four main file lines reports an absent file as `WARN <file>: <file> is missing; run /compile-commitments`, whatever the flags, `--minified` and `--agent` included.
+
+R9. A faulty main file's line FAILs when `prompt` would load the file, that is, without `--agent` and in the pair that `--minified` selects, and WARNs otherwise; the line's detail is the R4 or R5 message without `unharness: `. A current file's line reads `OK <file>: current`. Both rules hold as in 4.2.0.
+
+R10. Once a key's elements resolve, its `stack subagents.<key>` line checks the key's files in the order `interplay.md`, `commitments.md`, `interplay.min.md`, `commitments.min.md`. An absent file is a WARN whose detail reads `<file> is missing; run /compile-commitments <key>`. A faulty file is a FAIL when `--agent` matches the key and the file belongs to the pair that `--minified` selects, and a WARN otherwise; the faulty file's detail is the R4 or R5 message without `unharness: `. The line reports the first FAIL, else the first WARN, else `OK stack subagents.<key>: <n> elements resolved; session files current`. For the key `implementer`, with `interplay.md` absent, `commitments.min.md` stale by `dry`, and the other two files current, doctor prints:
+
+    unharness doctor --agent implementer --minified
+    FAIL stack subagents.implementer: .manifestos/agents/implementer/commitments.min.md is stale (changed: dry); run /compile-commitments implementer
+
+    unharness doctor --agent implementer
+    WARN stack subagents.implementer: .manifestos/agents/implementer/interplay.md is missing; run /compile-commitments implementer
+
+In 4.2.0 the first command printed the second line, a WARN, though `prompt --agent implementer --minified` stopped on that key.
+
+R11. Doctor's exit status ignores absent compiled files: a project whose other checks pass exits 0 though every compiled file is absent.
+
+R12. `prompt size` counts the body of each present file and nothing for an absent one, as in 4.2.0. With every compiled file absent, the line's full and shortest counts equal the word counts of `prompt` and of `prompt --stack-digests --overlap --minified`.
+
+## Re-binding after compaction (queue 104)
+
+Claude Code rejects the JSON that `post-compact.sh` prints, since that JSON names `PostCompact` as its `hookEventName`: the runtime audit of 2026-10-11 logged the rejection at 2.1.296, and queue 104 records it again at 2.1.330. No re-binding has therefore reached a main session after compaction. Queue 104 records that a SessionStart hook with the matcher `compact` runs after every compaction and that Claude Code accepts that hook's output.
+
+R13. `hooks/hooks.json` holds no `PostCompact` key. Its `SessionStart` list holds two entries: the 4.2.0 entry, whose matcher `startup|resume` runs `session-start.sh`, and a new entry, whose matcher `compact` runs `bash "${CLAUDE_PLUGIN_ROOT}/hooks/post-compact.sh"` with `timeout` 30 and `statusMessage` `Re-binding constitution...`, as the PostCompact entry had.
+
+R14. `post-compact.sh` prints one JSON line whose `hookSpecificOutput.hookEventName` reads `SessionStart`, for a bound config and for a config error alike. Its `additionalContext`, its silence without a config, and its silence under `UNHARNESS` stay as in 4.2.0.
+
+## Version (queue 103)
+
+R15. The version reads 4.3.0 in `plugin/unharness/pyproject.toml`, `plugin/.claude-plugin/plugin.json`, the `manifesto` entry of `.claude-plugin/marketplace.json`, and the `unharness` entry of `plugin/unharness/uv.lock`. Every `v4.2.0` reads `v4.3.0`: once in the `Documentation` URL of `pyproject.toml`, line 22; once in `plugin/README.md`, line 196; and six times in `plugin/unharness/README.md`, twice on line 10, once each on lines 12 and 16, and twice on line 27.
+
+## Docs
+
+Each entry gives the place, the sentence as it stands, and the meaning its replacement must carry. Every other sentence of the five docs stays, `plugin/README.md:156` among them, since the script keeps the name `post-compact.sh` (decision 4); `README.md` holds no sentence to replace.
+
+- `plugin/README.md:61`: "The system prompt carries the stack, its interplay, and its commitments; since the prompt is not part of the conversation, compaction cannot erase the binding, and one captured compaction left the prompt unchanged." Replacement: the prompt carries the stack and carries its interplay and commitments only once they are compiled.
+- `plugin/README.md:66`: "`interplay.md` and `commitments.md`, written by `/compile-commitments`, each opening with a `<stack>` block that lists every element with its sha256." Replacement: the main pair is optional, as `preamble.md` is.
+- `plugin/README.md:67`: "`interplay.min.md` and `commitments.min.md`, the min pair, which `/compile-commitments` writes in the same run, each opening with the same `<stack>` block and holding in its body, the text after that block, at most a third of the words of its full counterpart's body." Replacement: the min pair is optional.
+- `plugin/README.md:68`: "`agents/<key>/`, one folder per `subagents:` key, holding the same four files for that key's stack, written by `/compile-commitments <key>`." Replacement: the folder and its four files are optional.
+- `plugin/README.md:82`: "`unharness prompt [--config PATH] [--agent TYPE] [--digests] [--stack-digests] [--overlap] [--minified]` prints the compiled prompt; it stops when the interplay or commitments file is missing or its `<stack>` block differs from the current stack." Replacement: `prompt` leaves out an absent file without a note and stops when a present file holds no `<stack>` block or a block that differs from the current stack. The next sentence, on the min pair, stays.
+- `plugin/README.md:95`: "`--diff` prints, for each of the four session files that is stale, the zero-context unified diff of its recorded `<stack>` lines against the current ones, `<path>: missing` for a missing file, and `<path>: no <stack> block` for a file without one; it exits 0 when every file is current and 1 otherwise." Replacement: `--diff` prints nothing for an absent file and exits 0 when every present file is current.
+- `plugin/README.md:104`: "Run it once after each change to the stack; `unharness prompt` stops until the full pair matches, and under `--minified` until the min pair matches." Replacement: compiling is optional; once a project holds compiled files, the owner runs the skill after each change to the stack, since `prompt` stops while a present file is stale.
+- `plugin/README.md:139`: "A problem with an artifact that `prompt` would load under the given flags is a FAIL; the same problem with an artifact it would not load is a WARN." Replacement: the rule holds with one exception, an absent compiled file, which is a WARN under every flag.
+- `plugin/README.md:139`: "Then one `stack subagents.<key>` line per key, in config order, gives the first problem among the key's elements, its empty list, and its four files in `.manifestos/agents/<key>/`, a FAIL for the matched key when `prompt --agent` would load the problem and a WARN otherwise." Replacement: the line gives the first problem among the elements and the empty list, else the first FAIL among the four files, else their first WARN, and an absent file is a WARN.
+- `plugin/README.md:148`: "FAIL .manifestos/interplay.md: .manifestos/interplay.md is missing; run /compile-commitments" Replacement: the excerpt line opens with `WARN`.
+- `plugin/unharness/README.md:16`: "`--agent TYPE` compiles the stack of the `subagents:` key that TYPE matches, from the session files in `.manifestos/agents/<key>/`." Replacement: `--agent` compiles the matched key's stack with those of its session files that exist.
+- `plugin/unharness/README.md:19`: "`--agent TYPE` adds an `agent match` line and makes the matched key's problems FAIL where the other keys' only WARN." Replacement: an absent compiled file is a WARN for the matched key too.
+- `plugin/SCHEMA.md:150`: "When `config.py --json` exits 1, or a config, parse, or resolve error otherwise stops a hook, SessionStart, PostCompact, and SubagentStart each print the whole message on stderr, then one line on stdout in the hook's own output form, plain text for SessionStart and `hookSpecificOutput.additionalContext` for the other two, and exit 0." Replacement: the three hooks are the SessionStart hook at startup and resume, which prints plain text, and the SessionStart hook after compaction and SubagentStart, which print `hookSpecificOutput.additionalContext`.
+- `plugin/SCHEMA.md:184`: "| `<file> is missing`, `<file> is stale (...)`, `<file> has no <stack> block` | a session file of `unharness prompt`, the min pair under `--minified`; each names the file by its path under the project folder and ends `run /compile-commitments`, or `run /compile-commitments <key>` for `.manifestos/agents/<key>/` under `--agent` |" Replacement: the row's cause covers the stale and block messages alone; `<file> is missing` becomes doctor's WARN detail for an absent file and stops nothing.
+- `plugin/SCHEMA.md:213`: "Injected by SessionStart and PostCompact hooks as natural language prose." Replacement: the SessionStart hooks inject it at startup, at resume, and after compaction.
+- `plugin/SCHEMA.md:223`: "### SessionStart / PostCompact" Replacement: the heading names SessionStart alone; the section covers both its hooks.
+- `plugin/SCHEMA.md:264`: "When `UNHARNESS` is set and not `0`, SessionStart, PostCompact, and UserPromptSubmit each print nothing and exit 0, because the compiled system prompt already carries the binding." Replacement: both SessionStart hooks and UserPromptSubmit stand down.
+- `plugin/SCHEMA.md:277`: "| `preamble-compact.txt` | PostCompact |" Replacement: SessionStart after compaction uses the file.
+- `plugin/skills/compile-commitments/SKILL.md:83`: "Run `${CLAUDE_PLUGIN_ROOT}/bin/unharness prompt --config <path> > /dev/null` and `${CLAUDE_PLUGIN_ROOT}/bin/unharness prompt --minified --config <path> > /dev/null`, adding `--agent <key>` to both with `<key>`; never report the files as done without both runs." Replacement: since `prompt` exits 0 with a file absent, the confirmation must also show that each of the four files exists.
+
+## Tests
+
+- `plugin/unharness/tests/test_compile.py`: the test at line 39 expects an absent file to stop the prompt; that test changes to R1, one absent file leaving its part out and two ending the prompt at `</constitution>`. New tests: R3, a current interplay file beside an absent commitments file; R6, an absent interplay file beside a stale commitments file. The stale and block tests stay for R4 and R5.
+- `plugin/unharness/tests/test_cli.py`: the test at line 74 takes a stale file as its one-line failure in place of an absent one. The test at line 176 changes to R1 under `--minified`: exit 0, empty stderr, and the `interplay.min.md` body alone. New tests: R1, `prompt` with no compiled file exits 0 with empty stderr and stdout ending `</constitution>\n`; R2, `prompt --minified` with the main pair current and the min pair absent carries neither pair's body.
+- `plugin/unharness/tests/test_agent.py`: the test at line 123 changes to R1: `prompt --agent implementer` with no file in the key's folder exits 0 with empty stderr. New test: R2, the same run with the main pair current carries no session file's body.
+- `plugin/unharness/tests/test_diff.py`: the test at line 74 expects the block line alone and exit 1, and the test at line 86 expects exit 0 and empty stdout for the key without files (R7).
+- `plugin/unharness/tests/test_doctor.py`: the test at line 271 expects `WARN` for the absent `interplay.md` and exit 0 (R8, R11); the test at line 279 expects `WARN` for the absent min file under `--minified` (R8); the test at line 318 expects exit 0, since the absent main pair was its only FAIL (R11). New tests: R10, the two lines above, from one project; R12, a test that writes no compiled file and otherwise follows the one at line 772. The test at line 286 stays for R9.
+- `plugin/tests/test_hooks.py`: the test at line 229 expects `SessionStart` (R14). New tests: R14, the compaction hook's JSON names `SessionStart` for a config error; R13, `hooks.json` holds no `PostCompact` key, and its `SessionStart` list holds the `startup|resume` entry for `session-start.sh` and the `compact` entry for `post-compact.sh`. The stand-down, silence, and mapping tests stay.
+- R15 takes no test; the release step searches the named files for `4.2.0`.
+
+## Decisions made in the spec
+
+1. Decided: an absent file's doctor detail keeps the 4.2.0 text, `<file> is missing; run <command>`. Alternative: `<file> is not compiled; run <command>`.
+2. Decided: when a key's files hold WARNs alone, its line reports the first in file order, whether that file is absent or faulty. Alternative: a faulty file's WARN before an absent file's.
+3. Decided: the compaction hook keeps its one JSON line and names `SessionStart` in it. Alternative: plain stdout, the form `session-start.sh` prints.
+4. Decided: the script keeps the name `post-compact.sh`, so `plugin/README.md:156` stays true and the hook tests keep naming it. Alternative: rename the script `compact.sh` and every place that names it.
+5. Decided: R15 also sets the version in `uv.lock` and the tag in the `Documentation` URL of `pyproject.toml`, since both carry 4.2.0. Alternative: the three version files and the docs alone, leaving `uv run` to rewrite `uv.lock`.
