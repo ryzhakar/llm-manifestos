@@ -41,10 +41,16 @@ def test_the_stack_verb_prints_the_stack_block_and_the_constitution_of_the_confi
     assert run.stdout == stack_view(documents_of(project, login)) + "\n"
 
 
+SESSION_PARTS = {
+    "interplay.md": "<interplay>\nAgree.\n</interplay>",
+    "commitments.md": "<commitments>\nI must, and I will.\n</commitments>",
+}
+
+
 def write_session_files(project: Path, login: Path) -> None:
     stack = stack_block(documents_of(project, login))
-    write(project / ".manifestos/interplay.md", f"{stack}\n\n<interplay>\nAgree.\n</interplay>\n")
-    write(project / ".manifestos/commitments.md", f"{stack}\n\n<commitments>\nI must, and I will.\n</commitments>\n")
+    for name, part in SESSION_PARTS.items():
+        write(project / ".manifestos" / name, f"{stack}\n\n{part}\n")
 
 
 def test_the_prompt_verb_prints_the_compiled_prompt_with_the_shipped_preamble(login, project, tmp_path):
@@ -76,6 +82,41 @@ def test_a_project_with_no_compiled_file_gets_a_prompt_that_ends_at_the_constitu
 
     assert (run.returncode, run.stderr) == (0, "")
     assert run.stdout.endswith("</constitution>\n")
+
+
+ABSENT, CURRENT, STALE, NO_BLOCK = "absent", "current", "stale", "no block"
+FAULT_MESSAGES = {STALE: "is stale (changed: dry, write-well)", NO_BLOCK: "has no <stack> block"}
+FAULTY_TEXTS = {STALE: f"<stack>\ndry {'0' * 64} one home\n</stack>\n\nOld.\n", NO_BLOCK: "No block.\n"}
+
+
+def put_in_state(path: Path, state: str) -> None:
+    """Leave the current file as it is, remove it, or overwrite it with the faulty text of the state."""
+    if state == ABSENT:
+        path.unlink()
+    elif state != CURRENT:
+        write(path, FAULTY_TEXTS[state])
+
+
+@pytest.mark.parametrize("commitments_state", [ABSENT, CURRENT, STALE, NO_BLOCK])
+@pytest.mark.parametrize("interplay_state", [ABSENT, CURRENT, STALE, NO_BLOCK])
+def test_prompt_leaves_out_each_absent_file_and_stops_at_the_first_faulty_one_interplay_first(
+    login, project, interplay_state, commitments_state,
+):
+    write_session_files(project, login)
+    states = {"interplay.md": interplay_state, "commitments.md": commitments_state}
+    for name, state in states.items():
+        put_in_state(project / ".manifestos" / name, state)
+
+    run = unharness(login, "prompt", cwd=project)
+
+    faulty = [name for name, state in states.items() if state in FAULT_MESSAGES]
+    if faulty:
+        message = FAULT_MESSAGES[states[faulty[0]]]
+        assert (run.returncode, run.stdout, run.stderr) == (1, "", f"unharness: .manifestos/{faulty[0]} {message}; run /compile-commitments\n")
+    else:
+        present = [SESSION_PARTS[name] for name, state in states.items() if state == CURRENT]
+        assert (run.returncode, run.stderr) == (0, "")
+        assert run.stdout.endswith("\n\n".join(["</constitution>", *present]) + "\n")
 
 
 def test_a_failure_prints_one_line_on_stderr_and_exits_1_with_nothing_on_stdout(login, project):
