@@ -268,19 +268,14 @@ def test_current_session_files_are_ok(host, project, capsys):
     assert [finding(lines, name) for name in FULL_PAIR + MINIFIED_PAIR] == [f"OK {name}: current" for name in FULL_PAIR + MINIFIED_PAIR]
 
 
-def test_a_missing_full_file_fails_while_a_missing_min_file_only_warns_without_the_minified_flag(host, project, capsys):
-    status, lines = doctor(capsys, "--config", str(project))
+@pytest.mark.parametrize("flags", [(), ("--minified",)])
+def test_an_absent_session_file_warns_with_the_command_that_writes_it_whatever_the_flags_and_exits_0(host, project, capsys, flags):
+    status, lines = doctor(capsys, "--config", str(project), *flags)
 
-    assert finding(lines, FULL_PAIR[0]) == f"FAIL {FULL_PAIR[0]}: {FULL_PAIR[0]} is missing; run {WRITING_SKILL}"
-    assert finding(lines, MINIFIED_PAIR[1]) == f"WARN {MINIFIED_PAIR[1]}: {MINIFIED_PAIR[1]} is missing; run {WRITING_SKILL}"
-    assert status == 1
-
-
-def test_under_the_minified_flag_a_missing_min_file_fails_and_a_missing_full_file_only_warns(host, project, capsys):
-    _, lines = doctor(capsys, "--config", str(project), "--minified")
-
-    assert finding(lines, MINIFIED_PAIR[0]).startswith(f"FAIL {MINIFIED_PAIR[0]}: ")
-    assert finding(lines, FULL_PAIR[1]).startswith(f"WARN {FULL_PAIR[1]}: ")
+    assert [finding(lines, name) for name in FULL_PAIR + MINIFIED_PAIR] == [
+        f"WARN {name}: {name} is missing; run {WRITING_SKILL}" for name in FULL_PAIR + MINIFIED_PAIR
+    ]
+    assert status == 0
 
 
 def test_a_stale_session_file_reports_the_changed_element(host, project, capsys):
@@ -323,7 +318,7 @@ def test_a_subagents_key_without_session_files_warns_with_the_path_and_the_keys_
     first = AGENT_PAIRS["implementer"][0]
     assert finding(lines, "stack subagents.implementer") == f"WARN stack subagents.implementer: {first} is missing; run {WRITING_SKILL} implementer"
     assert finding(lines, "stack subagents.other").startswith("WARN stack subagents.other: ")
-    assert status == 1
+    assert status == 0
 
 
 def test_a_stale_minified_agent_file_is_the_problem_when_the_full_pair_is_current(host, project, capsys):
