@@ -59,6 +59,8 @@ def bound_line(script, stdout):
 
 
 HAPPY = "you:\n  - first-principles\n"
+COMPACTION_MATCHER = "compact"
+COMPACTION_HOOK_EVENT_NAME = "SessionStart"
 MISSING = "you:\n  - no-such-manifesto\n"
 ALL_HOOKS = ("session-start.sh", "post-compact.sh", "subagent-start.sh", "drift-reminder.sh")
 BINDING_HOOKS = ("session-start.sh", "post-compact.sh", "subagent-start.sh")
@@ -230,14 +232,14 @@ class PostCompact(unittest.TestCase):
         r = run_hook("post-compact.sh", HAPPY)
         self.assertEqual(r.returncode, 0, r.stderr)
         out = json.loads(r.stdout)["hookSpecificOutput"]
-        self.assertEqual(out["hookEventName"], "SessionStart")
+        self.assertEqual(out["hookEventName"], COMPACTION_HOOK_EVENT_NAME)
         self.assertIn("first-principles", out["additionalContext"])
 
     def test_a_config_error_emits_session_start_json(self):
         r = run_hook("post-compact.sh", "you: [first-principles]\n")
-        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.returncode, 0, r.stderr)
         out = json.loads(r.stdout)["hookSpecificOutput"]
-        self.assertEqual(out["hookEventName"], "SessionStart")
+        self.assertEqual(out["hookEventName"], COMPACTION_HOOK_EVENT_NAME)
 
     def test_missing_manifesto_file_still_emits_json(self):
         r = run_hook("post-compact.sh", MISSING)
@@ -262,20 +264,15 @@ class HookRegistration(unittest.TestCase):
         self.assertNotIn("PostCompact", registered_hooks())
 
     def test_session_start_runs_session_start_at_startup_and_resume_and_post_compact_after_compaction(self):
-        commands = {entry["matcher"]: [hook["command"] for hook in entry["hooks"]] for entry in registered_hooks()["SessionStart"]}
-        self.assertEqual(commands, {
-            "startup|resume": [hook_command("session-start.sh")],
-            "compact": [hook_command("post-compact.sh")],
-        })
+        commands = [(entry["matcher"], [hook["command"] for hook in entry["hooks"]]) for entry in registered_hooks()["SessionStart"]]
+        self.assertEqual(commands, [
+            ("startup|resume", [hook_command("session-start.sh")]),
+            (COMPACTION_MATCHER, [hook_command("post-compact.sh")]),
+        ])
 
     def test_the_compaction_hook_keeps_its_timeout_and_status_message(self):
-        compact_entry = next(entry for entry in registered_hooks()["SessionStart"] if entry["matcher"] == "compact")
-        self.assertEqual(compact_entry["hooks"], [{
-            "type": "command",
-            "command": hook_command("post-compact.sh"),
-            "timeout": 30,
-            "statusMessage": "Re-binding constitution...",
-        }])
+        compaction_hooks = [hook for entry in registered_hooks()["SessionStart"] if entry["matcher"] == COMPACTION_MATCHER for hook in entry["hooks"]]
+        self.assertEqual([(hook.get("timeout"), hook.get("statusMessage")) for hook in compaction_hooks], [(30, "Re-binding constitution...")])
 
 
 class SubagentStart(unittest.TestCase):
