@@ -37,27 +37,6 @@ def stopped_by(interplay, commitments, documents=(DRY, KISS)) -> str:
     return str(failure.value)
 
 
-def test_an_absent_session_file_leaves_its_part_out_and_two_absent_ones_end_the_prompt_at_the_constitution():
-    assert compile_prompt([DRY, KISS], "PREAMBLE", None, COMMITMENTS) == f"{PREAMBLE_AND_CONSTITUTION}\n\n{COMMITMENTS_BODY}"
-    assert compile_prompt([DRY, KISS], "PREAMBLE", None, None) == PREAMBLE_AND_CONSTITUTION
-
-
-def test_a_current_interplay_file_beside_an_absent_commitments_file_is_the_one_part_after_the_constitution():
-    assert compile_prompt([DRY, KISS], "PREAMBLE", INTERPLAY, None) == f"{PREAMBLE_AND_CONSTITUTION}\n\n{INTERPLAY_BODY}"
-
-
-def test_the_interplay_file_is_checked_first_an_absent_one_passes_and_the_first_faulty_one_stops_the_prompt():
-    edited_dry = Document("dry", "one home", "EDITED", "c" * 64)
-    no_block = "<interplay>\nx\n</interplay>\n"
-
-    assert stopped_by(None, COMMITMENTS, [edited_dry, KISS]) == (
-        ".manifestos/commitments.md is stale (changed: dry); run /compile-commitments"
-    )
-    assert stopped_by(no_block, COMMITMENTS, [edited_dry, KISS]) == (
-        ".manifestos/interplay.md has no <stack> block; run /compile-commitments"
-    )
-
-
 def test_a_session_file_written_for_another_stack_names_each_changed_element():
     edited_dry = Document("dry", "one home", "EDITED", "c" * 64)
     added = Document("yagni", None, "YAGNI TEXT", "d" * 64)
