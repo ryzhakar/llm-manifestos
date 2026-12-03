@@ -71,7 +71,7 @@ def test_a_changed_purpose_an_added_element_and_a_reorder_each_print_their_hunk(
     )
 
 
-def test_a_missing_file_and_a_file_without_a_block_print_their_lines_and_exit_1(login, project):
+def test_an_absent_file_prints_no_line_and_a_file_without_a_block_prints_its_line_and_exits_1(login, project):
     folder = project / ".manifestos"
     write_session_files(folder, current_lines(project, login))
     (folder / "interplay.md").unlink()
@@ -80,7 +80,7 @@ def test_a_missing_file_and_a_file_without_a_block_print_their_lines_and_exit_1(
     run = unharness(login, "stack", "--diff", cwd=project)
 
     assert run.returncode == 1
-    assert run.stdout == ".manifestos/interplay.md: missing\n.manifestos/commitments.min.md: no <stack> block\n"
+    assert run.stdout == ".manifestos/commitments.min.md: no <stack> block\n"
 
 
 def test_diff_agent_compares_the_four_files_of_the_matched_key(login, tmp_path):
@@ -89,11 +89,10 @@ def test_diff_agent_compares_the_four_files_of_the_matched_key(login, tmp_path):
     write_session_files(project / ".manifestos" / "agents" / "reviewer", current_lines(project, login, "reviewer"))
 
     current = unharness(login, "stack", "--diff", "--agent", "reviewer", cwd=project)
-    missing = unharness(login, "stack", "--diff", "--agent", "dev-cycle:implementer", cwd=project)
+    absent = unharness(login, "stack", "--diff", "--agent", "dev-cycle:implementer", cwd=project)
 
     assert (current.returncode, current.stdout) == (0, "")
-    assert missing.returncode == 1
-    assert missing.stdout.splitlines()[0] == ".manifestos/agents/implementer/interplay.md: missing"
+    assert (absent.returncode, absent.stdout, absent.stderr) == (0, "", "")
 
 
 def test_diff_refuses_slugs_and_an_empty_stack(login, project, tmp_path):

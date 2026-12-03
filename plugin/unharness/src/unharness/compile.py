@@ -114,9 +114,9 @@ def _difference(recorded_lines: list[str], current_lines: list[str]) -> str:
 
 
 def session_file_diff(file_name: str, text: str | None, documents: list[Document]) -> list[str]:
-    """Return the lines showing how the session file's recorded stack differs from the documents', none when it is current."""
+    """Return the lines showing how the session file's recorded stack differs from the documents', none when it is current or absent."""
     if text is None:
-        return [f"{file_name}: missing"]
+        return []
     recorded = STACK_BLOCK.match(text)
     if not recorded:
         return [f"{file_name}: no <stack> block"]
