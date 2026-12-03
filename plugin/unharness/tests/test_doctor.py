@@ -794,17 +794,18 @@ def test_a_stale_single_fails_under_stack_digests_since_the_flag_implies_digests
 
 
 @needs_digests
+@pytest.mark.parametrize("compiled_files", [FULL_PAIR + MINIFIED_PAIR, ()], ids=["compiled", "uncompiled"])
 @pytest.mark.parametrize("config", [
     "you:\n  - name: dry\n",
     "you:\n  stack:\n    - name: dry\n  blocks:\n    tone: Be brief.\n    reading:\n      file: reading.md\n",
 ])
-def test_prompt_size_equals_the_word_count_of_the_prompts_it_names(host, project, capsys, config):
+def test_prompt_size_equals_the_word_count_of_the_prompts_it_names(host, project, capsys, config, compiled_files):
     write(plugin_folder(host) / "manifestos" / "dry.md", "# dry\n\nOne two.\n")
     write(project, config)
     write(project.parent.parent / "reading.md", "---\ntitle: Reading\n---\nRead the date and the folder.\n")
     write(plugin_folder(host) / "digests" / "dry.md", "Short.")
     stamp(host, project, plugin_folder(host) / "digests", "dry")
-    write_session_files(project, host / "login", FULL_PAIR + MINIFIED_PAIR)
+    write_session_files(project, host / "login", compiled_files)
     prompts = {}
     for key, flags in (("full", []), ("shortest", ["--stack-digests", "--overlap", "--minified"])):
         main(["prompt", "--config", str(project), *flags])
