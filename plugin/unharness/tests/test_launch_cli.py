@@ -126,13 +126,54 @@ def test_a_shell_function_defined_in_the_interactive_rc_file_is_the_launcher(tmp
 def test_a_bare_call_runs_the_launcher_with_an_empty_prompt_file_and_says_nothing(tmp_path):
     versioned_launcher(tmp_path)
 
-    run = run_launch_at_a_terminal(tmp_path, "--", "fakeclaude", VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
+    run = run_launch_at_a_terminal(tmp_path, "--", "fakeclaude", cwd=tmp_path, VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
 
     assert (run.returncode, run.stdout, run.stderr) == (3, "", "")
     empty_prompt_file = tmp_path / "cache" / "unharness" / EMPTY_PROMPT_FILE
     assert empty_prompt_file.read_bytes() == b""
     assert (tmp_path / "argv").read_text().splitlines()[:2] == ["--system-prompt-file", str(empty_prompt_file)]
     assert "UNHARNESS=1" in (tmp_path / "env").read_text().splitlines()
+
+
+def test_a_bare_call_in_a_project_with_a_stale_file_runs_the_launcher_with_the_same_empty_file(login, tmp_path):
+    versioned_launcher(tmp_path)
+    project = tmp_path / "project"
+    write(project / ".manifestos/config.yaml", "you:\n  - name: dry\n    purpose: one home\n")
+    write(project / ".manifestos/interplay.md", f"<stack>\ndry {'0' * 64} one home\n</stack>\n\nOld.\n")
+
+    run = run_launch_at_a_terminal(
+        tmp_path, "--", "fakeclaude", cwd=project, CLAUDE_CONFIG_DIR=str(login), VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT,
+    )
+
+    assert (run.returncode, run.stderr) == (3, "")
+    assert (tmp_path / "argv").read_text().splitlines()[1] == str(cached(tmp_path, ""))
+
+
+def test_a_bare_call_without_a_launcher_prints_the_command_that_names_the_empty_file(tmp_path):
+    run = run_launch_at_a_terminal(tmp_path)
+
+    assert run.returncode == 0
+    assert str(cached(tmp_path, "")) in shlex.split(run.stdout)
+
+
+@pytest.mark.parametrize(("arguments", "piped"), [([""], ""), ([" \n"], ""), ([], " \n")])
+def test_a_passed_prompt_with_no_text_stops_before_anything_is_written_or_run(arguments, piped, tmp_path):
+    fake_launcher(tmp_path)
+
+    run = run_launch(tmp_path, *arguments, "--", "fakeclaude", stdin=piped)
+
+    assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: the prompt is empty\n")
+    assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
+
+
+def test_launch_refuses_force_as_an_unknown_argument_and_runs_nothing(tmp_path):
+    fake_launcher(tmp_path)
+
+    run = run_launch_at_a_terminal(tmp_path, "--force", "--", "fakeclaude")
+
+    assert run.returncode == 2
+    assert run.stderr.endswith("unharness: error: unrecognized arguments: --force\n")
+    assert not (tmp_path / "argv").exists()
 
 
 def versioned_launcher(tmp_path: Path, name: str = "fakeclaude") -> None:
