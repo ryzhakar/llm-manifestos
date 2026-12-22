@@ -284,7 +284,7 @@ def test_launch_composes_env_flags_and_settings_from_the_registry_in_its_order(t
     ]
 
 
-def test_launch_leaves_out_settings_when_no_settings_entry_passes(tmp_path, capsys):
+def test_launch_leaves_out_settings_when_no_settings_entry_passes(tmp_path):
     command = printed_command_of([entry()], Options(False, False, False, []), tmp_path, capsys)
 
     assert "--settings" not in command
@@ -519,7 +519,7 @@ def test_a_nested_owner_object_replaces_the_strips_whole_value(tmp_path, capsys)
     assert settings_of(argv)["attribution"] == {"commit": "x"}
 
 
-def test_the_owner_settings_pass_alone_when_no_settings_entry_passes(tmp_path, capsys):
+def test_the_owner_settings_pass_alone_when_no_settings_entry_passes(tmp_path):
     commands = []
     launch(
         PROMPT, Options(False, False, False, ["fake", "--settings", '{"model":"opus"}']), parse_switches(json.dumps([entry()])), {},

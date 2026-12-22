@@ -189,7 +189,7 @@ def test_the_switches_verb_prints_the_table_of_the_shipped_registry(capsys):
     assert capsys.readouterr().out == strip_table(shipped_switches()) + "\n"
 
 
-def test_the_switches_verb_takes_no_argument(capsys):
+def test_the_switches_verb_takes_no_argument():
     with pytest.raises(SystemExit):
         main(["switches", "extra"])
 
