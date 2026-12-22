@@ -284,7 +284,7 @@ FOLDED_DESCRIPTION = r"(?m)^description: >\n  \S"
 
 
 class RequireBindingSkill(unittest.TestCase):
-    def test_a_harness_finds_the_require_binding_skill_by_its_name_and_description(self):
+    def test_the_require_binding_skill_opens_with_its_name_beside_a_folded_description(self):
         with open(os.path.join(PLUGIN_ROOT, "skills", REQUIRE_BINDING, "SKILL.md")) as f:
             before_frontmatter, frontmatter, _ = f.read().split(FRONTMATTER_FENCE, FENCES_AROUND_FRONTMATTER)
         self.assertEqual(before_frontmatter, "")
