@@ -14,5 +14,6 @@
   {"name": "disableAllHooks", "kind": "settings", "value": true, "removes": "Hook output", "documented": true, "control": true, "verified": ["2.1.309", "2.1.355"], "default": false, "option": "--no-hooks"},
   {"name": "autoCompactEnabled", "kind": "settings", "value": false, "given": true, "removes": "Automatic compaction", "documented": true, "control": false, "verified": ["2.1.309", "2.1.355"], "default": true, "option": "--autocompact"},
   {"name": "autoCompactWindow", "kind": "settings", "value": null, "given": "<size>", "removes": "Automatic compaction window", "documented": true, "control": false, "verified": ["2.1.309", "2.1.355"], "default": false, "option": "--autocompact"},
-  {"name": "idleCompaction", "kind": "settings", "value": false, "given": true, "removes": "Idle compaction", "documented": true, "control": false, "verified": ["2.1.309", "2.1.355"], "default": true, "option": "--autocompact"}
+  {"name": "idleCompaction", "kind": "settings", "value": false, "given": true, "removes": "Idle compaction", "documented": true, "control": false, "verified": ["2.1.309", "2.1.355"], "default": true, "option": "--autocompact"},
+  {"name": "DISABLE_AUTO_COMPACT", "kind": "env", "value": "1", "given": "0", "removes": "Automatic compaction that another settings source turns back on", "documented": true, "control": false, "verified": ["2.1.309", "2.1.355"], "default": true, "option": "--autocompact"}
 ]

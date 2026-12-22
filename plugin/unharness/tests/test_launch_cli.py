@@ -282,6 +282,22 @@ def test_a_size_out_of_bounds_fails_in_one_line_with_status_1_and_runs_nothing(t
     assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
 
 
+@pytest.mark.parametrize("version", ["2.1.309", "2.1.355"])
+@pytest.mark.parametrize(("autocompact", "shell_exports", "assignment"), [
+    ([], {}, "DISABLE_AUTO_COMPACT=1"),
+    (["--autocompact", "500k"], {}, "DISABLE_AUTO_COMPACT=0"),
+    (["--autocompact", "500k"], {"DISABLE_AUTO_COMPACT": "1"}, "DISABLE_AUTO_COMPACT=0"),
+])
+def test_the_launcher_may_compact_automatically_only_under_autocompact(autocompact, shell_exports, assignment, version, tmp_path):
+    fake_launcher(tmp_path)
+
+    run = run_launch(tmp_path, PROMPT, *autocompact, "--claude-version", version, "--", "fakeclaude", **shell_exports)
+
+    assert (run.returncode, run.stderr) == (3, "")
+    launcher_environment = (tmp_path / "env").read_text().splitlines()
+    assert [line for line in launcher_environment if line.startswith("DISABLE_AUTO_COMPACT=")] == [assignment]
+
+
 @pytest.mark.parametrize(("sizes", "status"), [(["99", "500k"], 3), (["500k", "99"], 1)])
 def test_the_last_autocompact_given_is_the_one_that_counts(sizes, status, tmp_path):
     fake_launcher(tmp_path)

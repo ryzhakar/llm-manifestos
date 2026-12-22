@@ -23,6 +23,7 @@ SHIPPED_NAMES = [
     "autoCompactEnabled",
     "autoCompactWindow",
     "idleCompaction",
+    "DISABLE_AUTO_COMPACT",
 ]
 
 
@@ -38,7 +39,7 @@ def text_of(*entries: dict) -> str:
     return json.dumps(list(entries))
 
 
-def test_the_shipped_registry_holds_the_thirteen_switches_3_6_1_passes_then_the_three_compaction_settings():
+def test_the_shipped_registry_holds_the_thirteen_switches_3_6_1_passes_then_the_four_compaction_switches():
     assert [switch.name for switch in shipped_switches()] == SHIPPED_NAMES
 
 
@@ -54,7 +55,7 @@ def test_the_shipped_registry_marks_what_the_spec_marks():
     assert undocumented == {"CLAUDE_CODE_SILENT_TURN_REMINDER", "CLAUDE_CODE_TODO_REMINDER_MODE", "CLAUDE_CODE_TOTAL_TOKENS_REMINDER"}
     assert uncontrolled == {
         "attribution", "outputStyle", "autoMemoryEnabled", "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
-        "autoCompactEnabled", "autoCompactWindow", "idleCompaction",
+        "autoCompactEnabled", "autoCompactWindow", "idleCompaction", "DISABLE_AUTO_COMPACT",
     }
     assert {name: switch.option for name, switch in by_name.items() if switch.option} == {
         "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "--keep-claude-md",
@@ -63,12 +64,14 @@ def test_the_shipped_registry_marks_what_the_spec_marks():
         "autoCompactEnabled": "--autocompact",
         "autoCompactWindow": "--autocompact",
         "idleCompaction": "--autocompact",
+        "DISABLE_AUTO_COMPACT": "--autocompact",
     }
     assert [name for name, switch in by_name.items() if not switch.default] == ["disableAllHooks", "autoCompactWindow"]
     assert {name: (switch.kind, switch.value, switch.given, switch.removes) for name, switch in by_name.items() if switch.option == "--autocompact"} == {
         "autoCompactEnabled": ("settings", False, True, "Automatic compaction"),
         "autoCompactWindow": ("settings", None, "<size>", "Automatic compaction window"),
         "idleCompaction": ("settings", False, True, "Idle compaction"),
+        "DISABLE_AUTO_COMPACT": ("env", "1", "0", "Automatic compaction that another settings source turns back on"),
     }
 
 

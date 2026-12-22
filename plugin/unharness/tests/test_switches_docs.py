@@ -81,8 +81,10 @@ def test_the_schema_points_at_the_readme_for_the_version_rule():
 
 
 COMPACTION_PARAGRAPH = (
-    "**Compaction.** Without `--autocompact`, launch turns automatic and idle compaction off. `--autocompact 500k` turns both on and"
-    " sets the window to 500000 tokens; `500` means the same, and the size runs from 100k to 1000k. Claude Code compacts when the"
+    "**Compaction.** Without `--autocompact`, launch turns automatic and idle compaction off, and it sets `DISABLE_AUTO_COMPACT=1`,"
+    " so that no settings source, a policy file included, turns automatic compaction back on through `autoCompactEnabled`;"
+    " `--autocompact` passes `0` for the variable. `--autocompact 500k` turns both on and sets the window to 500000 tokens; `500`"
+    " means the same, and the size runs from 100k to 1000k. Claude Code compacts when the"
     " conversation reaches the window less the room it keeps for the summary, not at the window itself. Idle compaction compacts a"
     " long conversation while the session sits idle, and Claude Code takes its mode from a server flag that unharness cannot force:"
     " `\"idleCompaction\": false` turns it off, but `true` cannot turn it on, so `--autocompact` only leaves it unblocked, and a login"
@@ -111,4 +113,4 @@ def test_the_paragraph_below_the_markers_says_what_passes_means():
 
 
 def test_the_doctor_excerpt_counts_the_shipped_switches():
-    assert f"OK switch registry: newest 2.1.309; {len(shipped_switches())} switches" in PLUGIN_README.read_text()
+    assert f"OK switch registry: newest 2.1.355; {len(shipped_switches())} switches" in PLUGIN_README.read_text()

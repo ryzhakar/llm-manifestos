@@ -20,6 +20,7 @@ DEFAULT_ENVIRONMENT = [
     "CLAUDE_CODE_SILENT_TURN_REMINDER=0",
     "CLAUDE_CODE_TODO_REMINDER_MODE=off",
     "CLAUDE_CODE_TOTAL_TOKENS_REMINDER=off",
+    "DISABLE_AUTO_COMPACT=1",
     "UNHARNESS=1",
 ]
 BASE_SETTINGS = {
@@ -36,7 +37,7 @@ TERMINAL = "/dev/ttys042"
 COMMAND_AT_2_1_309 = (
     "env CLAUDE_CODE_ATTRIBUTION_HEADER=0 CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1"
     " CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_SILENT_TURN_REMINDER=0 CLAUDE_CODE_TODO_REMINDER_MODE=off"
-    " CLAUDE_CODE_TOTAL_TOKENS_REMINDER=off UNHARNESS=1 claude --system-prompt-file {prompt_file}"
+    " CLAUDE_CODE_TOTAL_TOKENS_REMINDER=off DISABLE_AUTO_COMPACT={disable_auto_compact} UNHARNESS=1 claude --system-prompt-file {prompt_file}"
     " --disallowedTools WebSearch --settings {settings} <{terminal}\n"
 )
 SETTINGS_WORD_WITHOUT_AUTOCOMPACT = (
@@ -101,7 +102,7 @@ def test_an_empty_prompt_is_cached_as_a_file_of_no_bytes_that_the_printed_comman
     empty_file = cached_prompt(tmp_path, "")
     assert empty_file.read_bytes() == b""
     assert capsys.readouterr().out == COMMAND_AT_2_1_309.format(
-        prompt_file=empty_file, settings=SETTINGS_WORD_WITHOUT_AUTOCOMPACT, terminal=TERMINAL,
+        disable_auto_compact="1", prompt_file=empty_file, settings=SETTINGS_WORD_WITHOUT_AUTOCOMPACT, terminal=TERMINAL,
     )
 
 
@@ -218,14 +219,18 @@ def test_the_cache_is_dot_cache_in_home_unless_xdg_cache_home_is_set_and_not_emp
     assert cache_home({"XDG_CACHE_HOME": "/elsewhere"}, tmp_path) == Path("/elsewhere")
 
 
-@pytest.mark.parametrize(("options", "settings_word"), [
-    (Options(False, False, False, []), SETTINGS_WORD_WITHOUT_AUTOCOMPACT),
-    (Options(False, False, False, [], autocompact="500k"), SETTINGS_WORD_WITH_AUTOCOMPACT_500K),
+@pytest.mark.parametrize(("options", "disable_auto_compact", "settings_word"), [
+    (Options(False, False, False, []), "1", SETTINGS_WORD_WITHOUT_AUTOCOMPACT),
+    (Options(False, False, False, [], autocompact="500k"), "0", SETTINGS_WORD_WITH_AUTOCOMPACT_500K),
 ])
-def test_the_printed_command_at_2_1_309_carries_the_settings_word_of_its_autocompact(options, settings_word, tmp_path, capsys):
+def test_the_printed_command_at_2_1_309_carries_the_variable_and_the_settings_word_of_its_autocompact(
+    options, disable_auto_compact, settings_word, tmp_path, capsys,
+):
     assert launch(PROMPT, options, shipped_switches(), {}, tmp_path, TERMINAL, never, never, at_tested, never) == 0
 
-    expected = COMMAND_AT_2_1_309.format(prompt_file=cached_prompt(tmp_path), settings=settings_word, terminal=TERMINAL)
+    expected = COMMAND_AT_2_1_309.format(
+        disable_auto_compact=disable_auto_compact, prompt_file=cached_prompt(tmp_path), settings=settings_word, terminal=TERMINAL,
+    )
     assert capsys.readouterr().out == expected
 
 
