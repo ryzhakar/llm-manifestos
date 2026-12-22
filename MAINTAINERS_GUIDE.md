@@ -311,7 +311,7 @@ README.md (derived navigation artifact)
 
 - **Semver tag:** Every plugin release gets the tag `v<major>.<minor>.<patch>` on main, always.
 - **PyPI tag:** Add `pypi-<version>` only when the release changes unharness source under `plugin/unharness/`. That tag alone triggers `.github/workflows/publish.yml`, which checks it against the version in `plugin/unharness/pyproject.toml`.
-- **Versions:** Bump the plugin and package versions together in `plugin/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `plugin/unharness/pyproject.toml`.
+- **Versions:** Bump the plugin and package versions together in `plugin/.claude-plugin/plugin.json`, the `manifesto` entry of `.claude-plugin/marketplace.json`, `plugin/unharness/pyproject.toml`, and the `unharness` entry of `plugin/unharness/uv.lock`. Move with them every `v<version>` tag in the `Documentation` URL of `pyproject.toml`, in `plugin/README.md`, and in `plugin/unharness/README.md`. `plugin/unharness/tests/test_release_version.py` fails when one of these places is missed.
 
 ---
 
