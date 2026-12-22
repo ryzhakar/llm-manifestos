@@ -6,7 +6,7 @@ cargo-cult-science bfde6690242f614ef914c63b57efe7d6ab8f951fe6a8738cf73a22445a574
 dry 5dd350b8de9f7dcd91f6c9cf41296d0b9fc2f1055bc72ab8580a7b6ddcb0de84 one home for each piece of knowledge across manifestos, digests, skills, the README, and the plugin
 simple-made-easy 8e551cb85c111b167a949a82dcf159453fcad67252f6d4d13daf74649a5fe508 the organisation of the repo, the plugin, and the work itself
 lines-spent 7c91ac5cba70ba8dfcdf50f9918e0c5ec70612bf24978b4699c666be6f077be2 the length of every manifesto, digest, skill, and file this session writes or loads
-decide-while-away ba2dde6e9f806b9fcb62d34459d6134360bbdb4dc6dd6fef6c4065d4d5db1242 the owner's decisions, settled or queued while the owner is away
+decide-while-away 998e197ece250c275648ebb0b883f9979fcc8963978f87e730a27a735b1e7e52 the owner's decisions, settled or queued while the owner is away
 </stack>
 
 <commitments>
