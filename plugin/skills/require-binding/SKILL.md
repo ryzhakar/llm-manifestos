@@ -56,14 +56,14 @@ W4 to W7 bring the binding report to the launching agent.
 - **Fits:** a binding that must stay on record outside the transcript; several subagents launched at once, whose binding reports the launching agent reads as they land; and a subagent whose final message has a fixed form.
 
 **W6, a binding report sent by message during the run**
-- **Needs:** a messaging tool in the subagent's definition, and a launching agent that receives a message from a running subagent.
+- **Needs:** a messaging tool among the subagent's tools, and a launching agent that receives a message from a running subagent.
 - **Shows:** the binding report before the work, while the subagent runs.
 - **Launch text:** the binding order of W2, the order to send the binding report to the launching agent before any task work, the address by which the tool reaches that agent, whether to go on or to wait for an answer, and the task.
 - **When lacking:** a subagent without the tool cannot send the binding report, and one told to wait never receives its answer. A launching agent that receives no message during a run sees the binding report late or never.
 - **Fits:** agents that already work by message, such as a team whose members address one another.
 
 **W7, the two-step launch**
-- **Needs:** a launching agent that continues a finished subagent by message, with the subagent's context intact.
+- **Needs:** a launching agent that continues a finished subagent by message, with the subagent's context intact, and a subagent of a type that the harness lets it continue.
 - **Shows:** the binding report as the whole final message of the first turn, before any task work.
 - **Launch text:** the binding order of W2; two or three sentences that name the task, so that the commitments can name what they govern; and the order to end the turn on the binding report, with no task file read and no task command run. The brief stays out; the message that follows carries the go-ahead with the brief, or a correction first.
 - **When lacking:** a launching agent that cannot continue a finished subagent loses the bound context: the subagent ends with no task, and a fresh launch starts unbound. A subagent whose definition refuses a launch text short of its task items ends the first turn unbound, as `maximalist-reviewer` returns `Dispatch malformed: <missing items>`.
@@ -87,7 +87,7 @@ Choose W1, with the task alone in the launch text, where the hook names every el
 </choose-the-way>
 
 <handle-a-missing-mechanic>
-Check each mechanic of the chosen way before the launch, against the launching agent's own tools and the tools of the subagent's type, and count a mechanic that cannot be confirmed as missing.
+Check each mechanic of the chosen way before the launch, against the launching agent's own tools, the subagent's tools, and, for W7, the subagent types that the harness lets the launching agent continue; count a mechanic that cannot be confirmed as missing.
 
 When the chosen way lacks a mechanic, take the next way after it, in the order W7, W6, W5, W4, whose mechanics both agents hold; when none remains, launch by W1 or W2, and the binding stays unseen.
 
