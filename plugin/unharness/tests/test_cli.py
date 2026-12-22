@@ -128,6 +128,14 @@ def test_a_failure_prints_one_line_on_stderr_and_exits_1_with_nothing_on_stdout(
     assert run.stderr == "unharness: .manifestos/interplay.md is stale (changed: dry, write-well); run /compile-commitments\n"
 
 
+def test_force_changes_nothing_when_no_check_fails(login, project):
+    write_session_files(project, login)
+
+    plain, forced = (unharness(login, "prompt", *force, cwd=project) for force in ((), ("--force",)))
+
+    assert (forced.returncode, forced.stdout, forced.stderr) == (0, plain.stdout, plain.stderr)
+
+
 @pytest.mark.parametrize("verb", ["prompt", "stack"])
 def test_an_empty_stack_stops_every_verb(login, tmp_path, verb):
     write(tmp_path / ".manifestos/config.yaml", "you:\n")

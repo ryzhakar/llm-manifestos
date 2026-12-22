@@ -53,6 +53,7 @@ CLAUDE_VERSION_FLAG = "--claude-version"
 MINIFIED_FLAG = "--minified"
 AGENT_FLAG = "--agent"
 DIFF_FLAG = "--diff"
+FORCE_FLAG = "--force"
 MODE_FLAGS = (DIGESTS_FLAG, STACK_DIGESTS_FLAG, OVERLAP_FLAG, MINIFIED_FLAG)
 LAUNCHER_SEPARATOR = "--"
 
@@ -87,6 +88,7 @@ def _run(argv: list[str]) -> int:
         parser_of_verb.add_argument(AGENT_FLAG)
     for flag in MODE_FLAGS:
         prompt_parser.add_argument(flag, action="store_true")
+    prompt_parser.add_argument(FORCE_FLAG, action="store_true")
     stamp_parser = verbs.add_parser(STAMP_VERB)
     stamp_parser.add_argument("digest", type=Path)
     stamp_parser.add_argument("--config", type=Path, default=CONFIG_PATH)
