@@ -220,3 +220,5 @@
 2026-12-22T16:49+0200 | self | state | prompt-and-doctor built and past its spec review at 071bba4 after one fix cycle (a traceback of doctor --agent at an unreadable digest, now one line); quality review started
 2026-12-22T17:30+0200 | self | state | prompt-and-doctor integrated at 522385d (710 and 42) after two fix cycles; all six units of 4.6.0 merged; the sweep owed-work started
 2026-12-22T18:07+0200 | self | state | owed-work integrated at 4c67252 (711 and 41) after one fix cycle; 4.6.0 complete on its branch, release started
+2026-12-22T18:11+0200 | self | release | unharness and manifesto plugin 4.6.0 shipped at 97100af (main, session/long-run, v4.6.0, pypi-4.6.0; publish run 51105272612; PyPI serves it; plugin 4.6.0 at both scopes): the owed work of queue 112, 113, 122, 127, 132, with every review of 4.3.0 to 4.5.0 done
+2026-12-22T18:11+0200 | self | notice | 4.6.0 announced by estafette to instruction-smith, dev-lead, ml-lead, lab-chief, by SendMessage to harbormaster
