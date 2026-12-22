@@ -269,9 +269,9 @@ def stack_block_of(names: list[str], text: str) -> str:
     return f"<{tag}{governs}>\n{text}\n</{tag}>"
 
 
-def digest_all_singles(world, length: int = 10) -> None:
+def digest_all_singles(world) -> None:
     for slug in SLUGS:
-        world.digest(slug, slug[0].upper() * length)
+        world.digest(slug, slug[0].upper() * 10)
 
 
 def test_a_shorter_stack_digest_replaces_its_singles_at_its_first_members_position(world, monkeypatch, capsys):
