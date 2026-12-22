@@ -12,6 +12,8 @@ Never edit the registry from the sweep alone.
 
 <read-the-report>
 Read the four report sections: undocumented env names, undocumented settings candidates, names new and gone since the previous sweep, and registry switches the version's code no longer holds.
+When the report says `Code names not read` in place of those sections, capture every registry switch, since that report lists none as absent.
+Find the new names of such a version by comparing `documented_env` and `documented_settings` in its record with the same two lists in the previous version's record.
 A settings candidate is a key the schema pattern matched, so it may be a tool-input key; never treat one as a switch before reading its source.
 Read the extracted source around each name that suggests injected text, such as `REMINDER`, `PROMPT`, `ATTACH`, `DISABLE`, `MEMORY`, or `INSTRUCTIONS`; never judge a name by its spelling alone.
 </read-the-report>
