@@ -77,13 +77,6 @@ def test_a_project_preamble_replaces_the_shipped_one(login, project):
     assert run.stdout.startswith("<harness>\nMy own preamble.\n</harness>\n")
 
 
-def test_a_project_with_no_compiled_file_gets_a_prompt_that_ends_at_the_constitution(login, project):
-    run = unharness(login, "prompt", cwd=project)
-
-    assert (run.returncode, run.stderr) == (0, "")
-    assert run.stdout.endswith("</constitution>\n")
-
-
 ABSENT, CURRENT, STALE, NO_BLOCK = "absent", "current", "stale", "no block"
 STATES = (ABSENT, CURRENT, STALE, NO_BLOCK)
 FAULT_MESSAGES = {STALE: "is stale (changed: dry, write-well)", NO_BLOCK: "has no <stack> block"}
