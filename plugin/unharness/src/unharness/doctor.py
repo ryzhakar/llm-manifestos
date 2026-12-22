@@ -80,6 +80,7 @@ MARKETPLACE_SEPARATOR = "@"
 STACKS_WITH_OVERLAP = DigestMode(stacks=True, overlap=True)
 NO_DIGESTS = "none"
 ONE_LINE = "one line"
+MAIN_PAIRS = (FULL_FILES, MINIFIED_FILES)
 
 
 class Status(StrEnum):
@@ -153,11 +154,12 @@ def doctor(
     ]
     mode, flag_error = _flagged_mode(modes)
     loads_you = modes.agent is None
+    loaded_pair = MINIFIED_FILES if modes.minified else FULL_FILES
     you_block_outcomes = [_block_outcome(block, agent_path(None), config.directory, loads_you) for block in config.you.blocks]
     on_stack = [] if stack is None else [
         *_digest_findings(config.you.stack, stack, config.directory, plugin, mode, loads_you),
         _cover_finding(config.you.stack, stack, config.directory, plugin, mode, flag_error, loads_you),
-        *_session_findings(stack, config.directory, modes, loads_you),
+        *_session_findings(stack, config.directory, MAIN_PAIRS, loaded_pair if loads_you else None),
     ]
     size = [] if stack is None else [
         _prompt_size_finding(config.you.stack, stack, config.directory, plugin, [document for _, document in you_block_outcomes if document]),
@@ -166,11 +168,11 @@ def doctor(
         *layout,
         Finding(Status.OK, "config", str(config_path.resolve())),
         *[finding for finding, _ in outcomes],
-        _stack_finding("stack you", _elements_problem(outcomes, EMPTY_STACK_MESSAGE), len(outcomes), loaded=loads_you),
+        _stack_finding(_elements_problem(outcomes, EMPTY_STACK_MESSAGE), len(outcomes), loaded=loads_you),
         *skills,
         *on_stack,
         *_agent_match_findings(modes.agent, match, list(config.subagents)),
-        *_subagent_findings(config, login, modes, matched),
+        *_subagent_findings(config, login, loaded_pair, matched),
         *[finding for finding, _ in you_block_outcomes],
         *_subagent_block_findings(config, matched),
         _preamble_finding(config.directory),
@@ -210,8 +212,9 @@ def _elements_problem(outcomes: list[tuple[Finding, Document | None]], empty_mes
     return next((finding.detail for finding, document in outcomes if document is None), None)
 
 
-def _stack_finding(name: str, problem: str | None, count: int, loaded: bool) -> Finding:
-    """Report a stack that resolved its elements, or the problem, a FAIL when the prompt would load the stack."""
+def _stack_finding(problem: str | None, count: int, loaded: bool) -> Finding:
+    """Report that the stack of you resolved its elements, or the problem, a FAIL when the prompt would load the stack."""
+    name = "stack you"
     if problem:
         return Finding(Status.FAIL if loaded else Status.WARN, name, problem)
     return Finding(Status.OK, name, f"{count} elements resolved")
@@ -229,12 +232,12 @@ def _agent_match_findings(agent_type: str | None, match: KeyMatch | None, keys: 
     return [Finding(Status.OK, name, f"{agent_type} -> {match.key}")]
 
 
-def _subagent_findings(config: Config, login: Path, modes: Modes, matched: str | None) -> list[Finding]:
+def _subagent_findings(config: Config, login: Path, loaded_pair: SessionFiles, matched: str | None) -> list[Finding]:
     """Report each subagents key's stack in config order; the matched key's problems fail where the flags load them."""
-    return [_subagent_finding(key, agent.stack, config, login, modes, key == matched) for key, agent in config.subagents.items()]
+    return [_subagent_finding(key, agent.stack, config, login, loaded_pair, key == matched) for key, agent in config.subagents.items()]
 
 
-def _subagent_finding(key: str, elements: list[Element], config: Config, login: Path, modes: Modes, is_matched: bool) -> Finding:
+def _subagent_finding(key: str, elements: list[Element], config: Config, login: Path, loaded_pair: SessionFiles, is_matched: bool) -> Finding:
     """Report the first problem in the key's elements or their empty list, else the first FAIL among its four files, else their first WARN, else that all is current."""
     name = f"stack subagents.{key}"
     outcomes = [_resolve_element(element, config, login) for element in elements]
@@ -242,17 +245,12 @@ def _subagent_finding(key: str, elements: list[Element], config: Config, login: 
     if problem:
         return Finding(Status.FAIL if is_matched else Status.WARN, name, problem)
     documents = [document for _, document in outcomes]
-    file_problems = []
-    for pair in (FULL_FILES, MINIFIED_FILES):
-        files = agent_files(pair, key)
-        for path in files.paths:
-            text = read_if_present(config.directory / path)
-            problem = session_file_problem(path, text, documents, files.fix_command)
-            if problem:
-                status = _session_problem_status(absent=text is None, loaded=is_matched and pair == _loaded_pair(modes))
-                file_problems.append(Finding(status, name, problem))
-    if file_problems:
-        return next((finding for finding in file_problems if finding.status is Status.FAIL), file_problems[0])
+    key_pairs = [agent_files(pair, key) for pair in MAIN_PAIRS]
+    findings = _session_findings(documents, config.directory, key_pairs, agent_files(loaded_pair, key) if is_matched else None)
+    for status in (Status.FAIL, Status.WARN):
+        for finding in findings:
+            if finding.status is status:
+                return Finding(status, name, finding.detail)
     return Finding(Status.OK, name, f"{len(documents)} elements resolved; session files current")
 
 
@@ -333,17 +331,15 @@ def _prompt_size_finding(
     return Finding(Status.OK, name, f"full {full} words; shortest {shortest} words")
 
 
-def _session_findings(documents: list[Document], directory: Path, modes: Modes, loads_you: bool) -> list[Finding]:
-    """Check the four session files against the stack; a faulty file fails for the pair the flags load, any other problem, an absent file included, warns."""
+def _session_findings(
+    documents: list[Document], directory: Path, pairs: Sequence[SessionFiles], loaded: SessionFiles | None,
+) -> list[Finding]:
+    """Check each session file of the pairs against the stack, in order; loaded is the pair the prompt would load, None when it loads none of them."""
     return [
-        _session_finding(name, pair.fix_command, directory, documents, loaded=loads_you and pair == _loaded_pair(modes))
-        for pair in (FULL_FILES, MINIFIED_FILES)
-        for name in (pair.interplay, pair.commitments)
+        _session_finding(path, pair.fix_command, directory, documents, loaded=pair == loaded)
+        for pair in pairs
+        for path in pair.paths
     ]
-
-
-def _loaded_pair(modes: Modes) -> SessionFiles:
-    return MINIFIED_FILES if modes.minified else FULL_FILES
 
 
 def _preamble_finding(directory: Path) -> Finding:
@@ -479,16 +475,12 @@ def _word_count(texts: Iterable[str]) -> int:
 
 
 def _session_finding(name: str, fix_command: str, directory: Path, documents: list[Document], loaded: bool) -> Finding:
+    """Report the session file as current, or its problem: a FAIL for a faulty file the prompt would load, else a WARN, an absent file included."""
     text = read_if_present(directory / name)
     problem = session_file_problem(name, text, documents, fix_command)
     if problem is None:
         return Finding(Status.OK, name, "current")
-    return Finding(_session_problem_status(absent=text is None, loaded=loaded), name, problem)
-
-
-def _session_problem_status(*, absent: bool, loaded: bool) -> Status:
-    """Say how serious a session file's problem is: a FAIL for a faulty file the prompt would load, else a WARN, an absent file included."""
-    return Status.FAIL if loaded and not absent else Status.WARN
+    return Finding(Status.FAIL if loaded and text is not None else Status.WARN, name, problem)
 
 
 def _is_plugin_skill(element: Element) -> bool:
