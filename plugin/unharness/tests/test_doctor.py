@@ -363,6 +363,20 @@ def test_a_keys_line_reports_the_first_of_its_warns_in_file_order_whether_the_fi
     )
 
 
+def test_a_keys_line_names_its_stale_commitments_before_its_stale_minified_interplay(host, project, capsys):
+    write(project, AGENT_CONFIG)
+    write_agent_files(project, host / "login", "implementer")
+    _, commitments, minified_interplay, _ = AGENT_PAIRS["implementer"]
+    for name in (commitments, minified_interplay):
+        write(project.parent.parent / name, STALE_FILE)
+
+    _, lines = doctor(capsys, "--config", str(project))
+
+    assert finding(lines, "stack subagents.implementer") == (
+        f"WARN stack subagents.implementer: {commitments} is stale (changed: dry); run {WRITING_SKILL} implementer"
+    )
+
+
 def test_a_stale_minified_agent_file_is_the_problem_when_the_full_pair_is_current(host, project, capsys):
     write(project, AGENT_CONFIG)
     write_agent_files(project, host / "login", "implementer", count=2)
