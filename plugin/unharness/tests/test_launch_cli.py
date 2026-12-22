@@ -150,9 +150,11 @@ def test_a_bare_call_in_a_project_with_a_stale_file_runs_the_launcher_with_the_s
 
 
 def test_a_bare_call_without_a_launcher_prints_the_command_that_names_the_empty_file(tmp_path):
-    run = run_launch_at_a_terminal(tmp_path)
+    versioned_launcher(tmp_path, "claude")
 
-    assert run.returncode == 0
+    run = run_launch_at_a_terminal(tmp_path, VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
+
+    assert (run.returncode, run.stderr) == (0, "")
     assert str(cached(tmp_path, "")) in shlex.split(run.stdout)
 
 
