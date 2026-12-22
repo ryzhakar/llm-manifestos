@@ -24,7 +24,7 @@ def tagline_of(path):
     raise AssertionError("no tagline in " + path)
 
 
-def run_hook(script, config, stdin="", plugin_root=PLUGIN_ROOT, files=None, setup_dirs=(), hooks=HOOKS, **extra_env):
+def run_hook(script, config, stdin="", files=None, setup_dirs=(), hooks=HOOKS, **extra_env):
     """Run one hook in a fresh project folder, with no config file when config is None; the folder's path rides on the result as `project`."""
     with tempfile.TemporaryDirectory() as project:
         if config is not None:
@@ -37,7 +37,7 @@ def run_hook(script, config, stdin="", plugin_root=PLUGIN_ROOT, files=None, setu
             with open(os.path.join(project, name), "w") as f:
                 f.write(text)
         env = {k: v for k, v in os.environ.items() if k != "UNHARNESS"}
-        env.update(CLAUDE_PLUGIN_ROOT=plugin_root, CLAUDE_PROJECT_DIR=project, **extra_env)
+        env.update(CLAUDE_PLUGIN_ROOT=PLUGIN_ROOT, CLAUDE_PROJECT_DIR=project, **extra_env)
         result = subprocess.run(
             ["bash", os.path.join(hooks, script)],
             input=stdin, capture_output=True, text=True, env=env, timeout=30,
