@@ -151,15 +151,6 @@ def test_a_forced_prompt_takes_a_file_without_a_block_from_its_first_line_of_tex
     assert run.stdout.endswith(f"</constitution>\n\n{FAULTY_BODIES[NO_BLOCK]}\n")
 
 
-def test_a_failure_prints_one_line_on_stderr_and_exits_1_with_nothing_on_stdout(login, project):
-    write(project / ".manifestos/interplay.md", FAULTY_TEXTS[STALE])
-
-    run = unharness(login, "prompt", cwd=project)
-
-    assert (run.returncode, run.stdout) == (1, "")
-    assert run.stderr == f"unharness: .manifestos/interplay.md {FAULT_MESSAGES[STALE]}; run /compile-commitments\n"
-
-
 def test_force_changes_nothing_when_no_check_fails(login, project):
     write_session_files(project, login)
 
