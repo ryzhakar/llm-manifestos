@@ -33,6 +33,13 @@ Trigger when users request manifestos or manifesto tone. Name the enemy, strip h
 
 ---
 
+### [require-binding](skills/require-binding/SKILL.md)
+
+Chooses how a launching agent requires a subagent's binding and how that agent sees the binding report, among seven ways, by what the two agents can do. Use it before launching a subagent that must bind.
+
+
+---
+
 ## Agents
 
 ### [maximalist-reviewer](agents/maximalist-reviewer.md)
