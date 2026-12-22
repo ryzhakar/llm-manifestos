@@ -79,7 +79,7 @@ def select_cover(
     located_singles = [located for slug in slugs if (located := locate_single(slug, directory, plugin_folder))]
     located_stacks = locate_stacks(slugs, directory, plugin_folder) if mode.stacks else []
     for located in (*located_singles, *located_stacks):
-        if problem := digest_problem(located, read_index(index_path_of(located.path)), hashes):
+        if problem := digest_problem(located, index_of(located), hashes):
             on_fault(problem)
     singles = {located.stem: read_digest(located) for located in located_singles}
     stacks = [read_digest(located) for located in located_stacks]
@@ -182,6 +182,11 @@ def read_index(path: Path) -> dict[str, dict[str, str]]:
             f"{path} is not a JSON object of stems to slug hashes; fix or delete it, then run unharness stamp on each digest it covers"
         )
     return index
+
+
+def index_of(located: Located) -> dict[str, dict[str, str]]:
+    """Return the index that covers the digest."""
+    return read_index(index_path_of(located.path))
 
 
 def _is_index(value: object) -> bool:
