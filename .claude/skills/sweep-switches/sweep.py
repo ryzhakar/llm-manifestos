@@ -138,12 +138,12 @@ def documented(pages):
     return env, settings
 
 
-def load_record(path):
+def load_record(path: Path) -> dict:
     """Return the sweep record stored at path."""
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def holds_code_names(record):
+def holds_code_names(record: dict) -> bool:
     """Tell whether the record holds names read from the version's code."""
     return record["settings_candidates"] is not None
 
@@ -193,12 +193,12 @@ def section(title, items):
     return f"## {title}\n\n{body}\n"
 
 
-def heading(version, source):
+def heading(version: str, source: str) -> str:
     """Return the title and the source line that open every report."""
     return f"# Switch sweep of {version}\n\nSource: {source}\n"
 
 
-def unread_report(version, source):
+def unread_report(version: str, source: str) -> str:
     """Return the report of a version whose code names the script cannot read."""
     return (f"{heading(version, source)}\nCode names not read: {version} ships its JavaScript as bytecode, "
             "which sweep.py cannot read.")
