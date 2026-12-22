@@ -372,7 +372,21 @@ class PropagationDuty(unittest.TestCase):
                 self.assertNotIn("Write the command form", r.stdout)
 
 
+LAST_FOOTER_SENTENCES = (
+    ("session-start.sh", "If it conflicts with configured elements, flag the tension explicitly and ask the user for disambiguation priority."),
+    ("post-compact.sh", "Once re-specified, load and bind them using the same full protocol and layer them on top of the base stack."),
+)
+
+
 class MainSessionFooter(unittest.TestCase):
+    def test_the_context_ends_with_the_last_sentence_on_the_elements_a_user_adds(self):
+        for script, last_sentence in LAST_FOOTER_SENTENCES:
+            with self.subTest(script):
+                r = run_hook(script, HAPPY)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                _, user_elements_block = injected_context(script, r.stdout).split("\n## User-Provided Constitution Elements\n")
+                self.assertEqual(user_elements_block[-len(last_sentence):], last_sentence)
+
     def test_the_footer_takes_the_elements_a_user_adds_and_gives_no_order_for_launching_a_subagent(self):
         for script in ("session-start.sh", "post-compact.sh"):
             with self.subTest(script):
