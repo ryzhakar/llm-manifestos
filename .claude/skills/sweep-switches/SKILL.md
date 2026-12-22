@@ -28,8 +28,8 @@ Confirm a switch that changes behavior and no request text, such as a compaction
 </capture-each-candidate>
 
 <record-the-result>
-Add the version to the `verified` list of each registry entry its captures confirm, and edit nothing else in the entry unless a capture shows the entry wrong.
-Never add a version to an entry whose capture failed or never ran.
+Add the version to the `verified` list of each registry entry its checks confirm, and edit nothing else in the entry unless a check shows the entry wrong.
+Never add a version to an entry whose check failed or never ran.
 Commit the new sweep file and the registry change together with a `type(scope): subject` message of at most ten words.
 Then run `unharness switches`, paste its output between the README markers, and run the test suite.
 </record-the-result>
