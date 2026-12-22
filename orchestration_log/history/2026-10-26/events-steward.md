@@ -211,3 +211,4 @@
 2026-12-22T14:25+0200 | self | state | switch-registry-2-1-355: spec PASS after the TodoWrite nudge was captured; quality review started; a third new switch left out (queue 133)
 2026-12-22T14:31+0200 | self | state | switch-registry-2-1-355 integrated at a255a55 (640 and 40) after two fix cycles, one of evidence and one of a test
 2026-12-22T14:45+0200 | self | decision | the 4.6.0 spec part accepted and appended to the spec (queue 134)
+2026-12-22T14:46+0200 | self | delegation | 4.6.0: tests-hold-gaps, launch-and-clear, and sweep-unread-version started side by side; prompt-and-doctor follows the first
