@@ -195,6 +195,7 @@ In a line, `<agent>` stands for `you` or `subagents.<key>`, and `<list>` for an 
 | `no digest for <slug>: tried <local path> and <plugin path>; run /compile-digest <slug>` | a digest flag, and no single or stack digest covers the manifesto |
 | `<digest path> has no entry in <index path>; run unharness stamp <digest path>` | a digest the flags load, and its index lacks its stem or holds an entry for other slugs |
 | `<digest path> is stale (changed: <slug>, ...); run /compile-digest <slug> ...` | a manifesto changed since its digest was stamped |
+| `<digest path> cannot be read: not UTF-8 text` | a digest that a digest flag makes `prompt` read and that is not UTF-8 text |
 | `<index path> is not a JSON object of stems to slug hashes; fix or delete it, then run unharness stamp on each digest it covers` | a malformed `index.json` |
 | `no cover without overlap; add --overlap or run /compile-digest <slug> for each of: <slugs>` | stack digests cover a manifesto that has no single digest, and every choice of them overlaps |
 | `no digest at <path>`, `<name> is not named by sorted, distinct slugs joined by +` | `unharness stamp` on a missing file, or on a stem with unsorted or repeated slugs |
