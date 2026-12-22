@@ -2,7 +2,9 @@
 
 import errno
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 from stat import S_ISREG
 
@@ -78,8 +80,9 @@ def select_cover(
     _require_each_once(slugs)
     located_singles = [located for slug in slugs if (located := locate_single(slug, directory, plugin_folder))]
     located_stacks = locate_stacks(slugs, directory, plugin_folder) if mode.stacks else []
+    read_index_once = cache(read_index)
     for located in (*located_singles, *located_stacks):
-        if problem := digest_problem(located, index_of(located), hashes):
+        if problem := digest_problem(located, index_of(located, read_index_once), hashes):
             on_fault(problem)
     singles = {located.stem: read_digest(located) for located in located_singles}
     stacks = [read_digest(located) for located in located_stacks]
@@ -184,9 +187,11 @@ def read_index(path: Path) -> dict[str, dict[str, str]]:
     return index
 
 
-def index_of(located: Located) -> dict[str, dict[str, str]]:
-    """Return the index that covers the digest."""
-    return read_index(index_path_of(located.path))
+def index_of(
+    located: Located, read: Callable[[Path], dict[str, dict[str, str]]] = read_index,
+) -> dict[str, dict[str, str]]:
+    """Return what read gives for the index that covers the digest."""
+    return read(index_path_of(located.path))
 
 
 def _is_index(value: object) -> bool:
