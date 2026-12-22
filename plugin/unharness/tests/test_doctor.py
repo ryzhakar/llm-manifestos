@@ -238,6 +238,7 @@ FULL_PAIR = (".manifestos/interplay.md", ".manifestos/commitments.md")
 MINIFIED_PAIR = (".manifestos/interplay.min.md", ".manifestos/commitments.min.md")
 WRITING_SKILL = "/compile-commitments"
 STALE_FILE = f"<stack>\ndry {'0' * 64}\n</stack>\n\nBound.\n"
+FILE_WITHOUT_A_BLOCK = "no block\n"
 
 
 def write_session_files(project: Path, login: Path, names: tuple[str, ...], key: str | None = None) -> None:
@@ -354,7 +355,7 @@ def test_a_keys_line_reports_its_first_fail_else_its_first_warn_among_the_four_f
 
 def test_a_keys_line_reports_the_first_of_its_warns_in_file_order_whether_the_file_is_absent_or_faulty(project, capsys):
     write(project, AGENT_CONFIG)
-    write(project.parent.parent / AGENT_PAIRS["implementer"][0], "no block\n")
+    write(project.parent.parent / AGENT_PAIRS["implementer"][0], FILE_WITHOUT_A_BLOCK)
 
     _, lines = doctor(capsys, "--config", str(project))
 
@@ -381,7 +382,7 @@ def test_a_stale_minified_agent_file_is_the_problem_when_the_full_pair_is_curren
     write(project, AGENT_CONFIG)
     write_agent_files(project, host / "login", "implementer", count=2)
     write_agent_files(project, host / "login", "other")
-    write(project.parent.parent / AGENT_PAIRS["implementer"][2], "no block\n")
+    write(project.parent.parent / AGENT_PAIRS["implementer"][2], FILE_WITHOUT_A_BLOCK)
 
     _, lines = doctor(capsys, "--config", str(project))
 
@@ -466,8 +467,8 @@ def test_a_type_that_matches_no_key_in_a_config_without_subagents_fails_with_key
 
 def test_a_faulty_file_of_the_matched_key_fails_while_the_other_keys_only_warn(project, capsys):
     write(project, AGENT_CONFIG)
-    write(project.parent.parent / AGENT_PAIRS["implementer"][0], "no block\n")
-    write(project.parent.parent / AGENT_PAIRS["other"][0], "no block\n")
+    write(project.parent.parent / AGENT_PAIRS["implementer"][0], FILE_WITHOUT_A_BLOCK)
+    write(project.parent.parent / AGENT_PAIRS["other"][0], FILE_WITHOUT_A_BLOCK)
 
     _, lines = doctor(capsys, "--config", str(project), "--agent", "implementer")
 
@@ -485,8 +486,8 @@ def test_a_problem_in_the_matched_keys_elements_fails(project, capsys):
 
 def test_a_fall_through_type_fails_the_other_keys_problems(project, capsys):
     write(project, AGENT_CONFIG)
-    write(project.parent.parent / AGENT_PAIRS["implementer"][0], "no block\n")
-    write(project.parent.parent / AGENT_PAIRS["other"][0], "no block\n")
+    write(project.parent.parent / AGENT_PAIRS["implementer"][0], FILE_WITHOUT_A_BLOCK)
+    write(project.parent.parent / AGENT_PAIRS["other"][0], FILE_WITHOUT_A_BLOCK)
 
     _, lines = doctor(capsys, "--config", str(project), "--agent", "reviewer")
 
@@ -497,7 +498,7 @@ def test_a_fall_through_type_fails_the_other_keys_problems(project, capsys):
 def test_the_matched_keys_minified_pair_fails_only_under_the_minified_flag(host, project, capsys):
     write(project, AGENT_CONFIG)
     write_agent_files(project, host / "login", "implementer", count=2)
-    write(project.parent.parent / AGENT_PAIRS["implementer"][2], "no block\n")
+    write(project.parent.parent / AGENT_PAIRS["implementer"][2], FILE_WITHOUT_A_BLOCK)
 
     _, plain = doctor(capsys, "--config", str(project), "--agent", "implementer")
     _, minified = doctor(capsys, "--config", str(project), "--agent", "implementer", "--minified")
@@ -531,7 +532,7 @@ def test_the_you_stack_only_warns_when_agent_names_another_stack(project, capsys
 def test_the_main_stacks_session_files_only_warn_when_agent_names_another_stack(host, project, capsys, files_without_a_block):
     write(project, AGENT_CONFIG)
     for name in files_without_a_block:
-        write(project.parent.parent / name, "no block\n")
+        write(project.parent.parent / name, FILE_WITHOUT_A_BLOCK)
     write_agent_files(project, host / "login", "implementer")
     write_agent_files(project, host / "login", "other")
 
@@ -815,7 +816,7 @@ WORKER_DIGEST_FAULTS = [
 def test_the_matched_keys_line_fails_with_the_digest_message_that_stops_its_prompt_before_a_faulty_session_file(
     worker_project, capsys, flag, files, fault,
 ):
-    write(worker_project.parent.parent / WORKER_FILES[0], "no block\n")
+    write(worker_project.parent.parent / WORKER_FILES[0], FILE_WITHOUT_A_BLOCK)
     for name, content in files.items():
         path = worker_project.parent / name
         path.unlink() if content is None else path.write_bytes(content)
@@ -833,7 +834,7 @@ def test_the_matched_keys_line_fails_with_the_digest_message_that_stops_its_prom
 def test_a_matched_key_with_usable_digests_has_its_session_files_judged_under_a_digest_flag(host, worker_project, capsys, flag):
     write_session_files(worker_project, host / "login", WORKER_FILES, key="worker")
     _, current = doctor(capsys, "--config", str(worker_project), "--agent", "worker", flag)
-    write(worker_project.parent.parent / WORKER_FILES[1], "no block\n")
+    write(worker_project.parent.parent / WORKER_FILES[1], FILE_WITHOUT_A_BLOCK)
     _, faulty = doctor(capsys, "--config", str(worker_project), "--agent", "worker", flag)
 
     assert finding(current, "stack subagents.worker") == "OK stack subagents.worker: 3 elements resolved; session files current"
@@ -996,7 +997,7 @@ def test_a_stale_single_fails_under_stack_digests_since_the_flag_implies_digests
 
 @needs_digests
 @pytest.mark.parametrize("compiled_files, faulty_text", [
-    (FULL_PAIR + MINIFIED_PAIR, None), ((), None), (FULL_PAIR + MINIFIED_PAIR, STALE_FILE), (FULL_PAIR + MINIFIED_PAIR, "no block\n"),
+    (FULL_PAIR + MINIFIED_PAIR, None), ((), None), (FULL_PAIR + MINIFIED_PAIR, STALE_FILE), (FULL_PAIR + MINIFIED_PAIR, FILE_WITHOUT_A_BLOCK),
 ], ids=["compiled", "uncompiled", "one-stale-of-each-pair", "one-without-a-block-of-each-pair"])
 @pytest.mark.parametrize("config", [
     "you:\n  - name: dry\n",
