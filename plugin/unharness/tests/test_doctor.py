@@ -237,6 +237,7 @@ def test_a_plugin_skill_that_does_not_resolve_fails_as_an_element_and_gets_no_ve
 FULL_PAIR = (".manifestos/interplay.md", ".manifestos/commitments.md")
 MINIFIED_PAIR = (".manifestos/interplay.min.md", ".manifestos/commitments.min.md")
 WRITING_SKILL = "/compile-commitments"
+STALE_FILE = f"<stack>\ndry {'0' * 64}\n</stack>\n\nBound.\n"
 
 
 def write_session_files(project: Path, login: Path, names: tuple[str, ...], body: str = "Bound.\n", key: str | None = None) -> None:
@@ -289,6 +290,17 @@ def test_a_stale_session_file_reports_the_changed_element(host, project, capsys)
     assert finding(lines, MINIFIED_PAIR[0]).startswith(f"WARN {MINIFIED_PAIR[0]}: {MINIFIED_PAIR[0]} is stale")
 
 
+def test_under_the_minified_flag_a_stale_min_file_fails_and_a_stale_full_file_only_warns(project, capsys):
+    full, minified = FULL_PAIR[0], MINIFIED_PAIR[0]
+    for name in (full, minified):
+        write(project.parent.parent / name, STALE_FILE)
+
+    _, lines = doctor(capsys, "--config", str(project), "--minified")
+
+    assert finding(lines, minified) == f"FAIL {minified}: {minified} is stale (changed: dry, write-well); run {WRITING_SKILL}"
+    assert finding(lines, full) == f"WARN {full}: {full} is stale (changed: dry, write-well); run {WRITING_SKILL}"
+
+
 AGENT_CONFIG = CONFIG + "subagents:\n  implementer:\n    - name: dry\n  other:\n    - name: dry\n    - name: write-well\n      source: skill agent-conduct:write-well\n"
 AGENT_PAIRS = {key: tuple(f".manifestos/agents/{key}/{name}" for name in ("interplay.md", "commitments.md", "interplay.min.md", "commitments.min.md")) for key in ("implementer", "other")}
 
@@ -327,7 +339,7 @@ def test_a_keys_line_reports_its_first_fail_else_its_first_warn_among_the_four_f
     write_agent_files(project, host / "login", "implementer")
     absent, stale = AGENT_PAIRS["implementer"][0], AGENT_PAIRS["implementer"][3]
     (project.parent.parent / absent).unlink()
-    write(project.parent.parent / stale, f"<stack>\ndry {'0' * 64}\n</stack>\n\nBound.\n")
+    write(project.parent.parent / stale, STALE_FILE)
 
     _, minified = doctor(capsys, "--config", str(project), "--agent", "implementer", "--minified")
     _, full = doctor(capsys, "--config", str(project), "--agent", "implementer")
