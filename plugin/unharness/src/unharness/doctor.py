@@ -11,12 +11,9 @@ from pathlib import Path
 from unharness.compile import (
     FULL_FILES,
     MINIFIED_FILES,
-    STACK_BLOCK,
     SessionFiles,
-    agent_blocks_in_tags,
     agent_files,
-    constitution_block,
-    harness_block,
+    compile_prompt,
     session_file_problem,
 )
 from unharness.config import (
@@ -320,15 +317,28 @@ def _prompt_size_finding(
 ) -> Finding:
     """Count the words of the full prompt and of the shortest one, the blocks of you included; warn when the shortest cannot compile."""
     name = "prompt size"
-    preamble = harness_block(load_preamble(directory).text)
-    tagged_blocks = agent_blocks_in_tags(blocks)
-    full = _word_count([preamble, *tagged_blocks, constitution_block(documents), *_session_bodies(directory, FULL_FILES)])
+    full = _prompt_word_count(documents, documents, directory, FULL_FILES, blocks)
     try:
-        shortest_blocks = constitution_blocks(elements, documents, directory, plugin, STACKS_WITH_OVERLAP)
+        cover_blocks = constitution_blocks(elements, documents, directory, plugin, STACKS_WITH_OVERLAP)
     except UnharnessError as error:
         return Finding(Status.WARN, name, f"shortest mode cannot compile: {error}")
-    shortest = _word_count([preamble, *tagged_blocks, constitution_block(shortest_blocks), *_session_bodies(directory, MINIFIED_FILES)])
+    shortest = _prompt_word_count(documents, cover_blocks, directory, MINIFIED_FILES, blocks)
     return Finding(Status.OK, name, f"full {full} words; shortest {shortest} words")
+
+
+def _prompt_word_count(
+    documents: list[Document], constitution: list[Document], directory: Path, files: SessionFiles, blocks: list[Document],
+) -> int:
+    """Count the words of the prompt with that constitution and that pair of session files, a faulty file taken in as under --force."""
+    interplay, commitments = (read_if_present(directory / path) for path in files.paths)
+    prompt = compile_prompt(
+        documents, load_preamble(directory).text, interplay, commitments, constitution, files, blocks, _take_faulty_file,
+    )
+    return _word_count([prompt])
+
+
+def _take_faulty_file(problem: str) -> None:
+    """Let a faulty session file into the counted prompt, since its own line reports the problem."""
 
 
 def _session_findings(
@@ -463,11 +473,6 @@ def _usable_finding(located: Located, hashes: dict[str, str], loaded: bool) -> F
 
 def _in_render_order(slugs: list[str], digests: list[Digest]) -> list[Digest]:
     return sorted(digests, key=lambda digest: (min(slugs.index(slug) for slug in slugs_of(digest.stem)), digest.stem))
-
-
-def _session_bodies(directory: Path, files: SessionFiles) -> list[str]:
-    texts = [read_if_present(directory / name) for name in (files.interplay, files.commitments)]
-    return [STACK_BLOCK.sub("", text, count=1) for text in texts if text is not None]
 
 
 def _word_count(texts: Iterable[str]) -> int:

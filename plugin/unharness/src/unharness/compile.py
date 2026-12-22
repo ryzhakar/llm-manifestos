@@ -64,21 +64,11 @@ def compile_prompt(
             on_fault(problem)
     session_bodies = [STACK_BLOCK.sub("", text).strip() for _, text in present]
     return "\n\n".join([
-        harness_block(preamble),
-        *agent_blocks_in_tags(agent_blocks),
+        f"<harness>\n{preamble.strip()}\n</harness>",
+        *map(_tagged, agent_blocks),
         constitution_block(constitution),
         *session_bodies,
     ])
-
-
-def harness_block(preamble: str) -> str:
-    """Return the preamble in its tags, the first block of the system prompt."""
-    return f"<harness>\n{preamble.strip()}\n</harness>"
-
-
-def agent_blocks_in_tags(blocks: Sequence[Document]) -> list[str]:
-    """Return each of the agent's blocks in its own tags, the parts of the prompt between the harness and the constitution."""
-    return [_tagged(block) for block in blocks]
 
 
 def stack_view(documents: list[Document]) -> str:
