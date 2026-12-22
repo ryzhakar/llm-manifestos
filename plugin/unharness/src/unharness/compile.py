@@ -59,16 +59,16 @@ def compile_prompt(
     on_fault: FaultHandler = stop_at_fault,
 ) -> str:
     """Return the system prompt: preamble, the agent's blocks, constitution, interplay, commitments; leave out an absent session file and take a faulty one if on_fault returns."""
-    session_files = [
-        _session_file_body(name, text, documents, files.fix_command, on_fault)
-        for name, text in ((files.interplay, interplay), (files.commitments, commitments))
-        if text is not None
-    ]
+    present = [(name, text) for name, text in ((files.interplay, interplay), (files.commitments, commitments)) if text is not None]
+    for name, text in present:
+        if problem := session_file_problem(name, text, documents, files.fix_command):
+            on_fault(problem)
+    session_bodies = [STACK_BLOCK.sub("", text).strip() for _, text in present]
     return "\n\n".join([
         harness_block(preamble),
         *agent_blocks_in_tags(agent_blocks),
         constitution_block(documents if constitution is None else constitution),
-        *session_files,
+        *session_bodies,
     ])
 
 
@@ -106,19 +106,6 @@ def _tagged(block: Document) -> str:
     return f"<{block.name}{governs}>\n{block.text}\n</{block.name}>"
 
 
-def _session_file_body(file_name: str, text: str, documents: list[Document], fix_command: str, on_fault: FaultHandler) -> str:
-    """Return the session file without its stack block, after telling on_fault if it has no stack block or is stale."""
-    recorded = STACK_BLOCK.match(text)
-    if not recorded:
-        on_fault(f"{file_name} has no <stack> block; run {fix_command}")
-        return text.strip()
-    current_lines = _stack_lines(documents)
-    recorded_lines = recorded.group(1).split("\n")
-    if recorded_lines != current_lines:
-        on_fault(f"{file_name} is stale ({_difference(recorded_lines, current_lines)}); run {fix_command}")
-    return text[recorded.end():].strip()
-
-
 def _difference(recorded_lines: list[str], current_lines: list[str]) -> str:
     recorded, current = Counter(recorded_lines), Counter(current_lines)
     changed = sorted({line.split(" ")[0] for line in (recorded - current) + (current - recorded)})
@@ -141,8 +128,10 @@ def session_file_problem(file_name: str, text: str | None, documents: list[Docum
     """Return why the session file is not current, None when it is."""
     if text is None:
         return f"{file_name} is missing; run {fix_command}"
-    try:
-        _session_file_body(file_name, text, documents, fix_command, stop_at_fault)
-    except UnharnessError as error:
-        return str(error)
+    recorded = STACK_BLOCK.match(text)
+    if not recorded:
+        return f"{file_name} has no <stack> block; run {fix_command}"
+    recorded_lines, current_lines = recorded.group(1).split("\n"), _stack_lines(documents)
+    if recorded_lines != current_lines:
+        return f"{file_name} is stale ({_difference(recorded_lines, current_lines)}); run {fix_command}"
     return None
