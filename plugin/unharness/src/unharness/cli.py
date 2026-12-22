@@ -13,6 +13,7 @@ from unharness.compile import (
     compile_prompt,
     session_file_diff,
     stack_view,
+    stop_at_fault,
 )
 from unharness.config import (
     CONFIG_PATH,
@@ -199,7 +200,13 @@ def _output(arguments: argparse.Namespace, login: Path) -> str:
         constitution_blocks(agent.stack, documents, config.directory, manifesto_plugin_dir(config.registry, login), mode),
         session_files,
         blocks,
+        _warn_of_fault if arguments.force else stop_at_fault,
     )
+
+
+def _warn_of_fault(message: str) -> None:
+    """Write the message of a failed check as one warning line on stderr."""
+    print(f"unharness: warning: {message}", file=sys.stderr)
 
 
 def _agent_to_bind(config: Config, agent_type: str | None) -> tuple[Agent, str | None]:

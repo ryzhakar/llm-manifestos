@@ -2,9 +2,10 @@
 
 import difflib
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import PurePosixPath
+from typing import NoReturn
 
 from unharness.config import (
     AGENTS_PATH,
@@ -21,6 +22,13 @@ DOUBLE_QUOTE = '"'
 SINGLE_QUOTE = "'"
 WRITING_SKILL = "/compile-commitments"
 CURRENT_LABEL = "current"
+
+FaultHandler = Callable[[str], None]
+
+
+def stop_at_fault(message: str) -> NoReturn:
+    """Stop with the message of the check that a text failed."""
+    raise UnharnessError(message)
 
 
 @dataclass(frozen=True)
@@ -47,10 +55,11 @@ def agent_files(files: SessionFiles, key: str) -> SessionFiles:
 def compile_prompt(
     documents: list[Document], preamble: str, interplay: str | None, commitments: str | None,
     constitution: Sequence[Document] | None = None, files: SessionFiles = FULL_FILES, agent_blocks: Sequence[Document] = (),
+    on_fault: FaultHandler = stop_at_fault,
 ) -> str:
-    """Return the system prompt: preamble, the agent's blocks, constitution, interplay, commitments; leave out an absent session file and stop if a present one is faulty."""
+    """Return the system prompt: preamble, the agent's blocks, constitution, interplay, commitments; leave out an absent session file and take a faulty one if on_fault returns."""
     session_files = [
-        _current_body(name, text, documents, files.fix_command)
+        _session_file_body(name, text, documents, files.fix_command, on_fault)
         for name, text in ((files.interplay, interplay), (files.commitments, commitments))
         if text is not None
     ]
@@ -96,15 +105,16 @@ def _tagged(block: Document) -> str:
     return f"<{block.name}{governs}>\n{block.text}\n</{block.name}>"
 
 
-def _current_body(file_name: str, text: str, documents: list[Document], fix_command: str) -> str:
-    """Return the session file without its stack block, or stop if it has no stack block or is stale."""
+def _session_file_body(file_name: str, text: str, documents: list[Document], fix_command: str, on_fault: FaultHandler) -> str:
+    """Return the session file without its stack block, after telling on_fault if it has no stack block or is stale."""
     recorded = STACK_BLOCK.match(text)
     if not recorded:
-        raise UnharnessError(f"{file_name} has no <stack> block; run {fix_command}")
+        on_fault(f"{file_name} has no <stack> block; run {fix_command}")
+        return text.strip()
     current_lines = _stack_lines(documents)
     recorded_lines = recorded.group(1).split("\n")
     if recorded_lines != current_lines:
-        raise UnharnessError(f"{file_name} is stale ({_difference(recorded_lines, current_lines)}); run {fix_command}")
+        on_fault(f"{file_name} is stale ({_difference(recorded_lines, current_lines)}); run {fix_command}")
     return text[recorded.end():].strip()
 
 
@@ -130,7 +140,7 @@ def session_file_problem(file_name: str, text: str | None, documents: list[Docum
     if text is None:
         return f"{file_name} is missing; run {fix_command}"
     try:
-        _current_body(file_name, text, documents, fix_command)
+        _session_file_body(file_name, text, documents, fix_command, stop_at_fault)
     except UnharnessError as error:
         return str(error)
     return None

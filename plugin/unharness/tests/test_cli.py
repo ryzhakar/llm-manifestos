@@ -119,6 +119,27 @@ def test_prompt_leaves_out_each_absent_file_and_stops_at_the_first_faulty_one_in
         assert run.stdout.endswith("\n\n".join(["</constitution>", *present]) + "\n")
 
 
+@pytest.mark.parametrize("commitments_state", [ABSENT, CURRENT, STALE, NO_BLOCK])
+@pytest.mark.parametrize("interplay_state", [ABSENT, CURRENT, STALE, NO_BLOCK])
+def test_a_forced_prompt_takes_each_faulty_file_with_one_warning_line_interplay_first(
+    login, project, interplay_state, commitments_state,
+):
+    write_session_files(project, login)
+    states = {"interplay.md": interplay_state, "commitments.md": commitments_state}
+    for name, state in states.items():
+        put_in_state(project / ".manifestos" / name, state)
+
+    run = unharness(login, "prompt", "--force", cwd=project)
+
+    bodies = [{CURRENT: SESSION_PARTS[name], STALE: "Old.", NO_BLOCK: "No block."}[state] for name, state in states.items() if state != ABSENT]
+    warnings = [
+        f"unharness: warning: .manifestos/{name} {FAULT_MESSAGES[state]}; run /compile-commitments\n"
+        for name, state in states.items() if state in FAULT_MESSAGES
+    ]
+    assert (run.returncode, run.stderr) == (0, "".join(warnings))
+    assert run.stdout.endswith("\n\n".join(["</constitution>", *bodies]) + "\n")
+
+
 def test_a_failure_prints_one_line_on_stderr_and_exits_1_with_nothing_on_stdout(login, project):
     write(project / ".manifestos/interplay.md", f"<stack>\ndry {'0' * 64} one home\n</stack>\n\n<interplay>\nOld.\n</interplay>\n")
 
