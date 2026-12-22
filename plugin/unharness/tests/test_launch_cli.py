@@ -16,6 +16,7 @@ HANG_TIMEOUT_SECONDS = 20
 PROMPT = "You are bound.\n"
 EMPTY_PROMPT_FILE = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.md"
 REGISTRY_VERSION_OUTPUT = "2.1.355 (Claude Code)"
+LAUNCHER_NAME = "fakeclaude"
 LAUNCHER_STATUS = 3
 FAKE_LAUNCHER = f'#!/bin/sh\nprintf "%s\\n" "$@" > "$DUMP/argv"\nenv > "$DUMP/env"\nexit {LAUNCHER_STATUS}\n'
 VERSIONED_LAUNCHER = (
@@ -64,7 +65,7 @@ def run_launch_with_closed_stdin(tmp_path: Path, *arguments: str) -> subprocess.
 
 
 def fake_launcher(tmp_path: Path) -> None:
-    script = write(tmp_path / "bin" / "fakeclaude", FAKE_LAUNCHER)
+    script = write(tmp_path / "bin" / LAUNCHER_NAME, FAKE_LAUNCHER)
     script.chmod(0o755)
 
 
@@ -75,7 +76,7 @@ def cached(tmp_path: Path, prompt: str = PROMPT) -> Path:
 def test_a_launcher_on_the_path_replaces_the_process_and_its_status_comes_back(tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch(tmp_path, PROMPT, "--", "fakeclaude", "extra", "--flag")
+    run = run_launch(tmp_path, PROMPT, "--", LAUNCHER_NAME, "extra", "--flag")
 
     assert run.returncode == LAUNCHER_STATUS
     argv = (tmp_path / "argv").read_text().splitlines()
@@ -90,7 +91,7 @@ def test_a_launcher_on_the_path_replaces_the_process_and_its_status_comes_back(t
 def test_the_prompt_comes_from_stdin_when_no_argument_gives_it(tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch(tmp_path, "--keep-claude-md", "--", "fakeclaude", stdin=PROMPT)
+    run = run_launch(tmp_path, "--keep-claude-md", "--", LAUNCHER_NAME, stdin=PROMPT)
 
     assert run.returncode == LAUNCHER_STATUS
     assert cached(tmp_path).read_text() == PROMPT
@@ -137,7 +138,7 @@ def test_a_shell_function_defined_in_the_interactive_rc_file_is_the_launcher(tmp
 def test_a_bare_call_silently_runs_the_launcher_with_an_empty_prompt_file(tmp_path):
     versioned_launcher(tmp_path)
 
-    run = run_launch_at_a_terminal(tmp_path, "--", "fakeclaude", cwd=tmp_path, VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
+    run = run_launch_at_a_terminal(tmp_path, "--", LAUNCHER_NAME, cwd=tmp_path, VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
 
     assert (run.returncode, run.stdout, run.stderr) == (LAUNCHER_STATUS, "", "")
     empty_prompt_file = tmp_path / "cache" / "unharness" / EMPTY_PROMPT_FILE
@@ -153,7 +154,7 @@ def test_a_bare_call_in_a_project_with_a_stale_file_runs_the_launcher_with_the_s
     write(project / ".manifestos/interplay.md", f"<stack>\ndry {'0' * 64} one home\n</stack>\n\nOld.\n")
 
     run = run_launch_at_a_terminal(
-        tmp_path, "--", "fakeclaude", cwd=project, CLAUDE_CONFIG_DIR=str(login), VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT,
+        tmp_path, "--", LAUNCHER_NAME, cwd=project, CLAUDE_CONFIG_DIR=str(login), VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT,
     )
 
     assert (run.returncode, run.stderr) == (LAUNCHER_STATUS, "")
@@ -173,7 +174,7 @@ def test_a_bare_call_without_a_launcher_prints_the_command_that_names_the_empty_
 def test_a_prompt_argument_with_no_text_stops_at_a_terminal_before_anything_is_written_or_run(argument, tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch_at_a_terminal(tmp_path, argument, "--", "fakeclaude")
+    run = run_launch_at_a_terminal(tmp_path, argument, "--", LAUNCHER_NAME)
 
     assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: the prompt is empty\n")
     assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
@@ -182,7 +183,7 @@ def test_a_prompt_argument_with_no_text_stops_at_a_terminal_before_anything_is_w
 def test_a_piped_prompt_of_whitespace_stops_before_anything_is_written_or_run(tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch(tmp_path, "--", "fakeclaude", stdin=" \n")
+    run = run_launch(tmp_path, "--", LAUNCHER_NAME, stdin=" \n")
 
     assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: the prompt is empty\n")
     assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
@@ -191,7 +192,7 @@ def test_a_piped_prompt_of_whitespace_stops_before_anything_is_written_or_run(tm
 def test_a_closed_stdin_without_a_prompt_stops_before_anything_is_written_or_run(tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch_with_closed_stdin(tmp_path, "--", "fakeclaude")
+    run = run_launch_with_closed_stdin(tmp_path, "--", LAUNCHER_NAME)
 
     assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: the prompt is empty\n")
     assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
@@ -200,7 +201,7 @@ def test_a_closed_stdin_without_a_prompt_stops_before_anything_is_written_or_run
 def test_a_prompt_argument_runs_the_launcher_though_stdin_is_closed(tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch_with_closed_stdin(tmp_path, PROMPT, "--claude-version", "2.1.355", "--", "fakeclaude")
+    run = run_launch_with_closed_stdin(tmp_path, PROMPT, "--claude-version", "2.1.355", "--", LAUNCHER_NAME)
 
     assert (run.returncode, run.stdout, run.stderr) == (LAUNCHER_STATUS, "", "")
     assert cached(tmp_path).read_text() == PROMPT
@@ -210,21 +211,21 @@ def test_a_prompt_argument_runs_the_launcher_though_stdin_is_closed(tmp_path):
 def test_launch_refuses_force_as_an_unknown_argument_before_any_launcher_runs(tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch_at_a_terminal(tmp_path, "--force", "--", "fakeclaude")
+    run = run_launch_at_a_terminal(tmp_path, "--force", "--", LAUNCHER_NAME)
 
     assert run.returncode == 2
     assert run.stderr.endswith("unharness: error: unrecognized arguments: --force\n")
     assert not (tmp_path / "argv").exists()
 
 
-def versioned_launcher(tmp_path: Path, name: str = "fakeclaude") -> None:
+def versioned_launcher(tmp_path: Path, name: str = LAUNCHER_NAME) -> None:
     write(tmp_path / "bin" / name, VERSIONED_LAUNCHER).chmod(0o755)
 
 
 def test_a_launcher_on_the_path_is_asked_for_its_version_and_a_version_off_the_registry_gets_the_nearest_lower_set(tmp_path):
     versioned_launcher(tmp_path)
 
-    run = run_launch(tmp_path, PROMPT, "--", "fakeclaude", "--flag", VERSION_OUTPUT="2.1.312 (Claude Code)")
+    run = run_launch(tmp_path, PROMPT, "--", LAUNCHER_NAME, "--flag", VERSION_OUTPUT="2.1.312 (Claude Code)")
 
     assert run.returncode == LAUNCHER_STATUS
     assert run.stderr == "unharness: claude 2.1.312 is not in the switch registry; using switches verified at 2.1.309\n"
@@ -235,7 +236,7 @@ def test_a_launcher_on_the_path_is_asked_for_its_version_and_a_version_off_the_r
 def test_a_launcher_on_the_path_that_prints_the_registry_version_gets_no_note(tmp_path):
     versioned_launcher(tmp_path)
 
-    run = run_launch(tmp_path, PROMPT, "--", "fakeclaude", VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
+    run = run_launch(tmp_path, PROMPT, "--", LAUNCHER_NAME, VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
 
     assert (run.returncode, run.stderr) == (LAUNCHER_STATUS, "")
 
@@ -243,10 +244,10 @@ def test_a_launcher_on_the_path_that_prints_the_registry_version_gets_no_note(tm
 def test_a_launcher_that_prints_nothing_gets_the_newest_set_and_a_note(tmp_path):
     versioned_launcher(tmp_path)
 
-    run = run_launch(tmp_path, PROMPT, "--", "fakeclaude", VERSION_OUTPUT="")
+    run = run_launch(tmp_path, PROMPT, "--", LAUNCHER_NAME, VERSION_OUTPUT="")
 
     assert run.returncode == LAUNCHER_STATUS
-    assert run.stderr == "unharness: fakeclaude --version printed no version; using switches verified at 2.1.355\n"
+    assert run.stderr == f"unharness: {LAUNCHER_NAME} --version printed no version; using switches verified at 2.1.355\n"
 
 
 def test_a_launcher_off_the_path_is_asked_for_its_version_through_the_interactive_shell(tmp_path):
@@ -263,14 +264,14 @@ def test_a_launcher_off_the_path_is_asked_for_its_version_through_the_interactiv
 def test_claude_version_runs_nothing_to_find_the_version(tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch(tmp_path, PROMPT, "--claude-version", "2.1.309", "--", "fakeclaude")
+    run = run_launch(tmp_path, PROMPT, "--claude-version", "2.1.309", "--", LAUNCHER_NAME)
 
     assert (run.returncode, run.stderr) == (LAUNCHER_STATUS, "")
     assert (tmp_path / "argv").read_text().splitlines()[0] == "--system-prompt-file"
 
 
 def test_a_malformed_claude_version_fails_in_one_line_with_status_1(tmp_path):
-    run = run_launch(tmp_path, PROMPT, "--claude-version", "latest", "--", "fakeclaude")
+    run = run_launch(tmp_path, PROMPT, "--claude-version", "latest", "--", LAUNCHER_NAME)
 
     assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: --claude-version takes X.Y.Z, got latest\n")
 
@@ -278,7 +279,7 @@ def test_a_malformed_claude_version_fails_in_one_line_with_status_1(tmp_path):
 def test_a_size_out_of_bounds_fails_in_one_line_with_status_1_and_runs_nothing(tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch(tmp_path, PROMPT, "--autocompact", "1001k", "--", "fakeclaude")
+    run = run_launch(tmp_path, PROMPT, "--autocompact", "1001k", "--", LAUNCHER_NAME)
 
     message = "unharness: --autocompact takes a whole number of thousands of tokens from 100 to 1000, such as 500k; got 1001k\n"
     assert (run.returncode, run.stdout, run.stderr) == (1, "", message)
@@ -294,7 +295,7 @@ def test_a_size_out_of_bounds_fails_in_one_line_with_status_1_and_runs_nothing(t
 def test_the_launcher_may_compact_automatically_only_under_autocompact(autocompact, shell_exports, assignment, version, tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch(tmp_path, PROMPT, *autocompact, "--claude-version", version, "--", "fakeclaude", **shell_exports)
+    run = run_launch(tmp_path, PROMPT, *autocompact, "--claude-version", version, "--", LAUNCHER_NAME, **shell_exports)
 
     assert (run.returncode, run.stderr) == (LAUNCHER_STATUS, "")
     launcher_environment = (tmp_path / "env").read_text().splitlines()
@@ -305,6 +306,6 @@ def test_the_launcher_may_compact_automatically_only_under_autocompact(autocompa
 def test_the_last_autocompact_given_is_the_one_that_counts(sizes, status, tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch(tmp_path, PROMPT, *(word for size in sizes for word in ("--autocompact", size)), "--claude-version", "2.1.309", "--", "fakeclaude")
+    run = run_launch(tmp_path, PROMPT, *(word for size in sizes for word in ("--autocompact", size)), "--claude-version", "2.1.309", "--", LAUNCHER_NAME)
 
     assert run.returncode == status
