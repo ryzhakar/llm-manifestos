@@ -222,3 +222,4 @@
 2026-12-22T18:07+0200 | self | state | owed-work integrated at 4c67252 (711 and 41) after one fix cycle; 4.6.0 complete on its branch, release started
 2026-12-22T18:11+0200 | self | release | unharness and manifesto plugin 4.6.0 shipped at 97100af (main, session/long-run, v4.6.0, pypi-4.6.0; publish run 51105272612; PyPI serves it; plugin 4.6.0 at both scopes): the owed work of queue 112, 113, 122, 127, 132, with every review of 4.3.0 to 4.5.0 done
 2026-12-22T18:11+0200 | self | notice | 4.6.0 announced by estafette to instruction-smith, dev-lead, ml-lead, lab-chief, by SendMessage to harbormaster
+2026-12-22T18:13+0200 | self | state | cleared after 4.6.0: 15 merged worktrees and their branches, four integration branches, my agents' scratch in /tmp, the 12 session records of the switch sweep; kept: the silence test's session records, its raw data, and the folder-trust entries in the live .claude.json
