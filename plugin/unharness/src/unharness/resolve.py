@@ -94,19 +94,24 @@ def _is_file(path: Path, place: str) -> bool:
 
 
 def _body(path: Path, place: str) -> str:
-    """Return the file's text with its frontmatter removed, stripped, else stop with the cannot-be-read line when the system refuses the file or the file is not UTF-8 text."""
+    """Return the file's text with its frontmatter removed, stripped, else stop with the cannot-be-read line."""
+    return FRONTMATTER.sub("", read_text(path, place)).strip()
+
+
+def read_text(path: Path, place: str | None = None) -> str:
+    """Return the file's text, else stop with the cannot-be-read line when the system refuses the file or the file is not UTF-8 text."""
     try:
-        text = path.read_text(encoding=TEXT_ENCODING)
+        return path.read_text(encoding=TEXT_ENCODING)
     except UnicodeDecodeError:
         raise _unreadable(place, path, NOT_UTF_8_TEXT) from None
     except OSError as error:
         raise _unreadable(place, path, error.strerror) from None
-    return FRONTMATTER.sub("", text).strip()
 
 
-def _unreadable(place: str, path: Path, reason: str) -> UnharnessError:
-    """Return the cannot-be-read error, which names the place, the path, and the reason the file cannot be read."""
-    return UnharnessError(f"{place} file {path} cannot be read: {reason}")
+def _unreadable(place: str | None, path: Path, reason: str) -> UnharnessError:
+    """Return the cannot-be-read error, which names the place in the config when one names the file, the path, and the reason the file cannot be read."""
+    file = f"{place} file {path}" if place else str(path)
+    return UnharnessError(f"{file} cannot be read: {reason}")
 
 
 def locate(element: Element, directory: Path, registry: Path | None, login: Path) -> tuple[Path, Path | None]:

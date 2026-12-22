@@ -6,7 +6,7 @@ from pathlib import Path
 
 from unharness.compile import FaultHandler, stop_at_fault
 from unharness.config import DIGESTS_PATH, TEXT_ENCODING, Element, UnharnessError
-from unharness.resolve import NOT_UTF_8_TEXT, Document, manifesto_elements, manifesto_slug, resolve_stack
+from unharness.resolve import Document, manifesto_elements, manifesto_slug, read_text, resolve_stack
 
 PLUGIN_FOLDER = "digests"
 STACKS_FOLDER = "stacks"
@@ -108,9 +108,17 @@ def index_path_of(digest_path: Path) -> Path:
 def locate_single(slug: str, directory: Path, plugin_folder: Path) -> Located | None:
     """Return the single digest of the slug, the local one before the plugin's, None when neither exists."""
     for place, path in _single_paths(slug, directory, plugin_folder):
-        if path.is_file():
+        if _stands_at(path):
             return Located(slug, path, place)
     return None
+
+
+def _stands_at(path: Path) -> bool:
+    """Say whether a file is at the path, True also when the system refuses to look, so that reading it gives the system's reason."""
+    try:
+        return path.is_file()
+    except OSError:
+        return True
 
 
 def _single_paths(slug: str, directory: Path, plugin_folder: Path) -> tuple[tuple[str, Path], tuple[str, Path]]:
@@ -158,11 +166,12 @@ def choose_cover(
 
 
 def read_index(path: Path) -> dict[str, dict[str, str]]:
-    """Return the index's stems mapped to their slug hashes, empty when the file is absent; stop on a malformed one."""
-    if not path.is_file():
+    """Return the index's stems mapped to their slug hashes, empty when the file is absent; stop on one that cannot be read or is malformed."""
+    if not _stands_at(path):
         return {}
+    text = read_text(path)
     try:
-        index = json.loads(path.read_text(encoding=TEXT_ENCODING))
+        index = json.loads(text)
     except json.JSONDecodeError:
         index = None
     if not _is_index(index):
@@ -234,12 +243,8 @@ def _no_cover_message(slugs: list[str], singles: dict[str, Digest]) -> str:
 
 
 def read_digest(located: Located) -> Digest:
-    """Return the digest the file holds, stripped of surrounding whitespace, or stop when the file is not UTF-8 text."""
-    try:
-        text = located.path.read_text(encoding=TEXT_ENCODING)
-    except UnicodeDecodeError:
-        raise UnharnessError(f"{located.path} cannot be read: {NOT_UTF_8_TEXT}") from None
-    return Digest(located.stem, text.strip())
+    """Return the digest the file holds, stripped of surrounding whitespace, or stop when the file cannot be read."""
+    return Digest(located.stem, read_text(located.path).strip())
 
 
 def _layout(elements: list[Element], documents: list[Document], cover: Cover) -> list[Document]:

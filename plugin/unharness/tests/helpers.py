@@ -64,6 +64,24 @@ UNREADABLE_FILES = [
 ]
 
 
+def refuse(path: Path) -> None:
+    """Replace the file with a link to a name of 300 characters, which the system refuses to look up or open for every user, root included."""
+    path.unlink()
+    path.symlink_to(LONG_NAME)
+
+
+def spoil_encoding(path: Path) -> None:
+    """Overwrite the file with bytes that are not UTF-8 text."""
+    path.write_bytes(NOT_UTF_8_BYTES)
+
+
+UNREADABLE_DIGEST_FILES = [
+    pytest.param("{stem}.md", refuse, os.strerror(errno.ENAMETOOLONG), id="refused-digest"),
+    pytest.param("index.json", refuse, os.strerror(errno.ENAMETOOLONG), id="refused-index"),
+    pytest.param("index.json", spoil_encoding, "not UTF-8 text", id="index-not-utf-8"),
+]
+
+
 @contextmanager
 def deadline(seconds: int) -> Iterator[None]:
     """Raise TimeoutError in the block when it runs longer than the seconds."""

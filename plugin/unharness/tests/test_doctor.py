@@ -5,7 +5,7 @@ import socket
 from pathlib import Path
 
 import pytest
-from helpers import NOT_UTF_8_BYTES, UNREADABLE_FILES, write
+from helpers import NOT_UTF_8_BYTES, UNREADABLE_DIGEST_FILES, UNREADABLE_FILES, write
 from unharness.cli import main
 from unharness.compile import stack_block
 from unharness.config import load
@@ -862,6 +862,48 @@ def test_a_key_that_the_type_does_not_match_gets_no_digest_check(worker_project,
 
     assert finding(lines, "stack subagents.worker") == WORKER_WITHOUT_FILES
     assert status == 0
+
+
+@pytest.fixture
+def split_digests_project(host, worker_project, capsys) -> Path:
+    """The worker project with the digest of you: in the plugin folder, so that the worker alone loads the local digests and their index."""
+    digest = write(plugin_folder(host) / "digests" / "alpha.md", "alpha digest")
+    main(["stamp", "--config", str(worker_project), str(digest)])
+    capsys.readouterr()
+    (worker_project.parent / "digests" / "alpha.md").unlink()
+    return worker_project
+
+
+@pytest.mark.parametrize("file_name, spoil, reason", UNREADABLE_DIGEST_FILES)
+def test_a_digest_or_index_of_you_that_cannot_be_read_fails_the_cover_among_every_check(
+    host, split_digests_project, capsys, file_name, spoil, reason,
+):
+    _, healthy_lines = doctor(capsys, "--config", str(split_digests_project), "--digests")
+    unreadable = plugin_folder(host) / "digests" / file_name.format(stem="alpha")
+    spoil(unreadable)
+
+    status, lines = doctor(capsys, "--config", str(split_digests_project), "--digests")
+
+    message = f"{unreadable} cannot be read: {reason}"
+    assert finding(lines, "cover") == f"FAIL cover: {message}"
+    assert finding(lines, "prompt size") == f"WARN prompt size: shortest mode cannot compile: {message}"
+    assert (status, checks(lines)) == (1, checks(healthy_lines))
+
+
+@pytest.mark.parametrize("file_name, spoil, reason", UNREADABLE_DIGEST_FILES)
+def test_a_digest_or_index_that_the_matched_key_alone_loads_and_cannot_be_read_fails_its_line_and_changes_no_other(
+    split_digests_project, capsys, file_name, spoil, reason,
+):
+    arguments = ("--config", str(split_digests_project), "--agent", "worker", "--digests")
+    _, healthy_lines = doctor(capsys, *arguments)
+    unreadable = split_digests_project.parent / "digests" / file_name.format(stem="gamma")
+    spoil(unreadable)
+
+    status, lines = doctor(capsys, *arguments)
+
+    failure = f"FAIL stack subagents.worker: {unreadable} cannot be read: {reason}"
+    assert lines == [failure if line == WORKER_WITHOUT_FILES else line for line in healthy_lines]
+    assert (status, lines.count(failure)) == (1, 1)
 
 
 @needs_digests

@@ -1,4 +1,6 @@
+import errno
 import json
+import os
 import random
 import re
 from hashlib import sha256
@@ -6,7 +8,7 @@ from itertools import combinations
 from pathlib import Path
 
 import pytest
-from helpers import NOT_UTF_8_BYTES, WITH_OR_WITHOUT_FORCE, deadline, write
+from helpers import NOT_UTF_8_BYTES, UNREADABLE_DIGEST_FILES, WITH_OR_WITHOUT_FORCE, deadline, write
 from unharness.cli import main
 from unharness.compile import stack_block, stack_view
 from unharness.config import Element, UnharnessError, load
@@ -544,6 +546,37 @@ def test_a_forced_prompt_writes_the_warning_line_of_every_digest_above_the_stop_
         f"unharness: warning: {stale_stack_digest} is stale (changed: gamma); run /compile-digest beta gamma",
         f"unharness: {unreadable} cannot be read: not UTF-8 text",
     ]
+
+
+@WITH_OR_WITHOUT_FORCE
+@pytest.mark.parametrize("file_name, spoil, reason", UNREADABLE_DIGEST_FILES)
+@pytest.mark.parametrize("agent, stem, place", [((), "alpha", "plugin"), (("--agent", "worker"), "beta", "local")], ids=["you", "key-alone"])
+def test_a_digest_or_index_that_cannot_be_read_stops_prompt_in_one_line(
+    tmp_path, monkeypatch, capsys, agent, stem, place, file_name, spoil, reason, force,
+):
+    world = World(tmp_path, order=("alpha",), tail="subagents:\n  worker:\n    - name: beta\n")
+    world.digest("alpha", "ALPHA DIGEST")
+    world.digest("beta", "BETA DIGEST", place="local")
+    unreadable = (world.plugin / "digests" if place == "plugin" else world.project / ".manifestos/digests") / file_name.format(stem=stem)
+    spoil(unreadable)
+
+    status, out, err = world.prompt(monkeypatch, capsys, *agent, "--digests", *force)
+
+    assert (status, out) == (1, "")
+    assert err == f"unharness: {unreadable} cannot be read: {reason}\n"
+
+
+@WITH_OR_WITHOUT_FORCE
+def test_a_candidate_stack_digest_that_the_system_refuses_to_read_stops_prompt_in_one_line(world, monkeypatch, capsys, force):
+    digest_all_singles(world)
+    refused = world.digest("alpha+beta", "AB")
+    refused.unlink()
+    refused.mkdir()
+
+    status, out, err = world.prompt(monkeypatch, capsys, "--stack-digests", *force)
+
+    assert (status, out) == (1, "")
+    assert err == f"unharness: {refused} cannot be read: {os.strerror(errno.EISDIR)}\n"
 
 
 def stamp(world, monkeypatch, capsys, digest: Path):
