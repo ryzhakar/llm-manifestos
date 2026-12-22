@@ -1,8 +1,10 @@
 """Locate, validate, and choose the digests that stand in for manifesto texts, and stamp their index."""
 
+import errno
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from stat import S_ISREG
 
 from unharness.compile import FaultHandler, stop_at_fault
 from unharness.config import DIGESTS_PATH, TEXT_ENCODING, Element, UnharnessError
@@ -19,6 +21,7 @@ OVERLAP_FLAG = "--overlap"
 STACK_DIGESTS_FLAG = "--stack-digests"
 LOCAL = "local"
 PLUGIN = "plugin"
+NOTHING_THERE = (errno.ENOENT, errno.ENOTDIR, errno.ELOOP)
 
 
 @dataclass(frozen=True)
@@ -116,9 +119,9 @@ def locate_single(slug: str, directory: Path, plugin_folder: Path) -> Located | 
 def _stands_at(path: Path) -> bool:
     """Say whether a file is at the path, True also when the system refuses to look, so that reading it gives the system's reason."""
     try:
-        return path.is_file()
-    except OSError:
-        return True
+        return S_ISREG(path.stat().st_mode)
+    except OSError as error:
+        return error.errno not in NOTHING_THERE
 
 
 def _single_paths(slug: str, directory: Path, plugin_folder: Path) -> tuple[tuple[str, Path], tuple[str, Path]]:

@@ -566,6 +566,19 @@ def test_a_digest_or_index_that_cannot_be_read_stops_prompt_in_one_line(
     assert err == f"unharness: {unreadable} cannot be read: {reason}\n"
 
 
+@pytest.mark.parametrize("put_no_digest", [
+    lambda folder: write(folder, "A file, not a folder.\n"), lambda folder: (folder.mkdir(), (folder / "alpha.md").symlink_to("alpha.md")),
+], ids=["folder-is-a-file", "digest-links-to-itself"])
+def test_a_local_path_that_leads_to_no_file_leaves_the_plugins_digest_in_place(world, monkeypatch, capsys, put_no_digest):
+    digest_all_singles(world)
+    put_no_digest(world.project / ".manifestos" / "digests")
+
+    status, out, err = world.prompt(monkeypatch, capsys, "--digests")
+
+    assert (status, err) == (0, "")
+    assert single_block("alpha", "A" * 10, "first rule") in constitution_of(out)
+
+
 @WITH_OR_WITHOUT_FORCE
 def test_a_candidate_stack_digest_that_the_system_refuses_to_read_stops_prompt_in_one_line(world, monkeypatch, capsys, force):
     digest_all_singles(world)
