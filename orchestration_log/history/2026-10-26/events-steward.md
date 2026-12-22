@@ -199,3 +199,4 @@
 2026-12-22T13:35+0200 | self | state | restarted; the three agents resumed by id; estafette joined as manifesto-steward, doctor ok, a message to instruction-smith and its answer both arrived (queue 128 done)
 2026-12-22T13:37+0200 | self | decision | silence-nudge-test: design accepted after reading spec.md; the full run of 72 pairs started in tmux session silence-test-runner (entry 123)
 2026-12-22T13:42+0200 | self | state | launching-text-one-home integrated at 286a108 (640 and 39); require-binding-skill's concerns classified, five sentences of the 4.5.0 spec mended (decision 16)
+2026-12-22T13:56+0200 | self | state | require-binding-skill integrated at 522312a (640 and 40) after one fix cycle; 4.5.0 complete on its branch, release started
