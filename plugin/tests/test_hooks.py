@@ -61,6 +61,7 @@ def bound_line(script, stdout):
 HAPPY = "you:\n  - first-principles\n"
 COMPACTION_MATCHER = "compact"
 COMPACTION_HOOK_EVENT_NAME = "SessionStart"
+BROKEN_CONFIG = "you: [first-principles]\n"
 MISSING = "you:\n  - no-such-manifesto\n"
 ALL_HOOKS = ("session-start.sh", "post-compact.sh", "subagent-start.sh", "drift-reminder.sh")
 BINDING_HOOKS = ("session-start.sh", "post-compact.sh", "subagent-start.sh")
@@ -70,7 +71,7 @@ SUBAGENT_BINDING_CASES = (
     ("a matched key", "subagents:\n  worker:\n    - first-principles\n  other:\n    - no-such-manifesto\n"),
     ("a fall to other", SUBAGENTS.format(name="first-principles")),
     ("no subagents section", HAPPY),
-    ("a config error", "you: [first-principles]\n"),
+    ("a config error", BROKEN_CONFIG),
 )
 
 
@@ -123,10 +124,10 @@ class SessionStartRegistry(unittest.TestCase):
 class ConfigProblems(unittest.TestCase):
     def test_a_broken_config_is_named_on_stderr_and_in_the_output_form_of_every_binding_hook(self):
         message = "you must be a mapping with stack: and optional blocks:, or a list of elements"
-        r = run_hook("drift-reminder.sh", "you: [first-principles]\n")
+        r = run_hook("drift-reminder.sh", BROKEN_CONFIG)
         self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", f"unharness: {message}\n"))
         for script in BINDING_HOOKS:
-            r = run_hook(script, "you: [first-principles]\n", stdin=json.dumps({"agent_type": "worker"}))
+            r = run_hook(script, BROKEN_CONFIG, stdin=json.dumps({"agent_type": "worker"}))
             self.assertEqual(r.returncode, 0, script)
             self.assertEqual(r.stderr, f"unharness: {message}\n", script)
             self.assertEqual(bound_line(script, r.stdout), unbound_line(message), script)
@@ -236,7 +237,7 @@ class PostCompact(unittest.TestCase):
         self.assertIn("first-principles", out["additionalContext"])
 
     def test_a_config_error_emits_session_start_json(self):
-        r = run_hook("post-compact.sh", "you: [first-principles]\n")
+        r = run_hook("post-compact.sh", BROKEN_CONFIG)
         self.assertEqual(r.returncode, 0, r.stderr)
         out = json.loads(r.stdout)["hookSpecificOutput"]
         self.assertEqual(out["hookEventName"], COMPACTION_HOOK_EVENT_NAME)
