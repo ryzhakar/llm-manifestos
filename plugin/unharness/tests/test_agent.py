@@ -96,7 +96,7 @@ def test_a_type_that_names_other_matches_it_without_a_warning(login, project, ag
     assert (run.returncode, run.stderr) == (0, "")
 
 
-@pytest.mark.parametrize("arguments", [("stack",), ("prompt", "--force")])
+@pytest.mark.parametrize("arguments", [("stack",), ("prompt", "--force")], ids=" ".join)
 def test_a_type_that_matches_no_key_and_has_no_other_stops_with_the_keys_in_config_order(login, tmp_path, arguments):
     write(tmp_path / ".manifestos" / "config.yaml", "you:\n  - dry\nsubagents:\n  implementer:\n    - dry\n  reviewer:\n    - dry\n")
 
@@ -114,7 +114,7 @@ def test_the_no_match_message_says_none_when_the_config_has_no_subagents(login, 
     assert run.stderr == "unharness: explorer matches no subagents key and the config has no other:; keys: none\n"
 
 
-@pytest.mark.parametrize("arguments", [("prompt",), ("prompt", "--force"), ("stack",)])
+@pytest.mark.parametrize("arguments", [("prompt",), ("prompt", "--force"), ("stack",)], ids=" ".join)
 def test_an_empty_matched_list_stops_the_verb(login, project, arguments):
     run = unharness(login, *arguments, "--agent", "empty", cwd=project)
 

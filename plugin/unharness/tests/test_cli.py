@@ -168,7 +168,7 @@ def test_force_changes_nothing_when_no_check_fails(login, project):
     assert (forced.returncode, forced.stdout, forced.stderr) == (0, plain.stdout, plain.stderr)
 
 
-@pytest.mark.parametrize("arguments", [("prompt",), ("prompt", "--force"), ("stack",)])
+@pytest.mark.parametrize("arguments", [("prompt",), ("prompt", "--force"), ("stack",)], ids=" ".join)
 def test_an_empty_stack_stops_every_verb(login, tmp_path, arguments):
     write(tmp_path / ".manifestos/config.yaml", "you:\n")
 
