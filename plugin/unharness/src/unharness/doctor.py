@@ -169,7 +169,7 @@ def doctor(
         *skills,
         *on_stack,
         *_agent_match_findings(modes.agent, match, list(config.subagents)),
-        *_subagent_findings(config, login, loaded_pair, matched),
+        *_subagent_findings(config, login, loaded_pair, mode, matched),
         *[finding for finding, _ in you_block_outcomes],
         *_subagent_block_findings(config, matched),
         _preamble_finding(config.directory),
@@ -229,19 +229,30 @@ def _agent_match_findings(agent_type: str | None, match: KeyMatch | None, keys: 
     return [Finding(Status.OK, name, f"{agent_type} -> {match.key}")]
 
 
-def _subagent_findings(config: Config, login: Path, loaded_pair: SessionFiles, matched: str | None) -> list[Finding]:
+def _subagent_findings(
+    config: Config, login: Path, loaded_pair: SessionFiles, mode: DigestMode | None, matched: str | None,
+) -> list[Finding]:
     """Report each subagents key's stack in config order; the matched key's problems fail where the flags load them."""
-    return [_subagent_finding(key, agent.stack, config, login, loaded_pair, key == matched) for key, agent in config.subagents.items()]
+    return [
+        _subagent_finding(key, agent.stack, config, login, loaded_pair, mode, key == matched)
+        for key, agent in config.subagents.items()
+    ]
 
 
-def _subagent_finding(key: str, elements: list[Element], config: Config, login: Path, loaded_pair: SessionFiles, is_matched: bool) -> Finding:
-    """Report the first problem in the key's elements or their empty list, else the first FAIL among its four files, else their first WARN, else that all is current."""
+def _subagent_finding(
+    key: str, elements: list[Element], config: Config, login: Path, loaded_pair: SessionFiles, mode: DigestMode | None, is_matched: bool,
+) -> Finding:
+    """Report the first problem in the key's elements or their empty list, else the matched key's cover refusal under a mode, else the first FAIL among its four files, else their first WARN, else that all is current."""
     name = f"stack subagents.{key}"
     outcomes = [_resolve_element(element, config, login) for element in elements]
     problem = _elements_problem(outcomes, empty_key_message(key))
     if problem:
         return Finding(Status.FAIL if is_matched else Status.WARN, name, problem)
     documents = [document for _, document in outcomes]
+    if is_matched and mode:
+        refusal = _cover_refusal(elements, documents, config.directory, manifesto_plugin_dir(config.registry, login), mode)
+        if refusal:
+            return Finding(Status.FAIL, name, refusal)
     key_pairs = [agent_files(pair, key) for pair in MAIN_PAIRS]
     findings = _session_findings(documents, config.directory, key_pairs, agent_files(loaded_pair, key) if is_matched else None)
     for status in (Status.FAIL, Status.WARN):
@@ -249,6 +260,15 @@ def _subagent_finding(key: str, elements: list[Element], config: Config, login: 
             if finding.status is status:
                 return Finding(status, name, finding.detail)
     return Finding(Status.OK, name, f"{len(documents)} elements resolved; session files current")
+
+
+def _cover_refusal(elements: list[Element], documents: list[Document], directory: Path, plugin: Path, mode: DigestMode) -> str | None:
+    """Return the message at which prompt stops over the stack's digests under the mode, None when it finds a cover."""
+    try:
+        select_cover(elements, documents, directory, plugin, mode)
+    except UnharnessError as error:
+        return str(error)
+    return None
 
 
 def _subagent_block_findings(config: Config, matched: str | None) -> list[Finding]:

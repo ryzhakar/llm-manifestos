@@ -764,6 +764,106 @@ def test_a_digest_that_is_not_utf_8_gives_the_cover_and_prompt_size_lines_its_me
     assert finding(lines, "digest kiss") == "OK digest kiss: plugin, current"
 
 
+WORKER_CONFIG = (
+    "you:\n  - name: alpha\nsubagents:\n  worker:\n    - name: beta\n    - name: gamma\n    - name: delta\n  implementer:\n    - name: alpha\n"
+)
+WORKER_FILES = tuple(name.replace(".manifestos/", ".manifestos/agents/worker/") for name in FULL_PAIR + MINIFIED_PAIR)
+WORKER_WITHOUT_FILES = f"WARN stack subagents.worker: {WORKER_FILES[0]} is missing; run {WRITING_SKILL} worker"
+
+
+@pytest.fixture
+def worker_project(host, project, capsys) -> Path:
+    """A project whose worker key lists three manifestos that you: does not, with a stamped local digest for each manifesto and two stack digests of the worker's."""
+    for slug in ("alpha", "beta", "gamma", "delta"):
+        write(plugin_folder(host) / "manifestos" / f"{slug}.md", f"# {slug}\n")
+    write(project, WORKER_CONFIG)
+    for stem in ("alpha", "beta", "gamma", "delta", "beta+gamma", "delta+gamma"):
+        digest = write(project.parent / "digests" / f"{stem}.md", f"{stem} digest")
+        main(["stamp", "--config", str(project), str(digest)])
+    capsys.readouterr()
+    return project
+
+
+def test_a_stale_digest_that_the_matched_key_alone_lists_fails_its_line_only_under_a_digest_flag(host, worker_project, capsys):
+    write(plugin_folder(host) / "manifestos" / "gamma.md", "# gamma\n\nChanged.\n")
+
+    status, flagged = doctor(capsys, "--config", str(worker_project), "--agent", "worker", "--digests")
+    plain_status, plain = doctor(capsys, "--config", str(worker_project), "--agent", "worker")
+
+    gamma = worker_project.parent / "digests" / "gamma.md"
+    assert finding(flagged, "stack subagents.worker") == (
+        f"FAIL stack subagents.worker: {gamma} is stale (changed: gamma); run /compile-digest gamma"
+    )
+    assert finding(flagged, "cover") == "OK cover: alpha; 2 words"
+    assert finding(plain, "stack subagents.worker") == WORKER_WITHOUT_FILES
+    assert (status, plain_status) == (1, 0)
+
+
+WORKER_DIGEST_FAULTS = [
+    pytest.param("--digests", {"digests/index.json": b"{}"}, "has no entry in", id="no-index-entry"),
+    pytest.param("--digests", {"digests/index.json": b'{"beta": {"beta": "old"}}'}, "is stale (changed: beta)", id="stale"),
+    pytest.param("--digests", {"digests/gamma.md": None}, "no digest for gamma: tried", id="absent"),
+    pytest.param("--digests", {"config.yaml": WORKER_CONFIG.replace("delta", "beta").encode()}, "manifesto beta appears twice", id="named-twice"),
+    pytest.param("--stack-digests", {f"digests/{slug}.md": None for slug in ("beta", "gamma", "delta")}, "add --overlap", id="needs-overlap"),
+    pytest.param("--digests", {"digests/index.json": b"[]"}, "is not a JSON object", id="malformed-index"),
+    pytest.param("--digests", {"digests/gamma.md": NOT_UTF_8_BYTES}, "cannot be read: not UTF-8 text", id="not-utf-8"),
+    pytest.param("--stack-digests", {"digests/beta+gamma.md": NOT_UTF_8_BYTES}, "cannot be read: not UTF-8 text", id="stack-digest-not-utf-8"),
+]
+
+
+@pytest.mark.parametrize("flag, files, fault", WORKER_DIGEST_FAULTS)
+def test_the_matched_keys_line_fails_with_the_digest_message_that_stops_its_prompt_before_a_faulty_session_file(
+    worker_project, capsys, flag, files, fault,
+):
+    write(worker_project.parent.parent / WORKER_FILES[0], "no block\n")
+    for name, content in files.items():
+        path = worker_project.parent / name
+        path.unlink() if content is None else path.write_bytes(content)
+    prompt_status = main(["prompt", "--config", str(worker_project), "--agent", "worker", flag])
+    message = capsys.readouterr().err.removeprefix("unharness: ").removesuffix("\n")
+
+    status, lines = doctor(capsys, "--config", str(worker_project), "--agent", "worker", flag)
+
+    assert fault in message
+    assert finding(lines, "stack subagents.worker") == f"FAIL stack subagents.worker: {message}"
+    assert (prompt_status, status) == (1, 1)
+
+
+@pytest.mark.parametrize("flag", ["--digests", "--stack-digests"])
+def test_a_matched_key_with_usable_digests_has_its_session_files_judged_under_a_digest_flag(host, worker_project, capsys, flag):
+    write_session_files(worker_project, host / "login", WORKER_FILES, key="worker")
+    _, current = doctor(capsys, "--config", str(worker_project), "--agent", "worker", flag)
+    write(worker_project.parent.parent / WORKER_FILES[1], "no block\n")
+    _, faulty = doctor(capsys, "--config", str(worker_project), "--agent", "worker", flag)
+
+    assert finding(current, "stack subagents.worker") == "OK stack subagents.worker: 3 elements resolved; session files current"
+    assert finding(faulty, "stack subagents.worker") == (
+        f"FAIL stack subagents.worker: {WORKER_FILES[1]} has no <stack> block; run {WRITING_SKILL} worker"
+    )
+
+
+@pytest.mark.parametrize("worker_list, problem", [
+    ("    - name: gamma\n    - name: absent\n", "element absent did not resolve; tried "), ("", "subagents.worker is empty"),
+], ids=["unresolved-element", "empty-list"])
+def test_a_problem_in_the_matched_keys_list_comes_before_its_stale_digest(worker_project, capsys, worker_list, problem):
+    write(worker_project, f"you:\n  - name: alpha\nsubagents:\n  worker:\n{worker_list}")
+    write(worker_project.parent / "digests" / "index.json", json.dumps({"gamma": {"gamma": "old"}}))
+
+    _, lines = doctor(capsys, "--config", str(worker_project), "--agent", "worker", "--digests")
+
+    assert finding(lines, "stack subagents.worker").startswith(f"FAIL stack subagents.worker: {problem}")
+
+
+@pytest.mark.parametrize("arguments", [(), ("--agent", "implementer")], ids=["without-agent", "another-keys-type"])
+def test_a_key_that_the_type_does_not_match_gets_no_digest_check(worker_project, capsys, arguments):
+    (worker_project.parent / "digests" / "gamma.md").unlink()
+
+    status, lines = doctor(capsys, "--config", str(worker_project), *arguments, "--digests")
+
+    assert finding(lines, "stack subagents.worker") == WORKER_WITHOUT_FILES
+    assert status == 0
+
+
 @needs_digests
 def test_overlap_without_stack_digests_fails_the_cover_line_with_the_flags_message(healthy, capsys):
     status, lines = doctor(capsys, "--config", str(healthy), "--overlap")
