@@ -187,3 +187,4 @@
 2026-12-22T13:03+0200 | owner | answer | 11 old-layout folders moved (queue 120); the move alone fixed one, so 9 configs are being converted (queue 121)
 2026-12-22T13:07+0200 | agent:converter | receipt | nine old configs converted, uncommitted, 141 of 141 elements loading (checked by me with doctor and prompt); both Strunk files became agent-conduct:write-well; report recon/2026-12-22/reports/converter-old-manifesto-configs.md
 2026-12-22T13:08+0200 | owner | order | test the preamble's nudge sentences live in tmux on Haiku with the permission-skipping switch (queue 123); designer launched, prompt recon/2026-12-22/prompts/designer-silence-nudge-test.md
+2026-12-22T13:12+0200 | owner | order | versioning is mine; everything under my ownership and control (queue 125); docs-and-version and prompt-force integrated at 90a365f, bare-launch in its second fix
