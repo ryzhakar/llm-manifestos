@@ -176,3 +176,8 @@
 2026-12-22T12:23+0200 | owner | correction | entry 109 reversed: launch must accept a no-prompt call and start fully unharnessed, not refuse it; I had read item 2 of the order as a defect; queue 109 rewritten
 2026-12-22T12:30+0200 | owner | order | what I owe lands as 4.5.0 after 4.4.0 (queue 112); decided to review 4.3.0 and 4.4.0 in one round once 4.4.0 ships (113)
 2026-12-22T12:32+0200 | owner | order | dev-lead's (effe) report on subagent binding ships as 4.5.0; owed work moves to 4.6.0 (queue 114, 115)
+2026-12-22T12:38+0200 | owner | ruling | dev-lead's binding report triaged in office hours: executor text stays silent on reporting to the launcher; a separate orchestration-side skill maps the ways to require binding (queue 116)
+2026-12-22T12:44+0200 | owner | ruling | launch: bare call starts fully unharnessed; empty argument or empty pipe still stops; no launch --force (queue 117)
+2026-12-22T12:45+0200 | peer:claude-skills/instruction-smith | receipt | asked where dev-lead's feedback lives and what bears on claude-skills; answered: report 1 (orchestration plugin) is theirs and unsettled by me, report 2 is mine, ruled in queue 116, no claude-skills change
+2026-12-22T12:54+0200 | owner | answer | queue 78/88 answered 'Tell from now': catch-up notice for 4.0.1-4.3.0 now, each release from 4.4.0 announced the day it ships (queue 118)
+2026-12-22T12:54+0200 | self | state | window for the owner's reload: no agent or cron in flight; next steps in orchestration_log/recon/2026-12-22/dev-status.md (decision 15 to the owner, 4.4.0 units, 4.5.0 spec, catch-up notice, rest of the round)
