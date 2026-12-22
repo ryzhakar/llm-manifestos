@@ -527,8 +527,11 @@ def test_the_you_stack_only_warns_when_agent_names_another_stack(host, project, 
     assert finding(lines, "stack you").startswith("WARN stack you: element kiss did not resolve")
 
 
-def test_the_main_stacks_session_files_only_warn_when_agent_names_another_stack(host, project, capsys):
+@pytest.mark.parametrize("files_without_a_block", [(), FULL_PAIR + MINIFIED_PAIR], ids=["absent", "without-a-block"])
+def test_the_main_stacks_session_files_only_warn_when_agent_names_another_stack(host, project, capsys, files_without_a_block):
     write(project, AGENT_CONFIG)
+    for name in files_without_a_block:
+        write(project.parent.parent / name, "no block\n")
     write_agent_files(project, host / "login", "implementer")
     write_agent_files(project, host / "login", "other")
 
