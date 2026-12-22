@@ -159,7 +159,7 @@ OK switch registry: newest 2.1.355; 17 switches
 OK prompt size: full 3541 words; shortest 818 words
 ```
 
-Launch replaces Claude Code's default system prompt with the cached prompt through `--system-prompt-file`, and passes `UNHARNESS=1`, so the session-start, post-compact, and per-prompt drift hooks of this plugin stand down, since the compiled prompt already carries the binding. Although the cached prompt is empty and the session carries no binding when `launch` gets no PROMPT and a terminal on stdin, the three hooks stand down all the same. The subagent-start hook still runs, because a subagent's prompt is not the compiled prompt: it binds each subagent to its stack exactly as in a plain session. `--no-hooks` silences it with every other hook, since `disableAllHooks` has no per-hook scope. The hook tests cover both, and no capture shows them. Launch passes every other switch from the registry `plugin/unharness/src/unharness/switches.json`, and `unharness switches` prints this table from it.
+Launch replaces Claude Code's default system prompt with the cached prompt through `--system-prompt-file`, and passes `UNHARNESS=1`, at which, as [SCHEMA.md](SCHEMA.md) states under Standing down under unharness, this plugin's session hooks stand down and each subagent still gets its binding from the subagent-start hook. `--no-hooks` silences it with every other hook, since `disableAllHooks` has no per-hook scope. The hook tests cover both, and no capture shows them. Launch passes every other switch from the registry `plugin/unharness/src/unharness/switches.json`, and `unharness switches` prints this table from it.
 
 <!-- switches -->
 | Injected text | Switch | Default |
