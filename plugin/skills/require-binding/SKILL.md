@@ -89,7 +89,7 @@ Choose W1, with the task alone in the launch text, where the hook names every el
 <handle-a-missing-mechanic>
 Check each mechanic of the chosen way before the launch, against the launching agent's own tools, the subagent's tools, and, for W7, the subagent types that the harness lets the launching agent continue; count a mechanic that cannot be confirmed as missing.
 
-When the chosen way lacks a mechanic, take the next way after it, in the order W7, W6, W5, W4, whose mechanics both agents hold; when none remains, launch by W1 or W2, and the binding stays unseen.
+When the chosen way lacks a mechanic, take the first way, in the order W7, W6, W5, W4, whose mechanics both agents hold; when none remains, launch by W1 or W2, and the binding stays unseen.
 
 Never give an order the subagent cannot carry out, such as an order to send a message without a messaging tool.
 
