@@ -196,3 +196,4 @@
 2026-12-22T13:30+0200 | self | state | three agents stopped for the owner's reload, their work on disk; resume point in orchestration_log/recon/2026-12-22/dev-status.md
 2026-12-22T13:31+0200 | owner | order | "i did not ask you to stop them. in any case, resume them after reload." The three stopped agents resume by id after the reload; a wish to reload is no order to stop agents
 2026-12-22T13:31+0200 | instruction-smith | answer | estafette replaces delivery alone; card, commons, notices, and wakes of peers 0.8.0 stay; checked against pp/estafette/spec/blueprint.md 1.1-1.9; my card manifesto-steward created on network society; init waits for the restart
+2026-12-22T13:35+0200 | self | state | restarted; the three agents resumed by id; estafette joined as manifesto-steward, doctor ok, a message to instruction-smith and its answer both arrived (queue 128 done)
