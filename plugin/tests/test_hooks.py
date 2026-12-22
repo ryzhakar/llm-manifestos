@@ -321,6 +321,30 @@ class SubagentCascade(unittest.TestCase):
                 self.assertEqual(named, [expected])
 
 
+ONE_KEY_AGENTS = HAPPY + "subagents:\n  worker:\n    - first-principles\n"
+ELEMENT_BOUND = "is part of your constitution"
+BINDING_RUNS = (
+    ("session-start.sh", "worker", ELEMENT_BOUND),
+    ("post-compact.sh", "worker", ELEMENT_BOUND),
+    ("subagent-start.sh", "worker", ELEMENT_BOUND),
+    ("subagent-start.sh", "stranger", NO_ROLE_MATCH),
+)
+
+
+class PropagationDuty(unittest.TestCase):
+    def test_every_binding_hook_states_the_duty_and_names_the_skill_that_holds_the_ways(self):
+        for script, agent_type, binding in BINDING_RUNS:
+            with self.subTest(script=script, agent_type=agent_type):
+                r = run_hook(script, ONE_KEY_AGENTS, stdin=json.dumps({"agent_type": agent_type}))
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn(binding, r.stdout)
+                self.assertIn("## Propagation Duty", r.stdout)
+                self.assertIn("Every dispatched agent binds before working.", r.stdout)
+                self.assertIn("manifesto:require-binding", r.stdout)
+                self.assertNotIn("That injection is the enforcement mechanism", r.stdout)
+                self.assertNotIn("Write the command form", r.stdout)
+
+
 class BrokenCascadeImport(unittest.TestCase):
     def test_a_cascade_import_that_fails_unbinds_the_subagent_with_the_import_error(self):
         with tempfile.TemporaryDirectory() as root:
