@@ -33,7 +33,7 @@ REGISTRY = [
     {"name": "--presentFlag", "kind": "flag"},
     {"name": "--goneFlag", "kind": "flag"},
 ]
-BYTECODE_BINARY = b"\x00\xff" * 600_000 + b" process.env.NODE_ENVdevDependencies CLAUDE_CODE_GLUED " + b"\x00" * 10
+BYTECODE_BINARY = b"\x00" * (sweep.BIG_FILE + 1) + b" process.env.NODE_ENVdevDependencies CLAUDE_CODE_GLUED "
 
 
 class SweepTest(unittest.TestCase):
