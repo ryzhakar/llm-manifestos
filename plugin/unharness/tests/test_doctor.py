@@ -819,7 +819,10 @@ def test_the_matched_keys_line_fails_with_the_digest_message_that_stops_its_prom
     write(worker_project.parent.parent / WORKER_FILES[0], FILE_WITHOUT_A_BLOCK)
     for name, content in files.items():
         path = worker_project.parent / name
-        path.unlink() if content is None else path.write_bytes(content)
+        if content is None:
+            path.unlink()
+        else:
+            path.write_bytes(content)
     prompt_status = main(["prompt", "--config", str(worker_project), "--agent", "worker", flag])
     message = capsys.readouterr().err.removeprefix("unharness: ").removesuffix("\n")
 
