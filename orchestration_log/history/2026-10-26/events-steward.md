@@ -206,3 +206,4 @@
 2026-12-22T14:02+0200 | self | notice | 4.5.0 told to dev-lead, whose binding report it answers
 2026-12-22T14:04+0200 | self | result | silence-nudge-test: both nudges help, the preamble's text stays (queue 130)
 2026-12-22T14:10+0200 | self | state | this repo's config converted to the mapping form with the reading block at ba70e30 (queue 97 done); its compiled files went stale when agent-conduct's decide-while-away changed, a recompile runs
+2026-12-22T14:17+0200 | self | state | switch-registry-2-1-355 built: all 16 entries verified on 2.1.355; two new switches found and left out (queue 131); spec review started
