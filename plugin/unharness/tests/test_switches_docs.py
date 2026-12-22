@@ -1,6 +1,6 @@
 import pytest
 from helpers import PACKAGE_README, PLUGIN_FOLDER, PLUGIN_README
-from unharness.switches import shipped_switches, strip_table
+from unharness.switches import newest_version, shipped_switches, strip_table
 
 SCHEMA = PLUGIN_FOLDER / "SCHEMA.md"
 OPENING_MARKER = "<!-- switches -->"
@@ -112,4 +112,4 @@ def test_the_paragraph_below_the_markers_says_what_passes_means():
 
 
 def test_the_doctor_excerpt_counts_the_shipped_switches():
-    assert f"OK switch registry: newest 2.1.355; {len(shipped_switches())} switches" in PLUGIN_README.read_text()
+    assert f"OK switch registry: newest {newest_version(shipped_switches())}; {len(shipped_switches())} switches" in PLUGIN_README.read_text()
