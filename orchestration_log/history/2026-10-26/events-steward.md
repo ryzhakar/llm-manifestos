@@ -198,3 +198,4 @@
 2026-12-22T13:31+0200 | instruction-smith | answer | estafette replaces delivery alone; card, commons, notices, and wakes of peers 0.8.0 stay; checked against pp/estafette/spec/blueprint.md 1.1-1.9; my card manifesto-steward created on network society; init waits for the restart
 2026-12-22T13:35+0200 | self | state | restarted; the three agents resumed by id; estafette joined as manifesto-steward, doctor ok, a message to instruction-smith and its answer both arrived (queue 128 done)
 2026-12-22T13:37+0200 | self | decision | silence-nudge-test: design accepted after reading spec.md; the full run of 72 pairs started in tmux session silence-test-runner (entry 123)
+2026-12-22T13:42+0200 | self | state | launching-text-one-home integrated at 286a108 (640 and 39); require-binding-skill's concerns classified, five sentences of the 4.5.0 spec mended (decision 16)
