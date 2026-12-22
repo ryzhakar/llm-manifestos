@@ -1,11 +1,7 @@
-from pathlib import Path
-
 import pytest
+from helpers import PACKAGE_README, PLUGIN_FOLDER, PLUGIN_README
 from unharness.switches import shipped_switches, strip_table
 
-PLUGIN_FOLDER = Path(__file__).resolve().parents[2]
-PLUGIN_README = PLUGIN_FOLDER / "README.md"
-PACKAGE_README = PLUGIN_FOLDER / "unharness" / "README.md"
 SCHEMA = PLUGIN_FOLDER / "SCHEMA.md"
 OPENING_MARKER = "<!-- switches -->"
 CLOSING_MARKER = "<!-- /switches -->"

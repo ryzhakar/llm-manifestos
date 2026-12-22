@@ -1,7 +1,7 @@
 import json
-from pathlib import Path
 
 import pytest
+from helpers import REPOSITORY
 from unharness.cli import main
 from unharness.config import UnharnessError
 from unharness.switches import parse_switches, shipped_switches, strip_table
@@ -195,7 +195,7 @@ def test_the_switches_verb_takes_no_argument():
 
 
 def test_every_documented_registry_entry_appears_in_the_baseline_sweep_documented_lists():
-    baseline = Path(__file__).resolve().parents[3] / ".claude" / "switch-sweeps" / "2.1.309.json"
+    baseline = REPOSITORY / ".claude" / "switch-sweeps" / "2.1.309.json"
     if not baseline.exists():
         pytest.skip("the baseline sweep is absent")
     sweep = json.loads(baseline.read_text())

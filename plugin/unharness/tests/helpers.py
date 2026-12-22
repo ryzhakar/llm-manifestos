@@ -8,6 +8,11 @@ from stat import S_IMODE
 
 import pytest
 
+REPOSITORY = Path(__file__).resolve().parents[3]
+PLUGIN_FOLDER = REPOSITORY / "plugin"
+PACKAGE_FOLDER = PLUGIN_FOLDER / "unharness"
+PLUGIN_README = PLUGIN_FOLDER / "README.md"
+PACKAGE_README = PACKAGE_FOLDER / "README.md"
 NOT_UTF_8_BYTES = b"Caf\xe9\n"
 NO_PERMISSIONS = 0o000
 LONG_NAME = "n" * 297 + ".md"
