@@ -95,11 +95,14 @@ def test_the_prompt_is_cached_under_its_sha256_with_a_private_file_and_folder(tm
     assert stat.S_IMODE(file.parent.stat().st_mode) == 0o700
 
 
-def test_an_empty_prompt_stops_before_anything_is_written(tmp_path):
-    with pytest.raises(UnharnessError, match="^the prompt is empty$"):
-        launch(" \n", Options(False, False, False, []), shipped_switches(), {}, tmp_path, TERMINAL, never, never, at_tested, never)
+def test_an_empty_prompt_is_cached_as_a_file_of_no_bytes_that_the_printed_command_names(tmp_path, capsys):
+    assert launch("", Options(False, False, False, []), shipped_switches(), {}, tmp_path, TERMINAL, never, never, at_tested, never) == 0
 
-    assert list(tmp_path.iterdir()) == []
+    empty_file = cached_prompt(tmp_path, "")
+    assert empty_file.read_bytes() == b""
+    assert capsys.readouterr().out == COMMAND_AT_2_1_309.format(
+        prompt_file=empty_file, settings=SETTINGS_WORD_WITHOUT_AUTOCOMPACT, terminal=TERMINAL,
+    )
 
 
 def settings_of(command: list[str]) -> dict:

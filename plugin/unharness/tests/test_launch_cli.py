@@ -10,7 +10,11 @@ from pathlib import Path
 import pytest
 from helpers import write
 
+LAUNCH_COMMAND = [sys.executable, "-m", "unharness.cli", "launch"]
+HANG_TIMEOUT_SECONDS = 20
 PROMPT = "You are bound.\n"
+EMPTY_PROMPT_FILE = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.md"
+REGISTRY_VERSION_OUTPUT = "2.1.309 (Claude Code)"
 FAKE_LAUNCHER = '#!/bin/sh\nprintf "%s\\n" "$@" > "$DUMP/argv"\nenv > "$DUMP/env"\nexit 3\n'
 VERSIONED_LAUNCHER = (
     '#!/bin/sh\ncase "$*" in\n*--version) printf "%s\\n" "$VERSION_OUTPUT"; exit 0;;\nesac\n'
@@ -22,15 +26,30 @@ VERSIONED_SHELL = (
 FAKE_SHELL = '#!/bin/sh\nprintf "%s\\n" "$@" > "$DUMP/shell-argv"\nexit 5\n'
 
 
-def run_launch(tmp_path: Path, *arguments: str, stdin: str = "", **extra_env: str) -> subprocess.CompletedProcess:
-    env = {
+def launch_environment(tmp_path: Path, extra_env: dict[str, str]) -> dict[str, str]:
+    return {
         "PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin", "XDG_CACHE_HOME": str(tmp_path / "cache"),
         "DUMP": str(tmp_path), **extra_env,
     }
+
+
+def run_launch(tmp_path: Path, *arguments: str, stdin: str = "", **extra_env: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "unharness.cli", "launch", *arguments],
-        input=stdin, capture_output=True, text=True, env=env,
+        [*LAUNCH_COMMAND, *arguments],
+        input=stdin, capture_output=True, text=True, env=launch_environment(tmp_path, extra_env),
     )
+
+
+def run_launch_at_a_terminal(tmp_path: Path, *arguments: str, cwd: Path | None = None, **extra_env: str) -> subprocess.CompletedProcess:
+    master, slave = pty.openpty()
+    try:
+        return subprocess.run(
+            [*LAUNCH_COMMAND, *arguments],
+            stdin=slave, capture_output=True, text=True, timeout=HANG_TIMEOUT_SECONDS, cwd=cwd, env=launch_environment(tmp_path, extra_env),
+        )
+    finally:
+        os.close(master)
+        os.close(slave)
 
 
 def fake_launcher(tmp_path: Path, name: str = "fakeclaude") -> None:
@@ -104,20 +123,16 @@ def test_a_shell_function_defined_in_the_interactive_rc_file_is_the_launcher(tmp
     assert (tmp_path / "function-argv").read_text().splitlines()[:3] == ["--model", "opus", "--system-prompt-file"]
 
 
-def test_without_a_prompt_and_with_a_terminal_on_stdin_it_stops_with_a_message(tmp_path):
-    master, slave = pty.openpty()
-    try:
-        run = subprocess.run(
-            [sys.executable, "-m", "unharness.cli", "launch", "--", "fakeclaude"],
-            stdin=slave, capture_output=True, text=True, timeout=20,
-            env={"PATH": "/usr/bin:/bin", "XDG_CACHE_HOME": str(tmp_path / "cache")},
-        )
-    finally:
-        os.close(master)
-        os.close(slave)
+def test_a_bare_call_runs_the_launcher_with_an_empty_prompt_file_and_says_nothing(tmp_path):
+    versioned_launcher(tmp_path)
 
-    assert (run.returncode, run.stdout) == (1, "")
-    assert run.stderr == "unharness: no prompt: pass PROMPT or pipe unharness prompt\n"
+    run = run_launch_at_a_terminal(tmp_path, "--", "fakeclaude", VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
+
+    assert (run.returncode, run.stdout, run.stderr) == (3, "", "")
+    empty_prompt_file = tmp_path / "cache" / "unharness" / EMPTY_PROMPT_FILE
+    assert empty_prompt_file.read_bytes() == b""
+    assert (tmp_path / "argv").read_text().splitlines()[:2] == ["--system-prompt-file", str(empty_prompt_file)]
+    assert "UNHARNESS=1" in (tmp_path / "env").read_text().splitlines()
 
 
 def versioned_launcher(tmp_path: Path, name: str = "fakeclaude") -> None:
@@ -138,7 +153,7 @@ def test_a_launcher_on_the_path_is_asked_for_its_version_and_a_version_off_the_r
 def test_a_launcher_on_the_path_that_prints_the_registry_version_gets_no_note(tmp_path):
     versioned_launcher(tmp_path)
 
-    run = run_launch(tmp_path, PROMPT, "--", "fakeclaude", VERSION_OUTPUT="2.1.309 (Claude Code)")
+    run = run_launch(tmp_path, PROMPT, "--", "fakeclaude", VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
 
     assert (run.returncode, run.stderr) == (3, "")
 

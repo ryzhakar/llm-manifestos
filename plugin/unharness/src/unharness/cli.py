@@ -4,6 +4,7 @@ import argparse
 import os
 import sys
 from pathlib import Path
+from typing import TextIO
 
 from unharness.compile import (
     FULL_FILES,
@@ -57,6 +58,7 @@ DIFF_FLAG = "--diff"
 FORCE_FLAG = "--force"
 MODE_FLAGS = (DIGESTS_FLAG, STACK_DIGESTS_FLAG, OVERLAP_FLAG, MINIFIED_FLAG)
 LAUNCHER_SEPARATOR = "--"
+EMPTY_PROMPT = ""
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -133,9 +135,8 @@ def _split_launcher(argv: list[str]) -> tuple[list[str], list[str]]:
 
 
 def _launch(arguments: argparse.Namespace, launcher: list[str]) -> int:
-    if arguments.prompt is None and sys.stdin.isatty():
-        raise UnharnessError("no prompt: pass PROMPT or pipe unharness prompt")
-    prompt = arguments.prompt if arguments.prompt is not None else sys.stdin.read()
+    is_bare_call = arguments.prompt is None and sys.stdin.isatty()
+    prompt = EMPTY_PROMPT if is_bare_call else _passed_prompt(arguments.prompt, sys.stdin)
     options = Options(
         arguments.keep_claude_md, arguments.keep_web_search, arguments.no_hooks, launcher, arguments.claude_version, arguments.autocompact,
     )
@@ -151,6 +152,14 @@ def _launch(arguments: argparse.Namespace, launcher: list[str]) -> int:
         version_output,
         read_text_file,
     )
+
+
+def _passed_prompt(argument: str | None, stdin: TextIO) -> str:
+    """Return the prompt given as the argument, else the text on stdin, refusing one that holds only whitespace."""
+    prompt = stdin.read() if argument is None else argument
+    if not prompt.strip():
+        raise UnharnessError("the prompt is empty")
+    return prompt
 
 
 def _stamp(arguments: argparse.Namespace, login: Path) -> str:

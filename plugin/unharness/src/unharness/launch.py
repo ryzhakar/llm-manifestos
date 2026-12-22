@@ -67,8 +67,6 @@ def launch(
     read_file: Callable[[str], str],
 ) -> int:
     """Cache the prompt, then print the launch command, or run the launcher and return its status."""
-    if not prompt.strip():
-        raise UnharnessError("the prompt is empty")
     autocompact_tokens = _autocompact_tokens(options.autocompact)
     owner_words, owner_settings = _split_owner_settings(options.launcher[1:], read_file)
     chosen = _chosen_version(switches, options, environ, version_of)
