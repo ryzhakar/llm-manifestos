@@ -202,3 +202,4 @@
 2026-12-22T13:56+0200 | self | state | require-binding-skill integrated at 522312a (640 and 40) after one fix cycle; 4.5.0 complete on its branch, release started
 2026-12-22T14:00+0200 | self | release | manifesto plugin and unharness 4.5.0 shipped at 0f046bc (main, session/long-run, v4.5.0, pypi-4.5.0; publish run 51051488166; PyPI serves it; plugin 4.5.0 at both scopes): the skill require-binding, launch instructions gone from the oath skill and two hooks
 2026-12-22T14:00+0200 | self | notice | 4.5.0 announced by estafette to instruction-smith, ml-lead, lab-chief, by SendMessage to harbormaster; dev-lead busy, its notice held until idle
+2026-12-22T14:02+0200 | self | delegation | 4.6.0: the registry sweep to 2.1.355, the owed reviews of 4.3.0 to 4.5.0 (spec, four concerns, tests), and the silence test's analysis run side by side (queue 129)
