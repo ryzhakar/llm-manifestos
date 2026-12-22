@@ -133,7 +133,7 @@ def test_a_shell_function_defined_in_the_interactive_rc_file_is_the_launcher(tmp
     assert (tmp_path / "function-argv").read_text().splitlines()[:3] == ["--model", "opus", "--system-prompt-file"]
 
 
-def test_a_bare_call_runs_the_launcher_with_an_empty_prompt_file_and_says_nothing(tmp_path):
+def test_a_bare_call_silently_runs_the_launcher_with_an_empty_prompt_file(tmp_path):
     versioned_launcher(tmp_path)
 
     run = run_launch_at_a_terminal(tmp_path, "--", "fakeclaude", cwd=tmp_path, VERSION_OUTPUT=REGISTRY_VERSION_OUTPUT)
@@ -206,7 +206,7 @@ def test_a_prompt_argument_runs_the_launcher_though_stdin_is_closed(tmp_path):
     assert (tmp_path / "argv").read_text().splitlines()[:2] == ["--system-prompt-file", str(cached(tmp_path))]
 
 
-def test_launch_refuses_force_as_an_unknown_argument_and_runs_nothing(tmp_path):
+def test_launch_refuses_force_as_an_unknown_argument_before_any_launcher_runs(tmp_path):
     fake_launcher(tmp_path)
 
     run = run_launch_at_a_terminal(tmp_path, "--force", "--", "fakeclaude")
