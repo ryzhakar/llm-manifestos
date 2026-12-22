@@ -894,3 +894,118 @@ Each entry gives the place, the sentence as it stands, and the meaning its repla
 3. Decided: the compaction hook keeps its one JSON line and names `SessionStart` in it. Alternative: plain stdout, the form `session-start.sh` prints.
 4. Decided: the script keeps the name `post-compact.sh`, so `plugin/README.md:156` stays true and the hook tests keep naming it. Alternative: rename the script `compact.sh` and every place that names it.
 5. Decided: R15 also sets the version in `uv.lock` and the tag in the `Documentation` URL of `pyproject.toml`, since both carry 4.2.0. Alternative: the three version files and the docs alone, leaving `uv run` to rewrite `uv.lock`.
+
+# 4.4.0: prompt --force; launch with no prompt
+
+The owner ordered on 2026-12-22: "2 things to fix at once: 1. prompt should allow for overriding check failures on '--force' 2. launch allows starting with empty prompt, resulting in ... 'unharnessed' experience. NOW." The owner then corrected a first reading of the second: "i want the launch to accept a no-prompt call resulting in full unharnessing." Entries 107, 108, 110, 111, and 117 of `queue-long-run.md` bind this part, which cites them as queue N; entry 117 replaces the reading of entry 109. The terms of the 4.3.0 part hold: a compiled file, the loaded pair, an absent file, a faulty file, `<file>`, and `<command>`. A check compares a text that `prompt` has read with the current stack, and a failed check refuses the text; `prompt` makes four checks, two of a compiled file (R2, R3) and two of a digest (R5). A warning line is `unharness: warning: ` and then the message of the stop it replaces. A passed prompt is the PROMPT argument of `launch`, or the text on its stdin when the call holds no argument and stdin is no terminal. A bare call is `launch` with no PROMPT argument and a terminal on stdin. The empty prompt holds no character. `doctor`, `stack`, `stamp`, `switches`, and the hooks stay as in 4.3.0. Package and plugin read 4.4.0.
+
+## `prompt --force` (queue 107, 108)
+
+R1. `prompt` takes the flag `--force` beside each of its other flags. When no check fails, `prompt --force` prints what `prompt` prints, writes to stderr what `prompt` writes, and exits 0.
+
+R2. Under `--force`, a stale file of the loaded pair enters the prompt as a current file enters it: `prompt` prints the file's body, the text after its `<stack>` block, in the file's place. Stderr holds `unharness: warning: <file> is stale (changed: <name>, ...); run <command>`, or `(reordered)` in place of `(changed: ...)` when the lines differ in order alone, and the exit status is 0.
+
+R3. Under `--force`, a file of the loaded pair without a `<stack>` block enters the prompt whole: `prompt` prints the file's text, stripped of the whitespace around it, in the file's place. Stderr holds `unharness: warning: <file> has no <stack> block; run <command>`, and the exit status is 0.
+
+R4. Under `--force`, `prompt` checks both files of the loaded pair and writes one warning line for each faulty one, the interplay file's first; it still leaves out an absent file without a line. The rule holds for the main pair, the min pair, and a key's pairs. Take a project whose `you:` lists `alpha` and `beta` and whose key `worker` lists `alpha`. Each of its compiled files holds a `<stack>` block recorded before `alpha` changed, then the one-line body `Body of <file>.`. Each command below exits 0 and ends its stdout with `</constitution>`, a blank line, the interplay file's body, a blank line, and the commitments file's body. Stderr holds:
+
+    unharness prompt --force
+    unharness: warning: .manifestos/interplay.md is stale (changed: alpha); run /compile-commitments
+    unharness: warning: .manifestos/commitments.md is stale (changed: alpha); run /compile-commitments
+
+    unharness prompt --force --minified
+    unharness: warning: .manifestos/interplay.min.md is stale (changed: alpha); run /compile-commitments
+    unharness: warning: .manifestos/commitments.min.md is stale (changed: alpha); run /compile-commitments
+
+    unharness prompt --force --agent worker
+    unharness: warning: .manifestos/agents/worker/interplay.md is stale (changed: alpha); run /compile-commitments worker
+    unharness: warning: .manifestos/agents/worker/commitments.md is stale (changed: alpha); run /compile-commitments worker
+
+When the whole text of each compiled file is `Body of <file>.` instead, the three commands print the same stdout, and each stderr line reads `has no <stack> block` in place of `is stale (changed: alpha)`.
+
+R5. Under `--force` and a digest flag, `prompt` uses a digest that fails either digest check as it uses a current one: the digest joins those from which `prompt` chooses the cover, and its text enters the prompt when the cover takes it. A digest whose index holds no entry for it gives `unharness: warning: <digest path> has no entry in <index path>; run unharness stamp <digest path>`, and a stale digest gives `unharness: warning: <digest path> is stale (changed: <slug>, ...); run /compile-digest <slug> ...`. `prompt` writes one line for each such digest, the single digests in stack order and then the stack digests in stem order, before any compiled file's line, and exits 0.
+
+R6. Every other stop of `prompt` stands under `--force`: none of them refuses a text that `prompt` holds, and `--force` finds nothing to take. Each keeps its 4.3.0 line and its status, 1 for all but the usage error, and leaves stdout empty:
+
+- a usage error, with status 2, for an argument `prompt` does not take;
+- `unharness: --overlap requires --stack-digests`;
+- `unharness: no config: tried <config path> and the Active Manifestos section of <project folder>/CLAUDE.md`;
+- `unharness: old layout in <project folder>; run these there:` and its command lines;
+- each message that the Errors table of `plugin/SCHEMA.md` gives for the YAML reader, an element, an agent, or a block of the config;
+- `unharness: the stack is empty`, and under `--agent`, `unharness: <type> matches no subagents key and the config has no other:; keys: <keys>` and `unharness: subagents.<key> is empty`;
+- `unharness: element <name> did not resolve; tried <path>` and `unharness: element <name> file <path> cannot be read: <reason>`;
+- `unharness: <agent>.blocks.<name> did not resolve; tried <path>`, `unharness: <agent>.blocks.<name> has no text in <path>`, and `unharness: <agent>.blocks.<name> file <path> cannot be read: <reason>`;
+- under a digest flag, `unharness: manifesto <slug> appears twice in the stack; digest modes need each once`, `unharness: no digest for <slug>: tried <local path> and <plugin path>; run /compile-digest <slug>`, `unharness: no cover without overlap; add --overlap or run /compile-digest <slug> for each of: <slugs>`, and `unharness: <index path> is not a JSON object of stems to slug hashes; fix or delete it, then run unharness stamp on each digest it covers`.
+
+A config, a preamble, or a loaded compiled file that is not UTF-8 text ends `prompt` with Python's traceback and status 1, as in 4.3.0. When one of these stops comes after a check that `--force` stepped past, stderr holds the warning lines already written and then the stop's line.
+
+R7. Without `--force`, `prompt` behaves as in 4.3.0: it stops at the first failed check with the 4.3.0 line, which holds no `warning: `, prints nothing on stdout, and exits 1.
+
+## `launch` with no prompt (queue 107, 117)
+
+In 4.3.0 `launch` composes nothing, and queue 117 keeps it so. It takes a passed prompt, stops on an empty one with `unharness: the prompt is empty`, and stops a bare call with `unharness: no prompt: pass PROMPT or pipe unharness prompt`, each time with status 1. This part changes the bare call alone.
+
+R8. A bare call starts the harness with the empty prompt, in every folder. `launch` reads no config and no compiled file for it: a folder without a config, a config that binds nothing, a config whose every part is empty, a project whose compiled files are current, and a project with a stale file all get the same launch. `launch` writes no line on stderr for the empty prompt, and no call prints `no prompt: pass PROMPT or pipe unharness prompt` any longer.
+
+R9. `launch` passes the empty prompt as it passes every prompt. The launcher receives `--system-prompt-file <cache>/unharness/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.md`, where `<cache>` is `$XDG_CACHE_HOME`, or `~/.cache` when unset; the file holds zero bytes, and its name is the sha256 of no text. The switches, the settings, and `UNHARNESS=1` follow as with any prompt under the same options. `launch` returns the launcher's status; with no launcher after `--`, it prints the command, which names that file, and exits 0.
+
+R10. `launch` treats a passed prompt as in 4.3.0: it caches the text it was given and reads no config. An empty passed prompt, one of whitespace alone included, still stops `launch` with `unharness: the prompt is empty` and status 1, as the PROMPT argument and through a pipe alike, since a `prompt` that stops leaves the pipe empty. Under `unharness prompt | unharness launch -- claude`, a `prompt` that stops puts its own line on stderr, `launch` adds `unharness: the prompt is empty`, and no launcher runs; the line of `prompt` is the stale line for a stale file, `unharness: no config: ...` in a folder without a config, and `unharness: the stack is empty` for a config that binds nothing. For a config whose every part is empty, `prompt` still prints its empty tags into the pipe, and `launch` starts the harness with them.
+
+R11. `launch` takes no `--force`. `unharness launch --force` ends as in 4.3.0, with argparse's usage line, then `unharness: error: unrecognized arguments: --force`, and status 2, and no launcher runs. The force reaches a session through the pipe: `unharness prompt --force | unharness launch -- claude` writes the warning lines of R2 to R5 and starts the harness with the forced prompt.
+
+R12. Claude Code, started with the empty prompt, sends none of its default instructions (queue 117). Before the release, one request captured from `unharness launch -- claude -p <question>`, a bare call, carries a system prompt that holds at most the items `plugin/README.md` lists under What stays. A capture that shows the default instructions sends decision 6 back to the queue.
+
+## Version (queue 110)
+
+R13. The version reads 4.4.0 in `plugin/unharness/pyproject.toml`, `plugin/.claude-plugin/plugin.json`, the `manifesto` entry of `.claude-plugin/marketplace.json`, and the `unharness` entry of `plugin/unharness/uv.lock`. Every `v4.3.0` reads `v4.4.0`: once in the `Documentation` URL of `pyproject.toml`, line 22; once in `plugin/README.md`, line 196; and six times in `plugin/unharness/README.md`, twice on line 10, once each on lines 12 and 16, and twice on line 27.
+
+## Docs
+
+Each entry gives the place, the sentence as it stands or `new`, and the meaning its replacement must carry. Every other sentence of the three READMEs stays, the two `launch` usage sentences among them, since `launch` gains no flag; `README.md` holds no sentence to replace. The help text of `prompt` holds no sentence: argparse prints the usage line and the option list, and both gain `--force` without a word written. The help text of `launch` stays as it is. The five `plugin/SCHEMA.md` entries lie outside the READMEs; they stand here because this part makes each sentence false.
+
+- `plugin/README.md:80`: new, after "With nothing after `--`, `launch` prints the command it would run and runs nothing." Meaning: `unharness launch -- claude` alone, typed at a terminal with no PROMPT, reads no config and starts Claude Code with its own text stripped and an empty prompt in its place, in every project.
+- `plugin/README.md:82`: "`unharness prompt [--config PATH] [--agent TYPE] [--digests] [--stack-digests] [--overlap] [--minified]` prints the compiled prompt; it leaves out an absent interplay or commitments file without a note and stops when a present file holds no `<stack>` block or a block that differs from the current stack." Replacement: the usage holds `[--force]`; the stop holds without `--force`; under `--force` the faulty file goes in, a stale one without its block and a block-less one whole, with one `unharness: warning: ` line each, and a digest that is stale or lacks its index entry goes in likewise.
+- `plugin/README.md:99`: new, after "The printed command ends in the terminal's own device, and in `/dev/tty` only when neither output is a terminal." Meaning: with no PROMPT and a terminal on stdin, `launch` caches an empty prompt and runs the launcher with it; an empty PROMPT or an empty pipe stops with `the prompt is empty`; `launch` takes no `--force`, and `unharness prompt --force | unharness launch -- claude` launches a forced prompt.
+- `plugin/README.md:104`: "Compiling is optional; once a project holds session files, run `/compile-commitments` after each change to the stack, since `unharness prompt` stops while a file it loads is stale." Replacement: `prompt` stops while a loaded file is stale, unless `--force` is given.
+- `plugin/README.md:156`: "Launch replaces Claude Code's default system prompt with the cached prompt through `--system-prompt-file`, and passes `UNHARNESS=1`, so the session-start, post-compact, and per-prompt drift hooks of this plugin stand down, since the compiled prompt already carries the binding." Replacement: on a bare call the cached prompt is empty and the session carries no binding; the three hooks stand down all the same. The next sentence, on the subagent-start hook, stays.
+- `plugin/unharness/README.md:16`: "`unharness prompt [--config PATH] [--agent TYPE] [--digests] [--stack-digests] [--overlap] [--minified]` prints the compiled prompt." Replacement: the usage holds `[--force]`.
+- `plugin/unharness/README.md:16`: new, after "`--minified` loads the min pair, the two `.min.md` session files". Meaning: `--force` takes a stale or block-less session file, and a stale or unstamped digest, with one `unharness: warning: ` line each where `prompt` would stop.
+- `plugin/unharness/README.md:21`: new, after "Under unharness the manifesto plugin's subagent hook still binds subagents; `--no-hooks` silences it." Meaning: with no PROMPT and a terminal on stdin, `launch` runs the launcher with an empty prompt, whatever the project binds; an empty PROMPT or an empty pipe stops with `the prompt is empty`.
+- `plugin/SCHEMA.md:150`: "`unharness` prints `unharness: <message>` on stderr and exits 1." Replacement: a line that opens `unharness: warning: ` is no error; `prompt --force` writes it in place of a stop and goes on.
+- `plugin/SCHEMA.md:184`: "| `<file> is stale (...)`, `<file> has no <stack> block` | a session file of `unharness prompt`, the min pair under `--minified`, that is stale or holds no `<stack>` block; each names the file by its path under the project folder and ends `run /compile-commitments`, or `run /compile-commitments <key>` for `.manifestos/agents/<key>/` under `--agent` |" Replacement: under `prompt --force` each message follows `warning: ` and stops nothing.
+- `plugin/SCHEMA.md:196`: "| `<digest path> has no entry in <index path>; run unharness stamp <digest path>` | a digest the flags load, and its index lacks its stem or holds an entry for other slugs |" Replacement: under `prompt --force` the message follows `warning: ` and stops nothing.
+- `plugin/SCHEMA.md:197`: "| `<digest path> is stale (changed: <slug>, ...); run /compile-digest <slug> ...` | a manifesto changed since its digest was stamped |" Replacement: under `prompt --force` the message follows `warning: ` and stops nothing.
+- `plugin/SCHEMA.md:265`: "When `UNHARNESS` is set and not `0`, both SessionStart hooks and UserPromptSubmit each print nothing and exit 0, because the compiled system prompt already carries the binding." Replacement: the hooks stand down on a bare call too, where the prompt is empty and carries no binding.
+
+## Tests
+
+Every test of a bare call gives `launch` a terminal on stdin, as the test at line 107 of `test_launch_cli.py` does, and puts a fake launcher on PATH.
+
+- `plugin/unharness/tests/test_cli.py`: new tests under `--force`. R1: a project with a current main pair prints the same stdout and stderr with the flag as without. R2-R4: the sixteen states of the test at line 102 exit 0, write one warning line per faulty file, the interplay file's first, and end stdout with `</constitution>` and each present file's body, `Old.` for the stale text and `No block.` for the block-less one. R4: the stale min file of the test at line 247 enters under `--force --minified` with its warning line. R6: the empty stack of the test at line 132, the old layout of the test at line 285, the missing block file of the test at line 336, and the unresolved element of the test at line 425 each stop under `--force` with the same line and status 1. The tests at lines 102, 122, and 247 stay for R7.
+- `plugin/unharness/tests/test_agent.py`: new tests. R4: the stale file of the test at line 139 and the block-less file of the test at line 151 enter under `--force --agent`, each warning line ending `run /compile-commitments <key>`. R6: the unmatched type of the test at line 99 and the empty key of the test at line 117 stop under `--force` as without it.
+- `plugin/unharness/tests/test_digests.py`: new tests. R5: the digest without an entry of the test at line 171, the stale digest of the test at line 196, and the unusable stack digest of the test at line 432 each let `prompt --force` go on with one warning line and status 0; a stale digest beside a stale interplay file writes the digest's line first. R6: the absent digest of the test at line 160, the malformed index of the test at line 210, the overlap of the test at line 369, and the repeated manifesto of the test at line 422 stop under `--force` as without it.
+- `plugin/unharness/tests/test_compile.py`: no test changes; the tests at lines 40, 55, and 61 stay for R7.
+- `plugin/unharness/tests/test_launch_cli.py`: the test at line 107 changes to R8 and R9: the bare call runs the launcher with `--system-prompt-file` naming the zero-byte file of R9, writes nothing on stderr, and returns the launcher's status. New tests. R8: a bare call in a project whose main interplay file is stale runs the launcher with the same zero-byte file and writes nothing on stderr. R9: with no launcher, the printed command names the zero-byte file, and the status is 0. R10: an empty PROMPT argument stops with `unharness: the prompt is empty` and status 1. R11: `launch --force` exits 2 with `unrecognized arguments: --force` on stderr and runs no launcher. The test at line 70 stays for R10.
+- `plugin/unharness/tests/test_launch.py`: the test at line 98 hands a prompt of whitespace straight in and expects the stop. R9 needs the empty prompt cached at that seam, and R10 keeps the stop for a passed prompt alone; the test changes to hand in the empty prompt and to expect a zero-byte cache file and the printed command, and the CLI tests of `test_launch_cli.py` pin R10's stop.
+- R12 takes no pytest; the release step captures one request and reads its system prompt.
+- R13 takes no test; the release step searches the named files for `4.3.0`.
+
+## Decisions made in the spec
+
+Queue 117 ruled on this list after its first writing. Each decision keeps its number, since queue 117 cites decisions 6 and 9 by number.
+
+1. Withdrawn: queue 117 rules that `launch` composes nothing.
+2. Withdrawn with decision 1, which it served.
+3. Withdrawn: queue 117 rules that an empty passed prompt stops `launch`.
+4. Withdrawn with decision 1, which it served.
+5. Decided: `launch` writes no line when a bare call starts the harness with the empty prompt. Alternative: one stderr line saying that the session carries no prompt.
+6. Decided, and confirmed by queue 117: the empty prompt passes as `--system-prompt-file` naming a zero-byte file, the way every prompt passes; R12 checks that Claude Code honors it. Alternative: `--system-prompt ""`.
+7. Decided: a warning line is `unharness: warning: ` and the stop's message. Alternative: the stop's line unchanged, with the exit status alone telling the two apart.
+8. Decided: a stale file enters under `--force` without its `<stack>` block, as a current file does, since the block is a record and no part of the prompt. Alternative: the whole file, block included.
+9. Decided, and confirmed by queue 117: the two digest checks count among the checks `--force` steps past, since each refuses a text that `prompt` holds. Alternative: `--force` steps past the two compiled-file checks alone.
+10. Decided: a malformed `index.json` still stops `prompt --force`, since no check can run against it. Alternative: one warning line, and every digest the index covers enters unchecked.
+11. Decided: `prompt --force` writes each warning line as its check fails, and a later stop leaves those lines above its own. Alternative: hold the warning lines and write none when `prompt` stops.
+12. Withdrawn: queue 117 drops `launch --force`.
+13. Decided: `doctor` takes no `--force` and keeps its FAIL for a faulty file that `prompt` would load. Alternative: `doctor --force` reports that file as a WARN.
+14. Decided: R13 also moves the tag in the `Documentation` URL of `pyproject.toml`, as 4.3.0 did. Alternative: leave that URL at `v4.3.0` until a `pypi-4.4.0` tag.
+15. Decided: a bare call passes the switches every launch passes, so in a project with a config the plugin's subagent-start hook still binds subagents unless `--no-hooks` is given. Alternative: a bare call implies `--no-hooks`.
