@@ -6,7 +6,7 @@ from pathlib import Path
 
 from unharness.compile import FaultHandler, stop_at_fault
 from unharness.config import DIGESTS_PATH, TEXT_ENCODING, Element, UnharnessError
-from unharness.resolve import Document, manifesto_elements, manifesto_slug, resolve_stack
+from unharness.resolve import NOT_UTF_8_TEXT, Document, manifesto_elements, manifesto_slug, resolve_stack
 
 PLUGIN_FOLDER = "digests"
 STACKS_FOLDER = "stacks"
@@ -251,8 +251,12 @@ def _no_cover_message(slugs: list[str], singles: dict[str, Digest]) -> str:
 
 
 def read_digest(located: Located) -> Digest:
-    """Return the digest the file holds, stripped of surrounding whitespace."""
-    return Digest(located.stem, located.path.read_text(encoding=TEXT_ENCODING).strip())
+    """Return the digest the file holds, stripped of surrounding whitespace, or stop when the file is not UTF-8 text."""
+    try:
+        text = located.path.read_text(encoding=TEXT_ENCODING)
+    except UnicodeDecodeError:
+        raise UnharnessError(f"{located.path} cannot be read: {NOT_UTF_8_TEXT}") from None
+    return Digest(located.stem, text.strip())
 
 
 def _layout(elements: list[Element], documents: list[Document], cover: Cover) -> list[Document]:

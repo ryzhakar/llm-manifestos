@@ -6,7 +6,7 @@ from itertools import combinations
 from pathlib import Path
 
 import pytest
-from helpers import WITH_OR_WITHOUT_FORCE, deadline, write
+from helpers import NOT_UTF_8_BYTES, WITH_OR_WITHOUT_FORCE, deadline, write
 from unharness.cli import main
 from unharness.compile import stack_block, stack_view
 from unharness.config import Element, UnharnessError, load
@@ -514,6 +514,19 @@ def test_a_forced_prompt_warns_of_singles_in_stack_order_then_stack_digests_in_s
         *warnings,
         "unharness: warning: .manifestos/interplay.md is stale (changed: alpha, beta, delta, gamma, old); run /compile-commitments",
     ]
+
+
+@WITH_OR_WITHOUT_FORCE
+@pytest.mark.parametrize("flag, stem", [("--digests", "beta"), ("--stack-digests", "alpha+beta")], ids=["single", "candidate-stack-digest"])
+def test_a_digest_that_is_not_utf_8_stops_prompt_in_one_line(world, monkeypatch, capsys, flag, stem, force):
+    digest_all_singles(world)
+    unreadable = world.digest(stem, "")
+    unreadable.write_bytes(NOT_UTF_8_BYTES)
+
+    status, out, err = world.prompt(monkeypatch, capsys, flag, *force)
+
+    assert (status, out) == (1, "")
+    assert err == f"unharness: {unreadable} cannot be read: not UTF-8 text\n"
 
 
 def stamp(world, monkeypatch, capsys, digest: Path):

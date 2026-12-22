@@ -5,7 +5,7 @@ import socket
 from pathlib import Path
 
 import pytest
-from helpers import UNREADABLE_FILES, write
+from helpers import NOT_UTF_8_BYTES, UNREADABLE_FILES, write
 from unharness.cli import main
 from unharness.compile import stack_block
 from unharness.config import load
@@ -746,6 +746,22 @@ def test_under_agent_a_stack_digest_without_an_index_entry_only_warns_under_stac
     _, lines = doctor(capsys, "--config", str(healthy), "--agent", "worker", "--stack-digests")
 
     assert finding(lines, "digest dry+kiss").startswith("WARN digest dry+kiss: ")
+
+
+@pytest.mark.parametrize("flags, cover_status", [
+    ((), "WARN"), (("--digests",), "FAIL"), (("--stack-digests",), "FAIL"), (("--agent", "worker", "--digests"), "WARN"),
+])
+def test_a_digest_that_is_not_utf_8_gives_the_cover_and_prompt_size_lines_its_message(host, healthy, capsys, flags, cover_status):
+    write(healthy, DIGESTED_CONFIG + AGENT_SUBAGENTS)
+    unreadable = plugin_folder(host) / "digests" / "kiss.md"
+    unreadable.write_bytes(NOT_UTF_8_BYTES)
+
+    _, lines = doctor(capsys, "--config", str(healthy), *flags)
+
+    message = f"{unreadable} cannot be read: not UTF-8 text"
+    assert finding(lines, "cover") == f"{cover_status} cover: {message}"
+    assert finding(lines, "prompt size") == f"WARN prompt size: shortest mode cannot compile: {message}"
+    assert finding(lines, "digest kiss") == "OK digest kiss: plugin, current"
 
 
 @needs_digests
