@@ -529,6 +529,23 @@ def test_a_digest_that_is_not_utf_8_stops_prompt_in_one_line(world, monkeypatch,
     assert err == f"unharness: {unreadable} cannot be read: not UTF-8 text\n"
 
 
+def test_a_forced_prompt_writes_the_warning_line_of_every_digest_above_the_stop_at_an_unreadable_one(world, monkeypatch, capsys):
+    digest_all_singles(world)
+    unreadable = world.digest("alpha", "")
+    unreadable.write_bytes(NOT_UTF_8_BYTES)
+    stale_single = world.digest("beta", "B", hashes=stale_hashes("beta"))
+    stale_stack_digest = world.digest("beta+gamma", "BG", hashes={"beta": source_hash(world.bodies["beta"]), "gamma": "old"})
+
+    status, out, err = world.prompt(monkeypatch, capsys, "--stack-digests", "--force")
+
+    assert (status, out) == (1, "")
+    assert err.splitlines() == [
+        f"unharness: warning: {stale_single} is stale (changed: beta); run /compile-digest beta",
+        f"unharness: warning: {stale_stack_digest} is stale (changed: gamma); run /compile-digest beta gamma",
+        f"unharness: {unreadable} cannot be read: not UTF-8 text",
+    ]
+
+
 def stamp(world, monkeypatch, capsys, digest: Path):
     return world.run(monkeypatch, capsys, "stamp", str(digest))
 

@@ -44,10 +44,12 @@ from unharness.digests import (
     Located,
     constitution_blocks,
     digest_mode,
+    digest_problem,
+    index_path_of,
     locate_single,
     locate_stacks,
     missing_message,
-    require_usable,
+    read_index,
     select_cover,
     slugs_of,
     stack_hashes,
@@ -455,9 +457,11 @@ def _single_finding(slug: str, directory: Path, plugin: Path, hashes: dict[str, 
 def _usable_finding(located: Located, hashes: dict[str, str], loaded: bool) -> Finding:
     name = f"digest {located.stem}"
     try:
-        require_usable(located, hashes)
+        problem = digest_problem(located, read_index(index_path_of(located.path)), hashes)
     except UnharnessError as error:
-        return Finding(Status.FAIL if loaded else Status.WARN, name, str(error))
+        problem = str(error)
+    if problem:
+        return Finding(Status.FAIL if loaded else Status.WARN, name, problem)
     return Finding(Status.OK, name, f"{located.place}, current")
 
 

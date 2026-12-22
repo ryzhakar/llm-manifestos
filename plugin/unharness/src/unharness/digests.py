@@ -73,8 +73,13 @@ def select_cover(
     hashes = stack_hashes(elements, documents)
     slugs = stack_slugs(elements)
     _require_each_once(slugs)
-    singles = _checked_singles(slugs, hashes, directory, plugin_folder, on_fault)
-    stacks = _checked_stacks(slugs, hashes, directory, plugin_folder, on_fault) if mode.stacks else []
+    located_singles = [located for slug in slugs if (located := locate_single(slug, directory, plugin_folder))]
+    located_stacks = locate_stacks(slugs, directory, plugin_folder) if mode.stacks else []
+    for located in (*located_singles, *located_stacks):
+        if problem := digest_problem(located, read_index(index_path_of(located.path)), hashes):
+            on_fault(problem)
+    singles = {located.stem: read_digest(located) for located in located_singles}
+    stacks = [read_digest(located) for located in located_stacks]
     _require_every_slug_covered(slugs, singles, stacks, directory, plugin_folder)
     return choose_cover(slugs, singles, stacks, mode)
 
@@ -126,17 +131,16 @@ def locate_stacks(slugs: list[str], directory: Path, plugin_folder: Path) -> lis
     return [found[stem] for stem in sorted(found)]
 
 
-def require_usable(located: Located, current_hashes: dict[str, str], on_fault: FaultHandler = stop_at_fault) -> None:
-    """Hand on_fault the refusal message unless the digest has an index entry whose hashes equal the current source hashes."""
-    index_path = index_path_of(located.path)
-    entry = read_index(index_path).get(located.stem)
+def digest_problem(located: Located, index: dict[str, dict[str, str]], current_hashes: dict[str, str]) -> str | None:
+    """Return why the digest is not usable by its index, None when its entry holds the current source hashes."""
+    entry = index.get(located.stem)
     slugs = slugs_of(located.stem)
     if entry is None or set(entry) != set(slugs):
-        on_fault(f"{located.path} has no entry in {index_path}; run unharness stamp {located.path}")
-        return
+        return f"{located.path} has no entry in {index_path_of(located.path)}; run unharness stamp {located.path}"
     changed = [slug for slug in slugs if entry[slug] != current_hashes[slug]]
     if changed:
-        on_fault(f"{located.path} is stale (changed: {', '.join(changed)}); run {COMPILE_DIGEST_COMMAND} {' '.join(slugs)}")
+        return f"{located.path} is stale (changed: {', '.join(changed)}); run {COMPILE_DIGEST_COMMAND} {' '.join(slugs)}"
+    return None
 
 
 def choose_cover(
@@ -183,27 +187,6 @@ def _require_each_once(slugs: list[str]) -> None:
     for slug in slugs:
         if slugs.count(slug) > 1:
             raise UnharnessError(f"manifesto {slug} appears twice in the stack; digest modes need each once")
-
-
-def _checked_singles(
-    slugs: list[str], hashes: dict[str, str], directory: Path, plugin_folder: Path, on_fault: FaultHandler,
-) -> dict[str, Digest]:
-    """Return the single digests of the slugs that have one, each checked in stack order."""
-    located = {slug: locate_single(slug, directory, plugin_folder) for slug in slugs}
-    return {slug: _read_checked(found, hashes, on_fault) for slug, found in located.items() if found}
-
-
-def _checked_stacks(
-    slugs: list[str], hashes: dict[str, str], directory: Path, plugin_folder: Path, on_fault: FaultHandler,
-) -> list[Digest]:
-    """Return the stack digests that are candidates for the slugs, each checked in stem order."""
-    return [_read_checked(found, hashes, on_fault) for found in locate_stacks(slugs, directory, plugin_folder)]
-
-
-def _read_checked(located: Located, hashes: dict[str, str], on_fault: FaultHandler) -> Digest:
-    """Return the digest, after telling on_fault if it is not usable."""
-    require_usable(located, hashes, on_fault)
-    return read_digest(located)
 
 
 def _require_every_slug_covered(
