@@ -85,6 +85,7 @@ uvx unharness prompt | uvx unharness launch -- claude
 ```
 
 The launcher's input is reopened on the terminal, so the session reads the keyboard after the pipe. Any launcher goes after `--`; a name that is not a program on PATH, such as the zsh function `claude@meta`, runs through `$SHELL -ic`. With nothing after `--`, `launch` prints the command it would run and runs nothing.
+
 - `unharness prompt [--config PATH] [--agent TYPE] [--digests] [--stack-digests] [--overlap] [--minified] [--force]` prints the compiled prompt; it leaves out an absent interplay or commitments file without a note, and without `--force` it stops when a present file holds no `<stack>` block or a block that differs from the current stack. Under `--minified` the same holds for the min pair. Under `--force`, `prompt` takes such a file and writes one `unharness: warning: ` line for it: a stale file goes in without its `<stack>` block, and a file without a block goes in whole. `prompt` likewise accepts a digest that is stale or lacks its index entry, with a warning line. `--agent TYPE` compiles the stack of the `subagents:` key that TYPE matches, with the session files in `.manifestos/agents/<key>/`, and takes every mode flag. `prompt` prints the agent's blocks, those of `you:` or of the matched key and never another agent's, between `<harness>` and `<constitution>`. Each block sits in its own tags, in declaration order, and every mode flag keeps it. For a `you:` whose `blocks:` holds `tone: Answer in plain words.`, the prompt opens:
   ```
   <harness>
