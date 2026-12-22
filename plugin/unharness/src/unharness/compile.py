@@ -55,8 +55,7 @@ def agent_files(files: SessionFiles, key: str) -> SessionFiles:
 
 def compile_prompt(
     documents: list[Document], preamble: str, interplay: str | None, commitments: str | None,
-    constitution: Sequence[Document] | None = None, files: SessionFiles = FULL_FILES, agent_blocks: Sequence[Document] = (),
-    on_fault: FaultHandler = stop_at_fault,
+    constitution: Sequence[Document], files: SessionFiles, agent_blocks: Sequence[Document], on_fault: FaultHandler,
 ) -> str:
     """Return the system prompt: preamble, the agent's blocks, constitution, interplay, commitments; leave out an absent session file and take a faulty one if on_fault returns."""
     present = [(name, text) for name, text in ((files.interplay, interplay), (files.commitments, commitments)) if text is not None]
@@ -67,7 +66,7 @@ def compile_prompt(
     return "\n\n".join([
         harness_block(preamble),
         *agent_blocks_in_tags(agent_blocks),
-        constitution_block(documents if constitution is None else constitution),
+        constitution_block(constitution),
         *session_bodies,
     ])
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from helpers import NOT_UTF_8_BYTES, UNREADABLE_FILES, WITH_OR_WITHOUT_FORCE, write
-from unharness.compile import compile_prompt, stack_block, stack_view
+from unharness.compile import FULL_FILES, compile_prompt, stack_block, stack_view, stop_at_fault
 from unharness.config import load
 from unharness.resolve import resolve_stack
 
@@ -63,6 +63,7 @@ def test_the_prompt_verb_prints_the_compiled_prompt_with_the_shipped_preamble(lo
     assert run.stdout == compile_prompt(
         documents, SHIPPED_PREAMBLE,
         (project / ".manifestos/interplay.md").read_text(), (project / ".manifestos/commitments.md").read_text(),
+        documents, FULL_FILES, [], stop_at_fault,
     ) + "\n"
     assert run.stdout.startswith(f"{SHIPPED_HARNESS}\n\n<constitution>\n")
     assert run.stdout.endswith("<commitments>\nI must, and I will.\n</commitments>\n")

@@ -1,5 +1,5 @@
 import pytest
-from unharness.compile import compile_prompt, constitution_block, stack_block, stack_view
+from unharness.compile import FULL_FILES, compile_prompt, constitution_block, stack_block, stack_view, stop_at_fault
 from unharness.config import UnharnessError
 from unharness.resolve import Document
 
@@ -11,7 +11,7 @@ COMMITMENTS = f"{STACK}\n\n<commitments>\nI must, and I will.\n</commitments>\n"
 
 
 def test_the_prompt_is_the_preamble_the_constitution_and_the_two_session_files_without_their_stack_blocks():
-    prompt = compile_prompt([DRY, KISS], "PREAMBLE", INTERPLAY, COMMITMENTS)
+    prompt = compile_prompt([DRY, KISS], "PREAMBLE", INTERPLAY, COMMITMENTS, [DRY, KISS], FULL_FILES, [], stop_at_fault)
 
     assert prompt == (
         "<harness>\nPREAMBLE\n</harness>\n\n"
@@ -32,7 +32,7 @@ def test_the_stack_view_is_the_stack_block_with_one_sha256_line_per_element_then
 
 def stopped_by(interplay, commitments, documents=(DRY, KISS)) -> str:
     with pytest.raises(UnharnessError) as failure:
-        compile_prompt(list(documents), "PREAMBLE", interplay, commitments)
+        compile_prompt(list(documents), "PREAMBLE", interplay, commitments, documents, FULL_FILES, [], stop_at_fault)
     return str(failure.value)
 
 
