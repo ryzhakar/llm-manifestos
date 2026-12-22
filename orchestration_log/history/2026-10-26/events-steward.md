@@ -212,3 +212,4 @@
 2026-12-22T14:31+0200 | self | state | switch-registry-2-1-355 integrated at a255a55 (640 and 40) after two fix cycles, one of evidence and one of a test
 2026-12-22T14:45+0200 | self | decision | the 4.6.0 spec part accepted and appended to the spec (queue 134)
 2026-12-22T14:46+0200 | self | delegation | 4.6.0: tests-hold-gaps, launch-and-clear, and sweep-unread-version started side by side; prompt-and-doctor follows the first
+2026-12-22T15:02+0200 | self | state | sweep-unread-version integrated at 6e2ae0b (640 and 40) after one fix cycle; launch-and-clear in review; tests-hold-gaps still building
