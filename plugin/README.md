@@ -187,14 +187,15 @@ Launch replaces Claude Code's default system prompt with the cached prompt throu
 
 **Compaction.** Without `--autocompact`, launch turns automatic and idle compaction off, and it sets `DISABLE_AUTO_COMPACT=1`, so that no settings source, a policy file included, turns automatic compaction back on through `autoCompactEnabled`; `--autocompact` passes `0` for the variable. A `--settings` of the launcher's own that sets `autoCompactEnabled` true no longer turns compaction on either, though launch leaves its own value of that setting out; `--autocompact` does. `--autocompact 500k` turns both on and sets the window to 500000 tokens; `500` means the same, and the size runs from 100k to 1000k. Claude Code compacts when the conversation reaches the window less the room it keeps for the summary, not at the window itself. Claude Code's settings schema at 2.1.355 says that `idleCompaction` defaults to true and that `false` stops Claude Code from compacting a long conversation while the session is idle, or before the first message of a resumed conversation whose prompt cache has expired. `--autocompact` passes `true`, the default. The code of 2.1.309 also read a server flag for the mode; no check at 2.1.355 has shown idle compaction to run, or the flag to hold it off.
 
-**What stays.** The harness adds each item below, and either no switch removes it or the only switch drops something kept on purpose. The evidence is in `orchestration_log/history/2026-10-23/verification-unharness.md`, with the captures d1-p-haiku and d1-p-opus (print mode), d1-tmux-haiku (interactive sessions), d1-flag-keepmd, d1-flag-nohooks, d1-flag-websearch, b2-full-haiku, and a3-c5.
+**What stays.** The harness adds each item below, and either no switch removes it or the only switch drops something kept on purpose. The evidence is in `orchestration_log/history/2026-10-23/verification-unharness.md`, with the captures d1-p-haiku and d1-p-opus (print mode), d1-tmux-haiku (interactive sessions), d1-flag-keepmd, d1-flag-nohooks, d1-flag-websearch, b2-full-haiku, and a3-c5. A capture of Claude Code 2.1.355 on 2026-12-22 showed the model line and the auto mode section.
 
 - The identity line: `You are Claude Code, Anthropic's official CLI for Claude.` in interactive sessions, `You are a Claude agent, built on Anthropic's Claude Agent SDK.` in print mode.
-- The context wrapper around the email line, in a user message; the date line sits outside it.
+- The context wrapper around the email line, in a user message. The date line sits outside the wrapper and is kept on purpose. Since 2.1.355 the switch `CLAUDE_CODE_DISABLE_CURRENT_DATE` removes it; launch does not pass that switch, as a session needs the date.
 - File-changed notes: their one switch, `CLAUDE_CODE_DISABLE_ATTACHMENTS`, also drops the skill list.
 - The Agent tool's worktree sentence and the other tool descriptions.
 - MCP server instructions when MCP servers are configured.
-- The tool, skill, and agent lists and the environment block, kept on purpose.
+- The tool, skill, and agent lists, the environment block, and the model line, `You are powered by the model named ...`, which follows the block, all kept on purpose. Since 2.1.355 the switch `CLAUDE_CODE_DISABLE_ENVIRONMENT_INFO` removes the block and the model line together; launch does not pass that switch, as a session needs those facts.
+- The auto mode section, `While auto mode is active: ...`, which Claude Code sends in a message when the login's permission mode is auto; no switch of launch removes it.
 
 Run it from the package, or from git at a tag:
 
