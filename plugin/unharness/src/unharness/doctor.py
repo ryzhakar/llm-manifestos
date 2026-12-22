@@ -6,6 +6,7 @@ import subprocess
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import cache
 from pathlib import Path
 
 from unharness.compile import (
@@ -46,6 +47,7 @@ from unharness.digests import (
     locate_single,
     locate_stacks,
     missing_message,
+    read_index,
     select_cover,
     slugs_of,
     stack_hashes,
@@ -77,6 +79,8 @@ STACKS_WITH_OVERLAP = DigestMode(stacks=True, overlap=True)
 NO_DIGESTS = "none"
 ONE_LINE = "one line"
 MAIN_PAIRS = (FULL_FILES, MINIFIED_FILES)
+
+IndexReading = tuple[dict[str, dict[str, str]], str | None]
 
 
 class Status(StrEnum):
@@ -304,12 +308,13 @@ def _skill_finding(element: Element, config: Config, login: Path) -> Finding:
 def _digest_findings(
     elements: list[Element], documents: list[Document], directory: Path, plugin: Path, mode: DigestMode | None, loads_you: bool,
 ) -> list[Finding]:
-    """Check each manifesto's single digest, then each candidate stack digest; a problem fails where the flags load the digest."""
+    """Check each manifesto's single digest, then each candidate stack digest, reading each index once; a problem fails where the flags load the digest."""
     slugs = _manifesto_slugs(elements)
     hashes = stack_hashes(elements, documents)
-    singles = [_single_finding(slug, directory, plugin, hashes, mode, loads_you) for slug in slugs]
+    read_index_once = cache(_read_index_or_problem)
+    singles = [_single_finding(slug, directory, plugin, hashes, read_index_once, mode, loads_you) for slug in slugs]
     stacks = [
-        _usable_finding(located, hashes, loaded=loads_you and mode is not None and mode.stacks)
+        _usable_finding(located, hashes, read_index_once, loaded=loads_you and mode is not None and mode.stacks)
         for located in locate_stacks(slugs, directory, plugin)
     ]
     return [*singles, *stacks]
@@ -472,20 +477,30 @@ def _manifesto_slugs(elements: list[Element]) -> list[str]:
     return list(dict.fromkeys(stack_slugs(elements)))
 
 
-def _single_finding(slug: str, directory: Path, plugin: Path, hashes: dict[str, str], mode: DigestMode | None, loads_you: bool) -> Finding:
+def _single_finding(
+    slug: str, directory: Path, plugin: Path, hashes: dict[str, str], read: Callable[[Path], IndexReading], mode: DigestMode | None, loads_you: bool,
+) -> Finding:
+    """Report the slug's single digest, or that none exists; a problem fails where the flags load it."""
     located = locate_single(slug, directory, plugin)
     if located is None:
         loaded = loads_you and mode is not None and not mode.stacks
         return Finding(Status.FAIL if loaded else Status.WARN, f"digest {slug}", missing_message(slug, directory, plugin))
-    return _usable_finding(located, hashes, loaded=loads_you and mode is not None)
+    return _usable_finding(located, hashes, read, loaded=loads_you and mode is not None)
 
 
-def _usable_finding(located: Located, hashes: dict[str, str], loaded: bool) -> Finding:
-    name = f"digest {located.stem}"
+def _read_index_or_problem(path: Path) -> IndexReading:
+    """Return the index at the path, or an empty one with the message that names what stops its reading."""
     try:
-        problem = digest_problem(located, index_of(located), hashes)
+        return read_index(path), None
     except UnharnessError as error:
-        problem = str(error)
+        return {}, str(error)
+
+
+def _usable_finding(located: Located, hashes: dict[str, str], read: Callable[[Path], IndexReading], loaded: bool) -> Finding:
+    """Report whether the digest is usable by the index that read gives, a FAIL for a faulty digest the flags load."""
+    name = f"digest {located.stem}"
+    index, index_problem = index_of(located, read)
+    problem = index_problem or digest_problem(located, index, hashes)
     if problem:
         return Finding(Status.FAIL if loaded else Status.WARN, name, problem)
     return Finding(Status.OK, name, f"{located.place}, current")

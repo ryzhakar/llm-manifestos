@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 from stat import S_ISREG
+from typing import TypeVar
 
 from unharness.config import DIGESTS_PATH, TEXT_ENCODING, Element, FaultHandler, UnharnessError, stop_at_fault
 from unharness.resolve import Document, manifesto_elements, manifesto_slug, read_text, resolve_stack
@@ -23,6 +24,8 @@ STACK_DIGESTS_FLAG = "--stack-digests"
 LOCAL = "local"
 PLUGIN = "plugin"
 NOTHING_THERE = (errno.ENOENT, errno.ENOTDIR, errno.ELOOP)
+
+Reading = TypeVar("Reading")
 
 
 @dataclass(frozen=True)
@@ -186,9 +189,7 @@ def read_index(path: Path) -> dict[str, dict[str, str]]:
     return index
 
 
-def index_of(
-    located: Located, read: Callable[[Path], dict[str, dict[str, str]]] = read_index,
-) -> dict[str, dict[str, str]]:
+def index_of(located: Located, read: Callable[[Path], Reading]) -> Reading:
     """Return what read gives for the index that covers the digest."""
     return read(index_path_of(located.path))
 
