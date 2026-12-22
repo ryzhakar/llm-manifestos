@@ -80,7 +80,7 @@ NO_DIGESTS = "none"
 ONE_LINE = "one line"
 MAIN_PAIRS = (FULL_FILES, MINIFIED_FILES)
 
-IndexReading = tuple[dict[str, dict[str, str]], str | None]
+IndexReading = dict[str, dict[str, str]] | UnharnessError
 
 
 class Status(StrEnum):
@@ -311,7 +311,7 @@ def _digest_findings(
     """Check each manifesto's single digest, then each candidate stack digest, reading each index once; a problem fails where the flags load the digest."""
     slugs = _manifesto_slugs(elements)
     hashes = stack_hashes(elements, documents)
-    read_index_once = cache(_read_index_or_problem)
+    read_index_once = cache(_read_index_or_error)
     singles = [_single_finding(slug, directory, plugin, hashes, read_index_once, mode, loads_you) for slug in slugs]
     stacks = [
         _usable_finding(located, hashes, read_index_once, loaded=loads_you and mode is not None and mode.stacks)
@@ -488,19 +488,19 @@ def _single_finding(
     return _usable_finding(located, hashes, read, loaded=loads_you and mode is not None)
 
 
-def _read_index_or_problem(path: Path) -> IndexReading:
-    """Return the index at the path, or an empty one with the message that names what stops its reading."""
+def _read_index_or_error(path: Path) -> IndexReading:
+    """Return the index at the path, or the error that stops its reading."""
     try:
-        return read_index(path), None
+        return read_index(path)
     except UnharnessError as error:
-        return {}, str(error)
+        return error
 
 
 def _usable_finding(located: Located, hashes: dict[str, str], read: Callable[[Path], IndexReading], loaded: bool) -> Finding:
     """Report whether the digest is usable by the index that read gives, a FAIL for a faulty digest the flags load."""
     name = f"digest {located.stem}"
-    index, index_problem = index_of(located, read)
-    problem = index_problem or digest_problem(located, index, hashes)
+    reading = index_of(located, read)
+    problem = str(reading) if isinstance(reading, UnharnessError) else digest_problem(located, reading, hashes)
     if problem:
         return Finding(Status.FAIL if loaded else Status.WARN, name, problem)
     return Finding(Status.OK, name, f"{located.place}, current")
