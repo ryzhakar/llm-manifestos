@@ -149,16 +149,21 @@ def holds_code_names(record):
 
 
 def find_previous(version, explicit):
+    """Return the name and the record of the previous sweep, or two Nones when no other record holds code names."""
     if explicit is not None:
         path = Path(explicit)
         if not path.is_file():
             raise SweepError(f"--previous {path} is not a file")
-        if not holds_code_names(load_record(path)):
+        record = load_record(path)
+        if not holds_code_names(record):
             raise SweepError(f"--previous {path} holds no code names")
-        return path
+        return path.stem, record
     others = [p for p in SWEEPS.glob("*.json") if VERSION.fullmatch(p.stem) and p.stem != version]
-    newest_first = sorted(others, key=lambda p: version_key(p.stem), reverse=True)
-    return next((p for p in newest_first if holds_code_names(load_record(p))), None)
+    for path in sorted(others, key=lambda p: version_key(p.stem), reverse=True):
+        record = load_record(path)
+        if holds_code_names(record):
+            return path.stem, record
+    return None, None
 
 
 def names_of(record):
@@ -257,11 +262,9 @@ def main(argv=None):
             "documented_env": doc_env,
             "documented_settings": doc_settings,
         }
-        previous_path = find_previous(args.version, args.previous)
-        previous = load_record(previous_path) if previous_path else None
+        previous_name, previous = find_previous(args.version, args.previous)
         if holds_code_names(record):
-            output = report(record, source, previous, previous_path.stem if previous_path else None,
-                            registry_absent(record, text))
+            output = report(record, source, previous, previous_name, registry_absent(record, text))
         else:
             output = unread_report(args.version, source)
         SWEEPS.mkdir(parents=True, exist_ok=True)
