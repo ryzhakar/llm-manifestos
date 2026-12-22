@@ -209,3 +209,4 @@
 2026-12-22T14:17+0200 | self | state | switch-registry-2-1-355 built: all 16 entries verified on 2.1.355; two new switches found and left out (queue 131); spec review started
 2026-12-22T14:19+0200 | self | state | the reviews of 4.3.0 to 4.5.0 are in: three product faults, structure, and 14 clauses without a test; the 4.6.0 spec part starts on fable with write-well (queue 132 on /clear)
 2026-12-22T14:25+0200 | self | state | switch-registry-2-1-355: spec PASS after the TodoWrite nudge was captured; quality review started; a third new switch left out (queue 133)
+2026-12-22T14:31+0200 | self | state | switch-registry-2-1-355 integrated at a255a55 (640 and 40) after two fix cycles, one of evidence and one of a test
