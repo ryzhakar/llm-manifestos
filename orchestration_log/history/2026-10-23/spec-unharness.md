@@ -1162,7 +1162,7 @@ R12. In `src/doctor.py`, `_session_finding` alone reads a session file, asks for
 
 R13. Doctor takes both counts of `prompt size` from the text that `compile_prompt` returns: the full count from the stack's texts with the main full pair, and the shortest from the cover under `--stack-digests --overlap` with the main min pair, each with the blocks of `you:` and with a fault handler that lets a faulty session file in. `src/doctor.py` then holds no rule for a session file's body and no list of the prompt's parts; it imports none of `STACK_BLOCK`, `harness_block`, `agent_blocks_in_tags`, and `constitution_block` (DK1, Q1). For session files that are current or absent, the counts stay as R12 of 4.3.0 gives them. For a faulty file they equal the word counts of `prompt --force` and of `prompt --force --stack-digests --overlap --minified`: a stale file counts without its block, and a file without a block counts whole. A digest fault still gives `WARN prompt size: shortest mode cannot compile: <message>`.
 
-R14. Apart from R7 to R9, `prompt`, `stack`, `stamp`, and `doctor` print for every input what 4.5.0 prints, in the same order and with the same status. Every test that stands when this section is begun passes with no edit but the eight arguments that R11 gives the three test calls of `compile_prompt`.
+R14. Apart from R7 to R10, `prompt`, `stack`, `stamp`, and `doctor` print for every input what 4.5.0 prints, in the same order and with the same status. Every test that stands when this section is begun passes with no edit but the eight arguments that R11 gives the three test calls of `compile_prompt`.
 
 ## Hooks (queue 132)
 
@@ -1302,6 +1302,7 @@ The Tests section writes every entry marked R17 to R20; each other entry belongs
 26. Decided at the quality review of the sweep script: for a version whose code is unread, a switch without request text is confirmed by running the binary, as the registry unit did for the three compaction settings at 2.1.355. Alternative: such a switch stays unverified until the script can read the version.
 27. Decided after the build of Launch: the variable holds against `autoCompactEnabled` in any source, the launcher's own `--settings` included, and the README says so; the note that launch prints on a setting left out stays as it is, true of that setting. A settings source whose own `env` block sets `DISABLE_AUTO_COMPACT` to `0` still wins, as a run at 2.1.355 showed. Alternative: launch leaves the variable out when the launcher's own settings turn compaction on.
 28. Decided after the build of Launch: `launch PROMPT -- <launcher> <&-` at a terminal hands the launcher a closed stdin, as 4.5.0 does; R5 keeps it. Alternative: launch opens the terminal for the launcher in that case too.
+29. Decided after the build of Prompt and doctor: R14 also excepts R10, whose order, every check before any read, lets a later digest's fault speak before an unreadable one that 4.5.0 met with a traceback. Alternative: read and check each digest in turn.
 
 Findings declined:
 
