@@ -2,6 +2,7 @@
 
 import difflib
 import re
+from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import PurePosixPath
@@ -119,7 +120,8 @@ def _session_file_body(file_name: str, text: str, documents: list[Document], fix
 
 
 def _difference(recorded_lines: list[str], current_lines: list[str]) -> str:
-    changed = sorted({line.split(" ")[0] for line in set(recorded_lines) ^ set(current_lines)})
+    recorded, current = Counter(recorded_lines), Counter(current_lines)
+    changed = sorted({line.split(" ")[0] for line in (recorded - current) + (current - recorded)})
     return f"changed: {', '.join(changed)}" if changed else "reordered"
 
 

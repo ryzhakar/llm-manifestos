@@ -1,5 +1,5 @@
 import pytest
-from unharness.compile import compile_prompt, constitution_block, stack_view
+from unharness.compile import compile_prompt, constitution_block, stack_block, stack_view
 from unharness.config import UnharnessError
 from unharness.resolve import Document
 
@@ -54,6 +54,17 @@ def test_a_session_file_written_for_another_stack_names_each_changed_element():
 def test_a_session_file_written_for_the_same_elements_in_another_order_is_stale():
     assert stopped_by(INTERPLAY, COMMITMENTS, [KISS, DRY]) == (
         ".manifestos/interplay.md is stale (reordered); run /compile-commitments"
+    )
+
+
+def test_a_session_file_names_the_element_whose_repeat_left_the_stack_or_joined_it():
+    recorded_twice = f"{stack_block([DRY, DRY, KISS])}\n\nAgree.\n"
+
+    assert stopped_by(recorded_twice, COMMITMENTS, [DRY, KISS]) == (
+        ".manifestos/interplay.md is stale (changed: dry); run /compile-commitments"
+    )
+    assert stopped_by(INTERPLAY, COMMITMENTS, [DRY, DRY, KISS]) == (
+        ".manifestos/interplay.md is stale (changed: dry); run /compile-commitments"
     )
 
 
