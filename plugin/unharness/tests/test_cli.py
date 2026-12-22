@@ -85,8 +85,13 @@ def test_a_project_with_no_compiled_file_gets_a_prompt_that_ends_at_the_constitu
 
 
 ABSENT, CURRENT, STALE, NO_BLOCK = "absent", "current", "stale", "no block"
+STATES = (ABSENT, CURRENT, STALE, NO_BLOCK)
 FAULT_MESSAGES = {STALE: "is stale (changed: dry, write-well)", NO_BLOCK: "has no <stack> block"}
-FAULTY_TEXTS = {STALE: f"<stack>\ndry {'0' * 64} one home\n</stack>\n\nOld.\n", NO_BLOCK: "No block.\n"}
+FAULTY_BODIES = {STALE: "Old.", NO_BLOCK: "No block."}
+FAULTY_TEXTS = {
+    STALE: f"<stack>\ndry {'0' * 64} one home\n</stack>\n\n{FAULTY_BODIES[STALE]}\n",
+    NO_BLOCK: f"{FAULTY_BODIES[NO_BLOCK]}\n",
+}
 
 
 def put_in_state(path: Path, state: str) -> None:
@@ -97,15 +102,21 @@ def put_in_state(path: Path, state: str) -> None:
         write(path, FAULTY_TEXTS[state])
 
 
-@pytest.mark.parametrize("commitments_state", [ABSENT, CURRENT, STALE, NO_BLOCK])
-@pytest.mark.parametrize("interplay_state", [ABSENT, CURRENT, STALE, NO_BLOCK])
-def test_prompt_leaves_out_each_absent_file_and_stops_at_the_first_faulty_one_interplay_first(
-    login, project, interplay_state, commitments_state,
-):
+def write_session_files_in_states(project: Path, login: Path, interplay_state: str, commitments_state: str) -> dict[str, str]:
+    """Write the two session files, put each in its state, and return the states by file name."""
     write_session_files(project, login)
     states = {"interplay.md": interplay_state, "commitments.md": commitments_state}
     for name, state in states.items():
         put_in_state(project / ".manifestos" / name, state)
+    return states
+
+
+@pytest.mark.parametrize("commitments_state", STATES)
+@pytest.mark.parametrize("interplay_state", STATES)
+def test_prompt_leaves_out_each_absent_file_and_stops_at_the_first_faulty_one_interplay_first(
+    login, project, interplay_state, commitments_state,
+):
+    states = write_session_files_in_states(project, login, interplay_state, commitments_state)
 
     run = unharness(login, "prompt", cwd=project)
 
@@ -119,19 +130,16 @@ def test_prompt_leaves_out_each_absent_file_and_stops_at_the_first_faulty_one_in
         assert run.stdout.endswith("\n\n".join(["</constitution>", *present]) + "\n")
 
 
-@pytest.mark.parametrize("commitments_state", [ABSENT, CURRENT, STALE, NO_BLOCK])
-@pytest.mark.parametrize("interplay_state", [ABSENT, CURRENT, STALE, NO_BLOCK])
+@pytest.mark.parametrize("commitments_state", STATES)
+@pytest.mark.parametrize("interplay_state", STATES)
 def test_a_forced_prompt_takes_each_faulty_file_with_one_warning_line_interplay_first(
     login, project, interplay_state, commitments_state,
 ):
-    write_session_files(project, login)
-    states = {"interplay.md": interplay_state, "commitments.md": commitments_state}
-    for name, state in states.items():
-        put_in_state(project / ".manifestos" / name, state)
+    states = write_session_files_in_states(project, login, interplay_state, commitments_state)
 
     run = unharness(login, "prompt", "--force", cwd=project)
 
-    bodies = [{CURRENT: SESSION_PARTS[name], STALE: "Old.", NO_BLOCK: "No block."}[state] for name, state in states.items() if state != ABSENT]
+    bodies = [{CURRENT: SESSION_PARTS[name], **FAULTY_BODIES}[state] for name, state in states.items() if state != ABSENT]
     warnings = [
         f"unharness: warning: .manifestos/{name} {FAULT_MESSAGES[state]}; run /compile-commitments\n"
         for name, state in states.items() if state in FAULT_MESSAGES
@@ -141,12 +149,12 @@ def test_a_forced_prompt_takes_each_faulty_file_with_one_warning_line_interplay_
 
 
 def test_a_failure_prints_one_line_on_stderr_and_exits_1_with_nothing_on_stdout(login, project):
-    write(project / ".manifestos/interplay.md", f"<stack>\ndry {'0' * 64} one home\n</stack>\n\n<interplay>\nOld.\n</interplay>\n")
+    write(project / ".manifestos/interplay.md", FAULTY_TEXTS[STALE])
 
     run = unharness(login, "prompt", cwd=project)
 
     assert (run.returncode, run.stdout) == (1, "")
-    assert run.stderr == "unharness: .manifestos/interplay.md is stale (changed: dry, write-well); run /compile-commitments\n"
+    assert run.stderr == f"unharness: .manifestos/interplay.md {FAULT_MESSAGES[STALE]}; run /compile-commitments\n"
 
 
 def test_force_changes_nothing_when_no_check_fails(login, project):
@@ -276,12 +284,12 @@ def test_the_minified_flag_takes_nothing_from_the_current_full_pair_in_place_of_
 def test_a_minified_file_made_for_another_stack_is_stale_though_the_full_pair_is_current(login, project):
     write_session_files(project, login)
     write_minified_files(project, login)
-    write(project / ".manifestos/interplay.min.md", f"<stack>\ndry {'0' * 64} one home\n</stack>\n\n<interplay>\nOld.\n</interplay>\n")
+    write(project / ".manifestos/interplay.min.md", FAULTY_TEXTS[STALE])
 
     run = unharness(login, "prompt", "--minified", cwd=project)
 
     assert (run.returncode, run.stdout) == (1, "")
-    assert run.stderr == "unharness: .manifestos/interplay.min.md is stale (changed: dry, write-well); run /compile-commitments\n"
+    assert run.stderr == f"unharness: .manifestos/interplay.min.md {FAULT_MESSAGES[STALE]}; run /compile-commitments\n"
 
 
 def test_a_forced_minified_prompt_takes_a_stale_minified_file_with_one_warning_line(login, project):
@@ -292,18 +300,18 @@ def test_a_forced_minified_prompt_takes_a_stale_minified_file_with_one_warning_l
     run = unharness(login, "prompt", "--force", "--minified", cwd=project)
 
     assert run.returncode == 0
-    assert run.stdout.endswith("</constitution>\n\nOld.\n\n<commitments>\nI must, briefly.\n</commitments>\n")
-    assert run.stderr == "unharness: warning: .manifestos/interplay.min.md is stale (changed: dry, write-well); run /compile-commitments\n"
+    assert run.stdout.endswith(f"</constitution>\n\n{FAULTY_BODIES[STALE]}\n\n<commitments>\nI must, briefly.\n</commitments>\n")
+    assert run.stderr == f"unharness: warning: .manifestos/interplay.min.md {FAULT_MESSAGES[STALE]}; run /compile-commitments\n"
 
 
 def test_the_full_mode_ignores_the_minified_files_even_when_they_are_stale_or_absent(login, project):
     write_session_files(project, login)
-    write(project / ".manifestos/interplay.min.md", "<stack>\nstale\n</stack>\n\n<interplay>\nOld.\n</interplay>\n")
+    write(project / ".manifestos/interplay.min.md", FAULTY_TEXTS[STALE])
 
     run = unharness(login, "prompt", cwd=project)
 
     assert run.returncode == 0, run.stderr
-    assert "Old." not in run.stdout and "Agree.\n" in run.stdout
+    assert FAULTY_BODIES[STALE] not in run.stdout and "Agree.\n" in run.stdout
 
 
 @pytest.mark.parametrize("arguments", [("stack",), ("prompt",), ("launch", "Be bound.", "--claude-version", "2.1.309"), ("doctor",)])
