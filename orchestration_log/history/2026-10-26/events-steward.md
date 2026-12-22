@@ -217,3 +217,4 @@
 2026-12-22T15:13+0200 | self | state | tests-hold-gaps integrated at e6ca51d (655 and 42); prompt-and-doctor and docs-and-version-4-6-0 building
 2026-12-22T15:18+0200 | self | hazard | a probe of dev-lead's held 83 GiB of memory and its swap filled the disk to 7 GiB free; dev-lead, told by estafette, killed it at once; 16 GiB free again
 2026-12-22T15:22+0200 | self | state | docs-and-version-4-6-0 integrated at bf31845 (656 and 42); prompt-and-doctor alone still building
+2026-12-22T16:49+0200 | self | state | prompt-and-doctor built and past its spec review at 071bba4 after one fix cycle (a traceback of doctor --agent at an unreadable digest, now one line); quality review started
