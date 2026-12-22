@@ -91,11 +91,15 @@ def read_source(tarball, folder):
 
 
 def extract(text):
+    """Return the env reads, the literals, and the settings candidates, or three Nones when no candidate is found."""
     def names(found):
         return sorted({n.decode("ascii") for n in found})
 
+    candidates = names(SETTINGS_KEY.findall(text) + SETTINGS_LAZY.findall(text))
+    if not candidates:
+        return None, None, None
     reads = names(a or b for a, b in ENV_READ.findall(text))
-    return reads, names(ENV_LITERAL.findall(text)), names(SETTINGS_KEY.findall(text) + SETTINGS_LAZY.findall(text))
+    return reads, names(ENV_LITERAL.findall(text)), candidates
 
 
 def read_docs(docs_dir):
@@ -144,6 +148,11 @@ def find_previous(version, explicit):
     return max(others, key=lambda p: version_key(p.stem), default=None)
 
 
+def holds_code_names(record):
+    """Tell whether the record holds names read from the version's code."""
+    return record["settings_candidates"] is not None
+
+
 def names_of(record):
     return set(record["env"]) | set(record["literals"]) | set(record["settings_candidates"])
 
@@ -171,11 +180,22 @@ def section(title, items):
     return f"## {title}\n\n{body}\n"
 
 
+def heading(version, source):
+    """Return the title and the source line that open every report."""
+    return f"# Switch sweep of {version}\n\nSource: {source}\n"
+
+
+def unread_report(version, source):
+    """Return the report of a version whose code names the script cannot read."""
+    return (f"{heading(version, source)}\nCode names not read: {version} ships its JavaScript as bytecode, "
+            "which sweep.py cannot read.")
+
+
 def report(record, source, previous, previous_name, absent):
     docs_env = set(record["documented_env"])
     docs_settings = set(record["documented_settings"])
     env_names = set(record["env"]) | set(record["literals"])
-    lines = [f"# Switch sweep of {record['version']}\n", f"Source: {source}\n"]
+    lines = [heading(record["version"], source)]
     lines.append(section("Undocumented env names", sorted(env_names - docs_env)))
     lines.append(section("Undocumented settings candidates", sorted(set(record["settings_candidates"]) - docs_settings)))
     if previous is None:
@@ -231,8 +251,11 @@ def main(argv=None):
         }
         previous_path = find_previous(args.version, args.previous)
         previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path else None
-        output = report(record, source, previous, previous_path.stem if previous_path else None,
-                        registry_absent(record, text))
+        if holds_code_names(record):
+            output = report(record, source, previous, previous_path.stem if previous_path else None,
+                            registry_absent(record, text))
+        else:
+            output = unread_report(args.version, source)
         SWEEPS.mkdir(parents=True, exist_ok=True)
         (SWEEPS / f"{args.version}.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     except SweepError as error:

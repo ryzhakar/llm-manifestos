@@ -33,6 +33,7 @@ REGISTRY = [
     {"name": "--presentFlag", "kind": "flag"},
     {"name": "--goneFlag", "kind": "flag"},
 ]
+BYTECODE_BINARY = b"\x00\xff" * 600_000 + b" process.env.NODE_ENVdevDependencies CLAUDE_CODE_GLUED " + b"\x00" * 10
 
 
 class SweepTest(unittest.TestCase):
@@ -76,6 +77,10 @@ class SweepTest(unittest.TestCase):
 
     def standard(self, version="2.1.309", extra=()):
         tarball = self.tarball({"cli.js": CLI_JS + " --presentFlag"})
+        return self.run_sweep(version, "--tarball", str(tarball), "--docs", str(self.docs), *extra)
+
+    def bytecode(self, version="2.1.355", extra=()):
+        tarball = self.tarball({"claude": BYTECODE_BINARY}, "bytecode.tgz")
         return self.run_sweep(version, "--tarball", str(tarball), "--docs", str(self.docs), *extra)
 
     def test_json_fields(self):
@@ -157,6 +162,18 @@ class SweepTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("--docs DIR needs", err)
         self.assertFalse((self.sweeps / "2.1.309.json").exists())
+
+    def test_a_bytecode_version_is_reported_as_not_read(self):
+        code, out, err = self.bytecode()
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(out, "# Switch sweep of 2.1.355\n\nSource: bytes:claude\n\n"
+                              "Code names not read: 2.1.355 ships its JavaScript as bytecode, "
+                              "which sweep.py cannot read.\n")
+        self.assertEqual(json.loads((self.sweeps / "2.1.355.json").read_text()), {
+            "version": "2.1.355", "env": None, "literals": None, "settings_candidates": None,
+            "documented_env": ["CLAUDE_CODE_ALPHA", "OTHER_READ"],
+            "documented_settings": ["attribution", "docKey", "lazyDoc"],
+        })
 
 
 if __name__ == "__main__":
