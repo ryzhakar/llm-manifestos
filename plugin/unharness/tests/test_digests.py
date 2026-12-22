@@ -25,7 +25,6 @@ class World:
     """A plugin folder with four manifestos, and a project whose config names them in order."""
 
     def __init__(self, root: Path, order=None, purposes=PURPOSES, tail: str = "", names: dict | None = None, slugs=SLUGS):
-        self.root = root
         self.plugin = root / "plugin"
         self.project = root / "project"
         self.login = root / "login"
