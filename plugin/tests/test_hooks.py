@@ -67,6 +67,7 @@ ALL_HOOKS = ("session-start.sh", "post-compact.sh", "subagent-start.sh", "drift-
 BINDING_HOOKS = ("session-start.sh", "post-compact.sh", "subagent-start.sh")
 SUBAGENTS = "subagents:\n  other:\n    - {name}\n"
 MAIN_SESSION_HOOKS = ("session-start.sh", "post-compact.sh", "drift-reminder.sh")
+MAIN_SESSION_BINDING_HOOKS = ("session-start.sh", "post-compact.sh")
 SUBAGENT_BINDING_CASES = (
     ("a matched key", "subagents:\n  worker:\n    - first-principles\n  other:\n    - no-such-manifesto\n"),
     ("a fall to other", SUBAGENTS.format(name="first-principles")),
@@ -380,7 +381,7 @@ class MainSessionFooter(unittest.TestCase):
                 self.assertEqual(user_elements_block[-len(last_sentence):], last_sentence)
 
     def test_the_footer_takes_the_elements_a_user_adds_and_gives_no_order_for_launching_a_subagent(self):
-        for script in ("session-start.sh", "post-compact.sh"):
+        for script in MAIN_SESSION_BINDING_HOOKS:
             with self.subTest(script):
                 r = run_hook(script, HAPPY)
                 self.assertEqual(r.returncode, 0, r.stderr)
