@@ -51,8 +51,8 @@ def unbound_line(message):
     return f"No manifesto bound: {message.removesuffix(':')}; run unharness doctor for the fix."
 
 
-def bound_line(script, stdout):
-    """Return the context line a binding hook printed: stdout as is for session-start, the additionalContext of its JSON otherwise."""
+def injected_context(script, stdout):
+    """Return the context a binding hook printed: stdout as is for session-start, the additionalContext of its JSON otherwise."""
     if script == "session-start.sh":
         return stdout.rstrip("\n")
     return json.loads(stdout)["hookSpecificOutput"]["additionalContext"].rstrip("\n")
@@ -130,7 +130,7 @@ class ConfigProblems(unittest.TestCase):
             r = run_hook(script, BROKEN_CONFIG, stdin=json.dumps({"agent_type": "worker"}))
             self.assertEqual(r.returncode, 0, script)
             self.assertEqual(r.stderr, f"unharness: {message}\n", script)
-            self.assertEqual(bound_line(script, r.stdout), unbound_line(message), script)
+            self.assertEqual(injected_context(script, r.stdout), unbound_line(message), script)
 
     def test_a_legacy_source_is_refused_in_one_line_in_every_binding_hook(self):
         for source in ("https://example.com/x.md", "./a.md", "some hint"):
@@ -139,7 +139,7 @@ class ConfigProblems(unittest.TestCase):
                 self.assertEqual(r.returncode, 0, script)
                 self.assertEqual(len(r.stderr.splitlines()), 1, script)
                 self.assertIn("write a path as file <path>", r.stderr, script)
-                self.assertEqual(bound_line(script, r.stdout), unbound_line(r.stderr.removeprefix("unharness: ").rstrip("\n")), script)
+                self.assertEqual(injected_context(script, r.stdout), unbound_line(r.stderr.removeprefix("unharness: ").rstrip("\n")), script)
 
     def test_an_old_layout_is_printed_whole_on_stderr_and_its_first_line_enters_the_context(self):
         for script in BINDING_HOOKS:
@@ -148,7 +148,7 @@ class ConfigProblems(unittest.TestCase):
             first, *commands = r.stderr.removeprefix("unharness: ").splitlines()
             self.assertEqual(first, "old layout in " + r.project + "; run these there:", script)
             self.assertEqual(commands, ["mkdir -p .manifestos", "mv .manifestos.yaml .manifestos/config.yaml"], script)
-            self.assertEqual(bound_line(script, r.stdout), unbound_line(first), script)
+            self.assertEqual(injected_context(script, r.stdout), unbound_line(first), script)
 
     def test_drift_reminder_keeps_stderr_alone_on_an_old_layout(self):
         r = run_hook("drift-reminder.sh", None, files={".manifestos.yaml": HAPPY})
@@ -225,7 +225,7 @@ class MappingAgents(unittest.TestCase):
             r = run_hook(script, RESERVED_BLOCK, stdin=json.dumps({"agent_type": "worker"}))
             self.assertEqual(r.returncode, 0, script)
             self.assertEqual(r.stderr, f"unharness: {RESERVED_MESSAGE}\n", script)
-            self.assertEqual(bound_line(script, r.stdout), unbound_line(RESERVED_MESSAGE), script)
+            self.assertEqual(injected_context(script, r.stdout), unbound_line(RESERVED_MESSAGE), script)
 
 
 class PostCompact(unittest.TestCase):
@@ -384,7 +384,7 @@ class BrokenCascadeImport(unittest.TestCase):
                          hooks=os.path.join(root, "hooks"))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("ImportError", r.stderr)
-        self.assertTrue(bound_line("subagent-start.sh", r.stdout).startswith("No manifesto bound: ImportError: cannot import name 'subagent_key'"))
+        self.assertTrue(injected_context("subagent-start.sh", r.stdout).startswith("No manifesto bound: ImportError: cannot import name 'subagent_key'"))
 
 
 class DriftReminder(unittest.TestCase):
