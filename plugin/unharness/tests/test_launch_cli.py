@@ -28,6 +28,7 @@ FAKE_SHELL = '#!/bin/sh\nprintf "%s\\n" "$@" > "$DUMP/shell-argv"\nexit 5\n'
 
 
 def launch_environment(tmp_path: Path, extra_env: dict[str, str]) -> dict[str, str]:
+    """Return the environment that finds fake launchers in tmp_path/bin and keeps the cache and their dumps in tmp_path."""
     return {
         "PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin", "XDG_CACHE_HOME": str(tmp_path / "cache"),
         "DUMP": str(tmp_path), **extra_env,
@@ -42,6 +43,7 @@ def run_launch(tmp_path: Path, *arguments: str, stdin: str = "", **extra_env: st
 
 
 def run_launch_at_a_terminal(tmp_path: Path, *arguments: str, cwd: Path | None = None, **extra_env: str) -> subprocess.CompletedProcess:
+    """Run launch with a pseudo-terminal on stdin, failing when it outlasts the hang timeout."""
     master, slave = pty.openpty()
     try:
         return subprocess.run(
