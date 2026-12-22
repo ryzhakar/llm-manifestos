@@ -492,6 +492,19 @@ def test_the_matched_keys_minified_pair_fails_only_under_the_minified_flag(host,
     assert finding(minified, "stack subagents.implementer").startswith("FAIL stack subagents.implementer: ")
 
 
+def test_a_stale_full_file_of_the_matched_key_only_warns_under_the_minified_flag(host, project, capsys):
+    write(project, AGENT_CONFIG)
+    write_agent_files(project, host / "login", "implementer")
+    stale = AGENT_PAIRS["implementer"][0]
+    write(project.parent.parent / stale, STALE_FILE)
+
+    _, lines = doctor(capsys, "--config", str(project), "--agent", "implementer", "--minified")
+
+    assert finding(lines, "stack subagents.implementer") == (
+        f"WARN stack subagents.implementer: {stale} is stale (changed: dry); run {WRITING_SKILL} implementer"
+    )
+
+
 def test_the_you_stack_only_warns_when_agent_names_another_stack(host, project, capsys):
     write(project, CONFIG + "  - name: kiss\nsubagents:\n  implementer:\n    - name: dry\n")
 
