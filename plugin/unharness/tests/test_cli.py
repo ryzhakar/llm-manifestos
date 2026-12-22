@@ -388,8 +388,7 @@ def test_prompt_prints_the_blocks_in_declaration_order_between_harness_and_const
 @WITH_OR_WITHOUT_FORCE
 def test_a_missing_block_file_stops_prompt_before_the_session_files_are_checked(login, blocks_project, force):
     (blocks_project / "notes/reading.md").unlink()
-    for name in ("interplay.md", "commitments.md"):
-        (blocks_project / ".manifestos" / name).unlink()
+    write_session_files_in_states(blocks_project, login, interplay_state=STALE, commitments_state=STALE)
 
     run = unharness(login, "prompt", *force, cwd=blocks_project)
 
