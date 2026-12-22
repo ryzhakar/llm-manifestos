@@ -1212,7 +1212,7 @@ R28. An unread record never serves as the previous sweep. By default the script 
 
 R29. For a version whose source yields a settings candidate, the script writes the record and prints the report that it writes and prints today; the six tests of `test_sweep.py` pass unedited.
 
-R30. `.claude/switch-sweeps/2.1.355.json` is the record that the changed script writes for 2.1.355, with the three `null` lists of R27. The skill `.claude/skills/sweep-switches/SKILL.md` says what an unread version demands: the agent captures every registry switch, since the report lists none as absent, and finds new names by comparing the record's two documented lists with the previous record's.
+R30. `.claude/switch-sweeps/2.1.355.json` is the record that the changed script writes for 2.1.355, with the three `null` lists of R27. The skill `.claude/skills/sweep-switches/SKILL.md` says what an unread version demands: the agent confirms every registry switch, since the report lists none as absent: a switch that governs request text by a pair of captures, and a switch that changes behavior and no request text by running the version's binary with each value, in place of reading the literal, the validator, and the reader in its code; and the agent finds new names by comparing the record's two documented lists with the previous record's.
 
 ## Version
 
@@ -1299,6 +1299,7 @@ The Tests section writes every entry marked R17 to R20; each other entry belongs
 23. Decided: the sentence under What stays cites the version and the date of the capture, and no path under the ignored `recon/` folder. Alternative: move the capture report into `orchestration_log/history/` and cite it.
 24. Decided: a test holds the version places, as a Minor finding of 4.3.0 proposed. Alternative: the release step's search, as in R13 of the 4.5.0 part.
 25. Decided: the cosmetic lines of `deferred.md` stay with their own sweep, which finds `plugin/README.md:111` and `:123` untouched by this part. Alternative: fold them into the Docs list.
+26. Decided at the quality review of the sweep script: for a version whose code is unread, a switch without request text is confirmed by running the binary, as the registry unit did for the three compaction settings at 2.1.355. Alternative: such a switch stays unverified until the script can read the version.
 
 Findings declined:
 
