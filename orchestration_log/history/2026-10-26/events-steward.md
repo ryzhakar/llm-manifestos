@@ -204,3 +204,4 @@
 2026-12-22T14:00+0200 | self | notice | 4.5.0 announced by estafette to instruction-smith, ml-lead, lab-chief, by SendMessage to harbormaster; dev-lead busy, its notice held until idle
 2026-12-22T14:02+0200 | self | delegation | 4.6.0: the registry sweep to 2.1.355, the owed reviews of 4.3.0 to 4.5.0 (spec, four concerns, tests), and the silence test's analysis run side by side (queue 129)
 2026-12-22T14:02+0200 | self | notice | 4.5.0 told to dev-lead, whose binding report it answers
+2026-12-22T14:04+0200 | self | result | silence-nudge-test: both nudges help, the preamble's text stays (queue 130)
