@@ -6,7 +6,7 @@ from itertools import combinations
 from pathlib import Path
 
 import pytest
-from helpers import deadline, write
+from helpers import WITH_OR_WITHOUT_FORCE, deadline, write
 from unharness.cli import main
 from unharness.compile import stack_block, stack_view
 from unharness.config import Element, UnharnessError, load
@@ -68,9 +68,12 @@ class World:
         write(self.project / ".manifestos/commitments.min.md", f"{stack}\n\n<commitments>\nI must, briefly.\n</commitments>\n")
 
     def run(self, monkeypatch, capsys, *arguments: str) -> tuple[int, str, str]:
-        monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(self.login))
         self.write_session_files()
         self.write_minified_files()
+        return self.run_on_files_as_they_stand(monkeypatch, capsys, *arguments)
+
+    def run_on_files_as_they_stand(self, monkeypatch, capsys, *arguments: str) -> tuple[int, str, str]:
+        monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(self.login))
         status = main([*arguments[:1], "--config", str(self.config), *arguments[1:]])
         captured = capsys.readouterr()
         return status, captured.out, captured.err
@@ -103,8 +106,9 @@ def test_digests_replace_each_manifesto_with_its_single_digest_in_config_order(w
     assert constitution_of(out) == "\n".join(single_block(slug, f"{slug.upper()} DIGEST", PURPOSES[slug]) for slug in SLUGS)
 
 
-def test_overlap_without_stack_digests_stops_with_its_message(world, monkeypatch, capsys):
-    status, out, err = world.prompt(monkeypatch, capsys, "--overlap")
+@WITH_OR_WITHOUT_FORCE
+def test_overlap_without_stack_digests_stops_with_its_message(world, monkeypatch, capsys, force):
+    status, out, err = world.prompt(monkeypatch, capsys, "--overlap", *force)
 
     assert (status, out) == (1, "")
     assert err == "unharness: --overlap requires --stack-digests\n"
@@ -157,11 +161,12 @@ def test_a_stale_local_entry_refuses_even_when_the_plugin_copy_is_current(world,
     assert err == f"unharness: {local} is stale (changed: beta); run /compile-digest beta\n"
 
 
-def test_a_manifesto_without_a_digest_refuses_naming_both_places_tried(world, monkeypatch, capsys):
+@WITH_OR_WITHOUT_FORCE
+def test_a_manifesto_without_a_digest_refuses_naming_both_places_tried(world, monkeypatch, capsys, force):
     for slug in ("alpha", "beta", "delta"):
         world.digest(slug, f"{slug} digest")
 
-    status, out, err = world.prompt(monkeypatch, capsys, "--digests")
+    status, out, err = world.prompt(monkeypatch, capsys, "--digests", *force)
 
     local, plugin = world.project / ".manifestos" / "digests" / "gamma.md", world.plugin / "digests" / "gamma.md"
     assert (status, out) == (1, "")
@@ -218,16 +223,42 @@ def test_a_stale_digest_names_the_changed_manifestos_and_compile_digest(world, m
     assert err == f"unharness: {path} is stale (changed: delta); run /compile-digest delta\n"
 
 
+def test_a_forced_prompt_takes_a_stale_digest_with_one_warning_line(world, monkeypatch, capsys):
+    for slug in SLUGS:
+        world.digest(slug, f"{slug} digest")
+    stale = world.digest("delta", "delta digest", hashes=stale_hashes(world, "delta"))
+
+    status, out, err = world.prompt(monkeypatch, capsys, "--digests", "--force")
+
+    assert status == 0
+    assert single_block("delta", "delta digest") in constitution_of(out)
+    assert err == f"unharness: warning: {stale} is stale (changed: delta); run /compile-digest delta\n"
+
+
+def test_a_forced_prompt_that_stops_later_keeps_the_warning_line_above_the_stop(world, monkeypatch, capsys):
+    for slug in ("gamma", "delta"):
+        world.digest(slug, f"{slug} digest")
+    stale = world.digest("beta", "beta digest", hashes=stale_hashes(world, "beta"))
+
+    status, out, err = world.prompt(monkeypatch, capsys, "--digests", "--force")
+
+    warning, stop = err.splitlines()
+    assert (status, out) == (1, "")
+    assert warning == f"unharness: warning: {stale} is stale (changed: beta); run /compile-digest beta"
+    assert stop.startswith("unharness: no digest for alpha: tried ")
+
+
+@WITH_OR_WITHOUT_FORCE
 @pytest.mark.parametrize("content", ["not json", "[]", '{"alpha": "text"}', '{"alpha": {"alpha": 1}}'])
-def test_an_index_that_is_not_stems_to_slug_hashes_refuses(world, monkeypatch, capsys, content):
+def test_an_index_that_is_not_stems_to_slug_hashes_refuses(world, monkeypatch, capsys, content, force):
     for slug in SLUGS:
         world.digest(slug, f"{slug} digest")
     index = world.plugin / "digests" / "index.json"
     index.write_text(content)
 
-    status, _, err = world.prompt(monkeypatch, capsys, "--digests")
+    status, out, err = world.prompt(monkeypatch, capsys, "--digests", *force)
 
-    assert status == 1
+    assert (status, out) == (1, "")
     assert err == f"unharness: {index} is not a JSON object of stems to slug hashes; fix or delete it, then run unharness stamp on each digest it covers\n"
 
 
@@ -378,13 +409,14 @@ def test_equal_characters_and_files_go_to_the_smaller_sorted_stems(world, monkey
     ])
 
 
-def test_coverage_that_only_overlapping_stack_digests_reach_refuses_without_overlap(world, monkeypatch, capsys):
+@WITH_OR_WITHOUT_FORCE
+def test_coverage_that_only_overlapping_stack_digests_reach_refuses_without_overlap(world, monkeypatch, capsys, force):
     world.digest("delta", "D" * 10)
     world.digest("alpha+beta", "AB")
     world.digest("beta+gamma", "BG")
 
-    status, out, err = world.prompt(monkeypatch, capsys, "--stack-digests")
-    overlapping, _, _ = world.prompt(monkeypatch, capsys, "--stack-digests", "--overlap")
+    status, out, err = world.prompt(monkeypatch, capsys, "--stack-digests", *force)
+    overlapping, _, _ = world.prompt(monkeypatch, capsys, "--stack-digests", "--overlap", *force)
 
     assert (status, out) == (1, "")
     assert err == "unharness: no cover without overlap; add --overlap or run /compile-digest <slug> for each of: alpha, beta, gamma\n"
@@ -430,12 +462,13 @@ def test_skills_and_files_enter_in_full_in_every_mode(tmp_path, monkeypatch, cap
     assert constitution_of(out).endswith("<my-skill>\nSKILL TEXT\n</my-skill>\n<notes>\nNOTES TEXT\n</notes>")
 
 
+@WITH_OR_WITHOUT_FORCE
 @pytest.mark.parametrize("flags", [["--digests"], ["--stack-digests"], ["--stack-digests", "--overlap"]])
-def test_a_manifesto_named_twice_refuses_in_every_digest_mode(tmp_path, monkeypatch, capsys, flags):
+def test_a_manifesto_named_twice_refuses_in_every_digest_mode(tmp_path, monkeypatch, capsys, flags, force):
     world = World(tmp_path, order=("alpha", "beta", "alpha"))
     digest_all_singles(world)
 
-    status, out, err = world.prompt(monkeypatch, capsys, *flags)
+    status, out, err = world.prompt(monkeypatch, capsys, *flags, *force)
 
     assert (status, out) == (1, "")
     assert err == "unharness: manifesto alpha appears twice in the stack; digest modes need each once\n"
@@ -449,6 +482,39 @@ def test_an_unusable_stack_digest_that_is_a_candidate_stops_the_compile(world, m
 
     assert status == 1
     assert err == f"unharness: {stacked} is stale (changed: alpha); run /compile-digest alpha beta\n"
+
+
+def test_a_forced_prompt_goes_on_past_an_unusable_stack_digest_the_cover_leaves_out(world, monkeypatch, capsys):
+    digest_all_singles(world)
+    stacked = world.digest("alpha+beta", "X" * 50, hashes={"alpha": "old", "beta": source_hash(world.bodies["beta"])})
+
+    status, out, err = world.prompt(monkeypatch, capsys, "--stack-digests", "--force")
+
+    assert status == 0
+    assert "alpha+beta" not in out and "A" * 10 in out
+    assert err == f"unharness: warning: {stacked} is stale (changed: alpha); run /compile-digest alpha beta\n"
+
+
+def test_a_forced_prompt_warns_of_singles_in_stack_order_then_stack_digests_in_stem_order_then_compiled_files(
+    tmp_path, monkeypatch, capsys,
+):
+    world = World(tmp_path, order=("beta", "alpha", "gamma", "delta"))
+    digest_all_singles(world)
+    warnings = []
+    for stem in ("beta", "alpha", "alpha+beta", "beta+gamma"):
+        slugs = stem.split("+")
+        path = world.digest(stem, "AB", hashes=dict.fromkeys(slugs, "old"))
+        warnings.append(f"unharness: warning: {path} is stale (changed: {', '.join(slugs)}); run /compile-digest {' '.join(slugs)}")
+    write(world.project / ".manifestos/interplay.md", "<stack>\nold\n</stack>\n\nOld.\n")
+
+    status, out, err = world.run_on_files_as_they_stand(monkeypatch, capsys, "prompt", "--stack-digests", "--force")
+
+    assert status == 0
+    assert "<beta+gamma " in constitution_of(out)
+    assert err.splitlines() == [
+        *warnings,
+        "unharness: warning: .manifestos/interplay.md is stale (changed: alpha, beta, delta, gamma, old); run /compile-commitments",
+    ]
 
 
 def stamp(world, monkeypatch, capsys, digest: Path):

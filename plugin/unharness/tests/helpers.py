@@ -11,6 +11,7 @@ import pytest
 NOT_UTF_8_BYTES = b"Caf\xe9\n"
 NO_PERMISSIONS = 0o000
 LONG_NAME = "n" * 297 + ".md"
+WITH_OR_WITHOUT_FORCE = pytest.mark.parametrize("force", [(), ("--force",)], ids=["unforced", "forced"])
 
 
 def write(path: Path, text: str) -> Path:
