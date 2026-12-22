@@ -579,6 +579,22 @@ def test_a_local_path_that_leads_to_no_file_leaves_the_plugins_digest_in_place(w
     assert single_block("alpha", "A" * 10, "first rule") in constitution_of(out)
 
 
+def test_a_forced_prompt_stops_at_an_unreadable_index_after_the_warnings_of_the_digests_before_it_alone(world, monkeypatch, capsys):
+    digest_all_singles(world)
+    stale_before = world.digest("alpha", "A", hashes=stale_hashes("alpha"))
+    unreadable_index = world.digest("beta", "B", place="local").parent / "index.json"
+    unreadable_index.write_bytes(NOT_UTF_8_BYTES)
+    world.digest("gamma", "G", hashes=stale_hashes("gamma"))
+
+    status, out, err = world.prompt(monkeypatch, capsys, "--digests", "--force")
+
+    assert (status, out) == (1, "")
+    assert err.splitlines() == [
+        f"unharness: warning: {stale_before} is stale (changed: alpha); run /compile-digest alpha",
+        f"unharness: {unreadable_index} cannot be read: not UTF-8 text",
+    ]
+
+
 @WITH_OR_WITHOUT_FORCE
 def test_a_candidate_stack_digest_that_the_system_refuses_to_read_stops_prompt_in_one_line(world, monkeypatch, capsys, force):
     digest_all_singles(world)
