@@ -135,7 +135,7 @@ def test_stack_rejects_the_mode_flags(world, monkeypatch, capsys, flag):
     assert stopped.value.code == 2
 
 
-def stale_hashes(world, slug: str) -> dict:
+def stale_hashes(slug: str) -> dict:
     return {slug: source_hash("an earlier text")}
 
 
@@ -153,7 +153,7 @@ def test_a_local_digest_wins_over_the_plugins_for_its_stem(world, monkeypatch, c
 def test_a_stale_local_entry_refuses_even_when_the_plugin_copy_is_current(world, monkeypatch, capsys):
     for slug in SLUGS:
         world.digest(slug, f"PLUGIN {slug}")
-    local = world.digest("beta", "LOCAL beta", place="local", hashes=stale_hashes(world, "beta"))
+    local = world.digest("beta", "LOCAL beta", place="local", hashes=stale_hashes("beta"))
 
     status, out, err = world.prompt(monkeypatch, capsys, "--digests")
 
@@ -226,7 +226,7 @@ def test_a_stale_digest_names_the_changed_manifestos_and_compile_digest(world, m
 def test_a_forced_prompt_takes_a_stale_digest_with_one_warning_line(world, monkeypatch, capsys):
     for slug in SLUGS:
         world.digest(slug, f"{slug} digest")
-    stale = world.digest("delta", "delta digest", hashes=stale_hashes(world, "delta"))
+    stale = world.digest("delta", "delta digest", hashes=stale_hashes("delta"))
 
     status, out, err = world.prompt(monkeypatch, capsys, "--digests", "--force")
 
@@ -238,7 +238,7 @@ def test_a_forced_prompt_takes_a_stale_digest_with_one_warning_line(world, monke
 def test_a_forced_prompt_that_stops_later_keeps_the_warning_line_above_the_stop(world, monkeypatch, capsys):
     for slug in ("gamma", "delta"):
         world.digest(slug, f"{slug} digest")
-    stale = world.digest("beta", "beta digest", hashes=stale_hashes(world, "beta"))
+    stale = world.digest("beta", "beta digest", hashes=stale_hashes("beta"))
 
     status, out, err = world.prompt(monkeypatch, capsys, "--digests", "--force")
 
