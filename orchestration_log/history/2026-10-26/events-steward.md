@@ -223,3 +223,5 @@
 2026-12-22T18:11+0200 | self | release | unharness and manifesto plugin 4.6.0 shipped at 97100af (main, session/long-run, v4.6.0, pypi-4.6.0; publish run 51105272612; PyPI serves it; plugin 4.6.0 at both scopes): the owed work of queue 112, 113, 122, 127, 132, with every review of 4.3.0 to 4.5.0 done
 2026-12-22T18:11+0200 | self | notice | 4.6.0 announced by estafette to instruction-smith, dev-lead, ml-lead, lab-chief, by SendMessage to harbormaster
 2026-12-22T18:13+0200 | self | state | cleared after 4.6.0: 15 merged worktrees and their branches, four integration branches, my agents' scratch in /tmp, the 12 session records of the switch sweep; kept: the silence test's session records, its raw data, and the folder-trust entries in the live .claude.json
+2026-12-22T19:56+0200 | owner | word | the owner is away by default, present only in office hours (queue 135)
+2026-12-22T19:56+0200 | self | state | main stack's interplay recompiled, full and minified, so that no rule excuses a rule of write-well (queue 136); commitments unchanged; prompt exits 0 with and without --minified; peers rejoined after the compaction, estafette card manifesto-steward claimed again
