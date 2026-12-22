@@ -4,6 +4,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from unharness.compile import FaultHandler, stop_at_fault
 from unharness.config import DIGESTS_PATH, TEXT_ENCODING, Element, UnharnessError
 from unharness.resolve import Document, manifesto_elements, manifesto_slug, resolve_stack
 
@@ -56,22 +57,24 @@ def digest_mode(digests: bool, stack_digests: bool, overlap: bool) -> DigestMode
 
 def constitution_blocks(
     elements: list[Element], documents: list[Document], directory: Path, plugin_folder: Path, mode: DigestMode | None,
+    on_fault: FaultHandler = stop_at_fault,
 ) -> list[Document]:
     """Return the constitution's blocks in config order: full texts, or the cover's digests under a mode."""
     if mode is None:
         return list(documents)
-    return _layout(elements, documents, select_cover(elements, documents, directory, plugin_folder, mode))
+    return _layout(elements, documents, select_cover(elements, documents, directory, plugin_folder, mode, on_fault))
 
 
 def select_cover(
     elements: list[Element], documents: list[Document], directory: Path, plugin_folder: Path, mode: DigestMode,
+    on_fault: FaultHandler = stop_at_fault,
 ) -> Cover:
-    """Return the cover the mode chooses for the stack, or stop with the refusal that names its fix."""
+    """Return the cover the mode chooses for the stack, taking a faulty digest if on_fault returns, or stop with the refusal that names its fix."""
     hashes = stack_hashes(elements, documents)
     slugs = stack_slugs(elements)
     _require_each_once(slugs)
-    singles = _usable_singles(slugs, hashes, directory, plugin_folder)
-    stacks = _usable_stacks(slugs, hashes, directory, plugin_folder) if mode.stacks else []
+    singles = _checked_singles(slugs, hashes, directory, plugin_folder, on_fault)
+    stacks = _checked_stacks(slugs, hashes, directory, plugin_folder, on_fault) if mode.stacks else []
     _require_every_slug_covered(slugs, singles, stacks, directory, plugin_folder)
     return choose_cover(slugs, singles, stacks, mode)
 
@@ -123,16 +126,17 @@ def locate_stacks(slugs: list[str], directory: Path, plugin_folder: Path) -> lis
     return [found[stem] for stem in sorted(found)]
 
 
-def require_usable(located: Located, current_hashes: dict[str, str]) -> None:
-    """Stop with the refusal message unless the digest has an index entry whose hashes equal the current source hashes."""
+def require_usable(located: Located, current_hashes: dict[str, str], on_fault: FaultHandler = stop_at_fault) -> None:
+    """Hand on_fault the refusal message unless the digest has an index entry whose hashes equal the current source hashes."""
     index_path = index_path_of(located.path)
     entry = read_index(index_path).get(located.stem)
     slugs = slugs_of(located.stem)
     if entry is None or set(entry) != set(slugs):
-        raise UnharnessError(f"{located.path} has no entry in {index_path}; run unharness stamp {located.path}")
+        on_fault(f"{located.path} has no entry in {index_path}; run unharness stamp {located.path}")
+        return
     changed = [slug for slug in slugs if entry[slug] != current_hashes[slug]]
     if changed:
-        raise UnharnessError(f"{located.path} is stale (changed: {', '.join(changed)}); run {COMPILE_DIGEST_COMMAND} {' '.join(slugs)}")
+        on_fault(f"{located.path} is stale (changed: {', '.join(changed)}); run {COMPILE_DIGEST_COMMAND} {' '.join(slugs)}")
 
 
 def choose_cover(
@@ -181,19 +185,24 @@ def _require_each_once(slugs: list[str]) -> None:
             raise UnharnessError(f"manifesto {slug} appears twice in the stack; digest modes need each once")
 
 
-def _usable_singles(slugs: list[str], hashes: dict[str, str], directory: Path, plugin_folder: Path) -> dict[str, Digest]:
-    """Return the usable single digests of the slugs that have one; stop at an unusable one."""
+def _checked_singles(
+    slugs: list[str], hashes: dict[str, str], directory: Path, plugin_folder: Path, on_fault: FaultHandler,
+) -> dict[str, Digest]:
+    """Return the single digests of the slugs that have one, each checked in stack order."""
     located = {slug: locate_single(slug, directory, plugin_folder) for slug in slugs}
-    return {slug: _read_usable(found, hashes) for slug, found in located.items() if found}
+    return {slug: _read_checked(found, hashes, on_fault) for slug, found in located.items() if found}
 
 
-def _usable_stacks(slugs: list[str], hashes: dict[str, str], directory: Path, plugin_folder: Path) -> list[Digest]:
-    """Return the usable stack digests that are candidates for the slugs; stop at an unusable one."""
-    return [_read_usable(found, hashes) for found in locate_stacks(slugs, directory, plugin_folder)]
+def _checked_stacks(
+    slugs: list[str], hashes: dict[str, str], directory: Path, plugin_folder: Path, on_fault: FaultHandler,
+) -> list[Digest]:
+    """Return the stack digests that are candidates for the slugs, each checked in stem order."""
+    return [_read_checked(found, hashes, on_fault) for found in locate_stacks(slugs, directory, plugin_folder)]
 
 
-def _read_usable(located: Located, hashes: dict[str, str]) -> Digest:
-    require_usable(located, hashes)
+def _read_checked(located: Located, hashes: dict[str, str], on_fault: FaultHandler) -> Digest:
+    """Return the digest, after telling on_fault if it is not usable."""
+    require_usable(located, hashes, on_fault)
     return read_digest(located)
 
 

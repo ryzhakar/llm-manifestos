@@ -192,15 +192,16 @@ def _output(arguments: argparse.Namespace, login: Path) -> str:
         return stack_view(documents)
     blocks = [resolve_block(block, agent_path(key), config.directory) for block in agent.blocks]
     session_files = _session_files(key, arguments.minified)
+    on_fault = _warn_of_fault if arguments.force else stop_at_fault
     return compile_prompt(
         documents,
         load_preamble(config.directory).text,
         read_if_present(config.directory / session_files.interplay),
         read_if_present(config.directory / session_files.commitments),
-        constitution_blocks(agent.stack, documents, config.directory, manifesto_plugin_dir(config.registry, login), mode),
+        constitution_blocks(agent.stack, documents, config.directory, manifesto_plugin_dir(config.registry, login), mode, on_fault),
         session_files,
         blocks,
-        _warn_of_fault if arguments.force else stop_at_fault,
+        on_fault,
     )
 
 

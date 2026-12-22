@@ -180,6 +180,18 @@ def test_a_digest_without_an_index_entry_refuses_naming_stamp(world, monkeypatch
     assert err == f"unharness: {unindexed} has no entry in {world.plugin / 'digests' / 'index.json'}; run unharness stamp {unindexed}\n"
 
 
+def test_a_forced_prompt_takes_a_digest_without_an_index_entry_with_one_warning_line(world, monkeypatch, capsys):
+    for slug in ("alpha", "beta", "delta"):
+        world.digest(slug, f"{slug} digest")
+    unindexed = world.digest("gamma", "gamma digest", index=False)
+
+    status, out, err = world.prompt(monkeypatch, capsys, "--digests", "--force")
+
+    assert status == 0
+    assert single_block("gamma", "gamma digest", "third rule") in constitution_of(out)
+    assert err == f"unharness: warning: {unindexed} has no entry in {world.plugin / 'digests' / 'index.json'}; run unharness stamp {unindexed}\n"
+
+
 def test_an_entry_with_an_extra_slug_counts_as_missing(world, monkeypatch, capsys):
     for slug in SLUGS:
         world.digest(slug, f"{slug} digest")
