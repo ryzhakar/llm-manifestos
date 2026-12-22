@@ -5,7 +5,7 @@ from importlib.resources import files
 from pathlib import Path
 
 import pytest
-from helpers import UNREADABLE_FILES, write
+from helpers import NOT_UTF_8_BYTES, UNREADABLE_FILES, WITH_OR_WITHOUT_FORCE, write
 from unharness.compile import compile_prompt, stack_block, stack_view
 from unharness.config import load
 from unharness.resolve import resolve_stack
@@ -157,11 +157,11 @@ def test_force_changes_nothing_when_no_check_fails(login, project):
     assert (forced.returncode, forced.stdout, forced.stderr) == (0, plain.stdout, plain.stderr)
 
 
-@pytest.mark.parametrize("verb", ["prompt", "stack"])
-def test_an_empty_stack_stops_every_verb(login, tmp_path, verb):
+@pytest.mark.parametrize("arguments", [("prompt",), ("prompt", "--force"), ("stack",)])
+def test_an_empty_stack_stops_every_verb(login, tmp_path, arguments):
     write(tmp_path / ".manifestos/config.yaml", "you:\n")
 
-    run = unharness(login, verb, cwd=tmp_path)
+    run = unharness(login, *arguments, cwd=tmp_path)
 
     assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: the stack is empty\n")
 
@@ -284,6 +284,18 @@ def test_a_minified_file_made_for_another_stack_is_stale_though_the_full_pair_is
     assert run.stderr == "unharness: .manifestos/interplay.min.md is stale (changed: dry, write-well); run /compile-commitments\n"
 
 
+def test_a_forced_minified_prompt_takes_a_stale_minified_file_with_one_warning_line(login, project):
+    write_session_files(project, login)
+    write_minified_files(project, login)
+    write(project / ".manifestos/interplay.min.md", FAULTY_TEXTS[STALE])
+
+    run = unharness(login, "prompt", "--force", "--minified", cwd=project)
+
+    assert run.returncode == 0
+    assert run.stdout.endswith("</constitution>\n\nOld.\n\n<commitments>\nI must, briefly.\n</commitments>\n")
+    assert run.stderr == "unharness: warning: .manifestos/interplay.min.md is stale (changed: dry, write-well); run /compile-commitments\n"
+
+
 def test_the_full_mode_ignores_the_minified_files_even_when_they_are_stale_or_absent(login, project):
     write_session_files(project, login)
     write(project / ".manifestos/interplay.min.md", "<stack>\nstale\n</stack>\n\n<interplay>\nOld.\n</interplay>\n")
@@ -311,10 +323,11 @@ def test_every_verb_exits_quietly_with_status_0_when_its_reader_closes_stdout(lo
     assert (run.returncode, run.stderr) == (0, "")
 
 
-def test_an_old_layout_stops_every_verb_with_the_commands_to_run(login, tmp_path):
+@WITH_OR_WITHOUT_FORCE
+def test_an_old_layout_stops_every_verb_with_the_commands_to_run(login, tmp_path, force):
     write(tmp_path / ".manifestos.yaml", CONFIG)
 
-    run = unharness(login, "prompt", cwd=tmp_path)
+    run = unharness(login, "prompt", *force, cwd=tmp_path)
 
     assert run.returncode == 1
     assert run.stdout == ""
@@ -362,31 +375,34 @@ def test_prompt_prints_the_blocks_in_declaration_order_between_harness_and_const
     assert run.stdout.startswith(BLOCKS_PREFIX)
 
 
-def test_a_missing_block_file_stops_prompt_before_the_session_files_are_checked(login, blocks_project):
+@WITH_OR_WITHOUT_FORCE
+def test_a_missing_block_file_stops_prompt_before_the_session_files_are_checked(login, blocks_project, force):
     (blocks_project / "notes/reading.md").unlink()
     for name in ("interplay.md", "commitments.md"):
         (blocks_project / ".manifestos" / name).unlink()
 
-    run = unharness(login, "prompt", cwd=blocks_project)
+    run = unharness(login, "prompt", *force, cwd=blocks_project)
 
     assert (run.returncode, run.stdout) == (1, "")
     assert run.stderr == f"unharness: you.blocks.reading did not resolve; tried {blocks_project.resolve() / 'notes/reading.md'}\n"
 
 
-def test_a_block_file_with_no_text_past_its_frontmatter_stops_prompt(login, blocks_project):
+@WITH_OR_WITHOUT_FORCE
+def test_a_block_file_with_no_text_past_its_frontmatter_stops_prompt(login, blocks_project, force):
     write(blocks_project / "notes/reading.md", "---\ntitle: Empty\n---\n\n  \n")
 
-    run = unharness(login, "prompt", cwd=blocks_project)
+    run = unharness(login, "prompt", *force, cwd=blocks_project)
 
     assert (run.returncode, run.stdout) == (1, "")
     assert run.stderr == f"unharness: you.blocks.reading has no text in {blocks_project.resolve() / 'notes/reading.md'}\n"
 
 
+@WITH_OR_WITHOUT_FORCE
 @pytest.mark.parametrize("unreadable, reason", UNREADABLE_FILES)
-def test_a_block_file_that_cannot_be_read_stops_prompt_in_one_line(login, blocks_project, unreadable, reason):
+def test_a_block_file_that_cannot_be_read_stops_prompt_in_one_line(login, blocks_project, unreadable, reason, force):
     with unreadable(blocks_project) as file:
         write(blocks_project / ".manifestos/config.yaml", BLOCKS_CONFIG.replace("notes/reading.md", file))
-        run = unharness(login, "prompt", cwd=blocks_project)
+        run = unharness(login, "prompt", *force, cwd=blocks_project)
 
     assert (run.returncode, run.stdout) == (1, "")
     assert run.stderr == f"unharness: you.blocks.reading file {blocks_project.resolve() / file} cannot be read: {reason}\n"
@@ -405,11 +421,12 @@ def test_a_block_path_that_names_no_file_does_not_resolve(login, blocks_project,
     assert run.stderr == f"unharness: you.blocks.reading did not resolve; tried {blocks_project.resolve() / file}\n"
 
 
+@WITH_OR_WITHOUT_FORCE
 @pytest.mark.parametrize("unreadable, reason", UNREADABLE_FILES)
-def test_a_file_element_that_cannot_be_read_stops_prompt_with_its_own_line(login, tmp_path, unreadable, reason):
+def test_a_file_element_that_cannot_be_read_stops_prompt_with_its_own_line(login, tmp_path, unreadable, reason, force):
     with unreadable(tmp_path) as file:
         write(tmp_path / ".manifestos/config.yaml", f"you:\n  - name: rules\n    source: file {file}\n")
-        run = unharness(login, "prompt", cwd=tmp_path)
+        run = unharness(login, "prompt", *force, cwd=tmp_path)
 
     assert (run.returncode, run.stdout) == (1, "")
     assert run.stderr == f"unharness: element rules file {tmp_path.resolve() / file} cannot be read: {reason}\n"
@@ -451,11 +468,46 @@ def test_a_quoted_line_keeps_its_hash_and_loses_its_surrounding_spaces(login, bl
     assert "\n<tone>\nMark a heading with # and a space.\n</tone>\n" in run.stdout
 
 
-def test_an_element_that_does_not_resolve_stops_prompt_before_a_missing_block_file(login, blocks_project):
+@WITH_OR_WITHOUT_FORCE
+def test_an_element_that_does_not_resolve_stops_prompt_before_a_missing_block_file(login, blocks_project, force):
     write(blocks_project / ".manifestos/config.yaml", BLOCKS_CONFIG.replace("- name: dry", "- name: nope"))
     (blocks_project / "notes/reading.md").unlink()
 
-    run = unharness(login, "prompt", cwd=blocks_project)
+    run = unharness(login, "prompt", *force, cwd=blocks_project)
 
     assert (run.returncode, run.stdout) == (1, "")
     assert run.stderr.startswith("unharness: element nope did not resolve; tried ")
+
+
+def test_an_argument_prompt_does_not_take_is_a_usage_error_under_force(login, project):
+    run = unharness(login, "prompt", "--force", "--unknown", cwd=project)
+
+    assert (run.returncode, run.stdout) == (2, "")
+    assert run.stderr.endswith("unharness: error: unrecognized arguments: --unknown\n")
+
+
+def test_a_forced_prompt_without_a_config_stops_naming_both_places_tried(login, tmp_path):
+    run = unharness(login, "prompt", "--force", cwd=tmp_path)
+
+    claude_md = tmp_path.resolve() / "CLAUDE.md"
+    assert (run.returncode, run.stdout) == (1, "")
+    assert run.stderr == f"unharness: no config: tried .manifestos/config.yaml and the Active Manifestos section of {claude_md}\n"
+
+
+def test_a_forced_prompt_stops_on_a_config_fault(login, tmp_path):
+    write(tmp_path / ".manifestos/config.yaml", "you:\n  - dry\nsubagents: text\n")
+
+    run = unharness(login, "prompt", "--force", cwd=tmp_path)
+
+    assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: subagents must be a mapping of role to list of elements\n")
+
+
+@WITH_OR_WITHOUT_FORCE
+@pytest.mark.parametrize("file", ["config.yaml", "preamble.md", "interplay.md"])
+def test_a_file_that_is_not_utf_8_ends_prompt_with_a_traceback(login, project, file, force):
+    (project / ".manifestos" / file).write_bytes(NOT_UTF_8_BYTES)
+
+    run = unharness(login, "prompt", *force, cwd=project)
+
+    assert (run.returncode, run.stdout) == (1, "")
+    assert run.stderr.startswith("Traceback ") and "UnicodeDecodeError" in run.stderr
