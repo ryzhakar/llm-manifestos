@@ -205,3 +205,4 @@
 2026-12-22T14:02+0200 | self | delegation | 4.6.0: the registry sweep to 2.1.355, the owed reviews of 4.3.0 to 4.5.0 (spec, four concerns, tests), and the silence test's analysis run side by side (queue 129)
 2026-12-22T14:02+0200 | self | notice | 4.5.0 told to dev-lead, whose binding report it answers
 2026-12-22T14:04+0200 | self | result | silence-nudge-test: both nudges help, the preamble's text stays (queue 130)
+2026-12-22T14:10+0200 | self | state | this repo's config converted to the mapping form with the reading block at ba70e30 (queue 97 done); its compiled files went stale when agent-conduct's decide-while-away changed, a recompile runs
