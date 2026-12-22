@@ -14,7 +14,7 @@ LAUNCH_COMMAND = [sys.executable, "-m", "unharness.cli", "launch"]
 HANG_TIMEOUT_SECONDS = 20
 PROMPT = "You are bound.\n"
 EMPTY_PROMPT_FILE = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.md"
-REGISTRY_VERSION_OUTPUT = "2.1.309 (Claude Code)"
+REGISTRY_VERSION_OUTPUT = "2.1.355 (Claude Code)"
 FAKE_LAUNCHER = '#!/bin/sh\nprintf "%s\\n" "$@" > "$DUMP/argv"\nenv > "$DUMP/env"\nexit 3\n'
 VERSIONED_LAUNCHER = (
     '#!/bin/sh\ncase "$*" in\n*--version) printf "%s\\n" "$VERSION_OUTPUT"; exit 0;;\nesac\n'
@@ -216,7 +216,7 @@ def test_a_launcher_that_prints_nothing_gets_the_newest_set_and_a_note(tmp_path)
     run = run_launch(tmp_path, PROMPT, "--", "fakeclaude", VERSION_OUTPUT="")
 
     assert run.returncode == 3
-    assert run.stderr == "unharness: fakeclaude --version printed no version; using switches verified at 2.1.309\n"
+    assert run.stderr == "unharness: fakeclaude --version printed no version; using switches verified at 2.1.355\n"
 
 
 def test_a_launcher_off_the_path_is_asked_for_its_version_through_the_interactive_shell(tmp_path):

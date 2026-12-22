@@ -13,6 +13,7 @@ from unharness.resolve import resolve_stack
 from unharness.switches import parse_switches, shipped_switches
 
 TESTED_CLAUDE = "2.1.309"
+NEWEST_VERIFIED_CLAUDE = "2.1.355"
 STUB_VERSION = '#!/bin/sh\necho "{version} (Claude Code)"\n'
 STUB_SILENT = "#!/bin/sh\nexit 0\n"
 CACHE = Path("plugins") / "cache" / "marketplace"
@@ -94,7 +95,7 @@ def test_an_old_layout_fails_one_line_per_move_and_leaves_out_the_config_checks(
     ]
 
 
-@pytest.mark.parametrize(("version", "chosen"), [("2.1.308", "2.1.309"), ("2.1.312", "2.1.309"), ("2.2.0", "2.1.309")])
+@pytest.mark.parametrize(("version", "chosen"), [("2.1.308", "2.1.309"), ("2.1.312", "2.1.309"), ("2.2.0", NEWEST_VERIFIED_CLAUDE)])
 def test_a_claude_version_outside_the_registry_warns_and_names_the_version_launch_uses(host, missing_config, capsys, version, chosen):
     install_stub(host / "bin", "claude", STUB_VERSION.format(version=version))
 
@@ -885,7 +886,7 @@ def switch_entry(**overrides) -> dict:
 def test_the_switch_registry_line_names_the_newest_version_and_the_entry_count(host, missing_config, capsys):
     _, lines = doctor(capsys, *missing_config)
 
-    assert finding(lines, "switch registry") == "OK switch registry: newest 2.1.309; 16 switches"
+    assert finding(lines, "switch registry") == f"OK switch registry: newest {NEWEST_VERIFIED_CLAUDE}; 16 switches"
 
 
 def test_the_three_compaction_settings_follow_disable_all_hooks_as_switch_lines(host, missing_config, capsys):
@@ -925,7 +926,7 @@ def test_a_claude_whose_version_is_unknown_warns_on_every_switch_with_the_newest
     _, lines = doctor(capsys, *missing_config)
 
     switch_lines = [line for line in lines if " switch " in line and "registry" not in line]
-    assert switch_lines == [f"WARN {name}: verified at {TESTED_CLAUDE}, claude version unknown" for name in SWITCH_NAMES]
+    assert switch_lines == [f"WARN {name}: verified at {NEWEST_VERIFIED_CLAUDE}, claude version unknown" for name in SWITCH_NAMES]
 
 
 def test_a_switch_not_verified_at_the_chosen_version_is_left_out_and_names_its_last_version(host, missing_config, capsys, monkeypatch):
@@ -954,7 +955,7 @@ def test_claude_version_off_the_registry_chooses_the_nearest_lower_version(host,
     _, lines = doctor(capsys, *missing_config, "--claude-version", "2.1.400")
 
     assert finding(lines, "switch env CLAUDE_CODE_ATTRIBUTION_HEADER") == (
-        f"WARN switch env CLAUDE_CODE_ATTRIBUTION_HEADER: verified at {TESTED_CLAUDE}, not at 2.1.400"
+        f"WARN switch env CLAUDE_CODE_ATTRIBUTION_HEADER: verified at {NEWEST_VERIFIED_CLAUDE}, not at 2.1.400"
     )
 
 
