@@ -47,9 +47,9 @@ def test_the_manifesto_dir_of_the_config_replaces_the_cached_registry_and_names_
     assert texts(elements, tmp_path, login, registry=tmp_path / "plugin") == [f"Local dry at {tmp_path / 'plugin'}"] * 2
 
 
-def failure_of(element, directory, login, registry=None):
+def failure_of(element, directory, login):
     with pytest.raises(UnharnessError) as failure:
-        resolve_stack([element], directory, registry, login)
+        resolve_stack([element], directory, None, login)
     return str(failure.value)
 
 
