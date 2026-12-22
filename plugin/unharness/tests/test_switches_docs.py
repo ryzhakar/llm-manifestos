@@ -85,7 +85,7 @@ COMPACTION_PARAGRAPH = (
     " means the same, and the size runs from 100k to 1000k. Claude Code compacts when the conversation reaches the window less the"
     " room it keeps for the summary, not at the window itself. Claude Code's settings schema at 2.1.355 says that `idleCompaction`"
     " defaults to true and that `false` stops Claude Code from compacting a long conversation while the session is idle, or before"
-    " the first message of a resumed conversation whose prompt cache has expired. `--autocompact` passes `true` for `idleCompaction`, the default. The code"
+    " the first message of a resumed conversation whose prompt cache has expired. `--autocompact` passes `true`, the default, for `idleCompaction`. The code"
     " of 2.1.309 also read a server flag for the mode; no check at 2.1.355 has shown idle compaction to run, or the flag to hold it"
     " off."
 )
