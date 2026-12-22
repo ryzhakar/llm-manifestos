@@ -270,9 +270,12 @@ def stack_block_of(names: list[str], text: str) -> str:
     return f"<{tag}{governs}>\n{text}\n</{tag}>"
 
 
+SINGLE_DIGEST_LENGTH = 10
+
+
 def digest_all_singles(world) -> None:
     for slug in SLUGS:
-        world.digest(slug, slug[0].upper() * 10)
+        world.digest(slug, slug[0].upper() * SINGLE_DIGEST_LENGTH)
 
 
 def test_a_shorter_stack_digest_replaces_its_singles_at_its_first_members_position(world, monkeypatch, capsys):
@@ -283,18 +286,18 @@ def test_a_shorter_stack_digest_replaces_its_singles_at_its_first_members_positi
 
     assert status == 0
     assert constitution_of(out) == "\n".join([
-        stack_block_of(["alpha", "beta"], "AB"), single_block("gamma", "G" * 10, "third rule"), single_block("delta", "D" * 10),
+        stack_block_of(["alpha", "beta"], "AB"), single_block("gamma", "G" * SINGLE_DIGEST_LENGTH, "third rule"), single_block("delta", "D" * SINGLE_DIGEST_LENGTH),
     ])
 
 
 def test_a_longer_stack_digest_loses_to_its_singles(world, monkeypatch, capsys):
     digest_all_singles(world)
-    world.digest("alpha+beta", "X" * 21)
+    world.digest("alpha+beta", "X" * (2 * SINGLE_DIGEST_LENGTH + 1))
 
     status, out, _ = world.prompt(monkeypatch, capsys, "--stack-digests")
 
     assert status == 0
-    assert "alpha+beta" not in out and "A" * 10 in out
+    assert "alpha+beta" not in out and "A" * SINGLE_DIGEST_LENGTH in out
 
 
 def test_digests_alone_ignore_stack_digests(world, monkeypatch, capsys):
@@ -308,7 +311,7 @@ def test_digests_alone_ignore_stack_digests(world, monkeypatch, capsys):
 
 def test_a_stack_digest_alone_covers_a_manifesto_that_has_no_single(world, monkeypatch, capsys):
     for slug in ("gamma", "delta"):
-        world.digest(slug, slug[0].upper() * 10)
+        world.digest(slug, slug[0].upper() * SINGLE_DIGEST_LENGTH)
     world.digest("alpha+beta", "X" * 50)
 
     status, out, _ = world.prompt(monkeypatch, capsys, "--stack-digests")
@@ -319,7 +322,7 @@ def test_a_stack_digest_alone_covers_a_manifesto_that_has_no_single(world, monke
 
 def test_a_manifesto_that_only_a_stack_digest_covers_refuses_under_digests(world, monkeypatch, capsys):
     for slug in ("gamma", "delta"):
-        world.digest(slug, slug[0].upper() * 10)
+        world.digest(slug, slug[0].upper() * SINGLE_DIGEST_LENGTH)
     world.digest("alpha+beta", "X" * 50)
 
     status, _, err = world.prompt(monkeypatch, capsys, "--digests")
@@ -330,7 +333,7 @@ def test_a_manifesto_that_only_a_stack_digest_covers_refuses_under_digests(world
 
 def test_a_manifesto_with_neither_digest_refuses_naming_its_slug_under_stack_digests(world, monkeypatch, capsys):
     for slug in ("beta", "gamma", "delta"):
-        world.digest(slug, slug[0].upper() * 10)
+        world.digest(slug, slug[0].upper() * SINGLE_DIGEST_LENGTH)
     world.digest("beta+gamma", "BG")
 
     status, _, err = world.prompt(monkeypatch, capsys, "--stack-digests")
@@ -353,8 +356,7 @@ def test_a_stack_digest_with_a_slug_outside_the_stack_never_enters(world, tmp_pa
     digest_all_singles(world)
     world.digest("alpha+beta", "AB")
     smaller = World(tmp_path / "smaller", order=("alpha", "gamma", "delta"))
-    for slug in SLUGS:
-        smaller.digest(slug, slug[0].upper() * 10)
+    digest_all_singles(smaller)
     smaller.digest("alpha+beta", "AB", hashes={"alpha": "stale", "beta": "stale"})
 
     status, out, _ = smaller.prompt(monkeypatch, capsys, "--stack-digests")
@@ -371,7 +373,7 @@ def test_chosen_stack_digests_stay_disjoint_without_overlap(world, monkeypatch, 
 
     assert status == 0
     assert constitution_of(out) == "\n".join([
-        stack_block_of(["alpha", "beta"], "AB"), single_block("gamma", "G" * 10, "third rule"), single_block("delta", "D" * 10),
+        stack_block_of(["alpha", "beta"], "AB"), single_block("gamma", "G" * SINGLE_DIGEST_LENGTH, "third rule"), single_block("delta", "D" * SINGLE_DIGEST_LENGTH),
     ])
 
 
@@ -384,13 +386,13 @@ def test_chosen_stack_digests_share_a_member_with_overlap_and_both_tags_name_it(
 
     assert status == 0
     assert constitution_of(out) == "\n".join([
-        stack_block_of(["alpha", "beta"], "AB"), stack_block_of(["beta", "gamma"], "BGBGBG"), single_block("delta", "D" * 10),
+        stack_block_of(["alpha", "beta"], "AB"), stack_block_of(["beta", "gamma"], "BGBGBG"), single_block("delta", "D" * SINGLE_DIGEST_LENGTH),
     ])
 
 
 def test_equal_characters_go_to_the_cover_with_fewer_files(world, monkeypatch, capsys):
     digest_all_singles(world)
-    world.digest("alpha+beta", "X" * 20)
+    world.digest("alpha+beta", "X" * (2 * SINGLE_DIGEST_LENGTH))
 
     status, out, _ = world.prompt(monkeypatch, capsys, "--stack-digests")
 
@@ -406,13 +408,13 @@ def test_equal_characters_and_files_go_to_the_smaller_sorted_stems(world, monkey
 
     assert status == 0
     assert constitution_of(out) == "\n".join([
-        single_block("alpha", "A" * 10, "first rule"), stack_block_of(["beta", "gamma"], "YY"), single_block("delta", "D" * 10),
+        single_block("alpha", "A" * SINGLE_DIGEST_LENGTH, "first rule"), stack_block_of(["beta", "gamma"], "YY"), single_block("delta", "D" * SINGLE_DIGEST_LENGTH),
     ])
 
 
 @WITH_OR_WITHOUT_FORCE
 def test_coverage_that_only_overlapping_stack_digests_reach_refuses_without_overlap(world, monkeypatch, capsys, force):
-    world.digest("delta", "D" * 10)
+    world.digest("delta", "D" * SINGLE_DIGEST_LENGTH)
     world.digest("alpha+beta", "AB")
     world.digest("beta+gamma", "BG")
 
@@ -492,7 +494,7 @@ def test_a_forced_prompt_goes_on_past_an_unusable_stack_digest_the_cover_leaves_
     status, out, err = world.prompt(monkeypatch, capsys, "--stack-digests", "--force")
 
     assert status == 0
-    assert "alpha+beta" not in out and "A" * 10 in out
+    assert "alpha+beta" not in out and "A" * SINGLE_DIGEST_LENGTH in out
     assert err == f"unharness: warning: {stacked} is stale (changed: alpha); run /compile-digest alpha beta\n"
 
 
@@ -576,7 +578,7 @@ def test_a_local_path_that_leads_to_no_file_leaves_the_plugins_digest_in_place(w
     status, out, err = world.prompt(monkeypatch, capsys, "--digests")
 
     assert (status, err) == (0, "")
-    assert single_block("alpha", "A" * 10, "first rule") in constitution_of(out)
+    assert single_block("alpha", "A" * SINGLE_DIGEST_LENGTH, "first rule") in constitution_of(out)
 
 
 def test_a_forced_prompt_stops_at_an_unreadable_index_after_the_warnings_of_the_digests_before_it_alone(world, monkeypatch, capsys):
@@ -760,7 +762,7 @@ def test_digests_key_by_slug_while_the_blocks_carry_the_element_names(tmp_path, 
     _, singles, _ = world.prompt(monkeypatch, capsys, "--digests")
 
     assert constitution_of(stacked).startswith('<first-rule+second-rule governs="first rule; second rule">\nAB\n</first-rule+second-rule>')
-    assert single_block("first-rule", "A" * 10, "first rule") in constitution_of(singles)
+    assert single_block("first-rule", "A" * SINGLE_DIGEST_LENGTH, "first rule") in constitution_of(singles)
 
 
 def test_a_local_stack_digest_wins_over_the_plugins_for_its_stem(world, monkeypatch, capsys):
@@ -880,19 +882,17 @@ def agent_prompt(world, monkeypatch, capsys, *flags: str) -> tuple[int, str, str
 
 def test_prompt_agent_with_digests_swaps_the_matched_keys_manifestos_for_their_digests(tmp_path, monkeypatch, capsys):
     world = World(tmp_path, tail=REVIEWER_TAIL)
-    for slug in SLUGS:
-        world.digest(slug, slug[0].upper() * 10)
+    digest_all_singles(world)
 
     status, out, _ = agent_prompt(world, monkeypatch, capsys, "--digests")
 
     assert status == 0
-    assert constitution_of(out) == "\n".join([single_block("alpha", "A" * 10), single_block("beta", "B" * 10)])
+    assert constitution_of(out) == "\n".join([single_block("alpha", "A" * SINGLE_DIGEST_LENGTH), single_block("beta", "B" * SINGLE_DIGEST_LENGTH)])
 
 
 def test_prompt_agent_with_stack_digests_swaps_the_matched_keys_members_for_their_stack_digest(tmp_path, monkeypatch, capsys):
     world = World(tmp_path, tail=REVIEWER_TAIL)
-    for slug in SLUGS:
-        world.digest(slug, slug[0].upper() * 10)
+    digest_all_singles(world)
     world.digest("alpha+beta", "AB")
 
     status, out, _ = agent_prompt(world, monkeypatch, capsys, "--stack-digests")
