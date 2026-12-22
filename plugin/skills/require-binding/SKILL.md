@@ -10,7 +10,7 @@ The launching agent starts a subagent and receives its final message. The launch
 
 The skill `manifesto:manifesto-oath` defines a binding and, in its step 4, what the binding report holds.
 
-`unharness` stands for `${CLAUDE_PLUGIN_ROOT}/bin/unharness`, run from the project folder; the config is `.manifestos/config.yaml` in that folder.
+`unharness` stands for `${CLAUDE_PLUGIN_ROOT}/bin/unharness`, run from the project folder; the config is `.manifestos/config.yaml` in that folder or, only when that file is absent, the `## Active Manifestos` section of the folder's `CLAUDE.md`.
 </know-the-terms>
 
 <carry-the-demand>
