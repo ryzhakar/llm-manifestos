@@ -29,7 +29,7 @@ SKILL_MD="$SCRIPT_DIR/../skills/manifesto-oath/SKILL.md"
 
 # Emit binding frame + SKILL.md for a given ELEMENT_DESCRIPTION
 emit_binding() {
-    render_template "$PARTS_DIR/preamble-subagent.txt" ELEMENT_DESCRIPTION MANIFESTO_DIR REBIND_NOTE PLUGINS_CACHE_DIR
+    cat "$PARTS_DIR/preamble-subagent.txt"
     echo ""
     render_template "$PARTS_DIR/binding-core.txt" ELEMENT_DESCRIPTION MANIFESTO_DIR REBIND_NOTE PLUGINS_CACHE_DIR
     echo ""
