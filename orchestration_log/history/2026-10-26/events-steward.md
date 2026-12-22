@@ -215,3 +215,4 @@
 2026-12-22T15:02+0200 | self | state | sweep-unread-version integrated at 6e2ae0b (640 and 40) after one fix cycle; launch-and-clear in review; tests-hold-gaps still building
 2026-12-22T15:06+0200 | self | state | launch-and-clear integrated at b6b8960 (648 and 40), both reviews passed at once; tests-hold-gaps built (647 and 42) and in review
 2026-12-22T15:13+0200 | self | state | tests-hold-gaps integrated at e6ca51d (655 and 42); prompt-and-doctor and docs-and-version-4-6-0 building
+2026-12-22T15:18+0200 | self | hazard | a probe of dev-lead's held 83 GiB of memory and its swap filled the disk to 7 GiB free; dev-lead, told by estafette, killed it at once; 16 GiB free again
