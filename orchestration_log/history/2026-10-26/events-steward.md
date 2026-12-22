@@ -175,3 +175,4 @@
 2026-12-22T12:21+0200 | owner | order | prompt --force overrides check failures; launch must not start on an empty prompt; 'NOW' (queue 107); decisions 108-111: force takes the faulty file and warns, launch stops on empty or failed prompt with --force passed through, release 4.4.0, ship as 4.3.0 did
 2026-12-22T12:23+0200 | owner | correction | entry 109 reversed: launch must accept a no-prompt call and start fully unharnessed, not refuse it; I had read item 2 of the order as a defect; queue 109 rewritten
 2026-12-22T12:30+0200 | owner | order | what I owe lands as 4.5.0 after 4.4.0 (queue 112); decided to review 4.3.0 and 4.4.0 in one round once 4.4.0 ships (113)
+2026-12-22T12:32+0200 | owner | order | dev-lead's (effe) report on subagent binding ships as 4.5.0; owed work moves to 4.6.0 (queue 114, 115)
