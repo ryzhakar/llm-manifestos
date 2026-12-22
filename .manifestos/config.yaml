@@ -1,25 +1,29 @@
 manifesto_dir: /Users/ryzhakar/LLM_MANIFESTOS/plugin
 
 you:
-  - name: write-well
-    purpose: every sentence of prose, in manifestos, skills, records, commits, and this conversation
-    source: skill agent-conduct:write-well
-  - name: manifesto-writing
-    purpose: the tone and shape of every manifesto this repo holds
-    source: skill manifesto:manifesto-writing
-  - name: first-principles
-    purpose: reasoning about what a manifesto, digest, or hook must do
-  - name: cargo-cult-science
-    purpose: every eval, judge, gate, and claim that a digest or manifesto works
-  - name: dry
-    purpose: one home for each piece of knowledge across manifestos, digests, skills, the README, and the plugin
-  - name: simple-made-easy
-    purpose: the organisation of the repo, the plugin, and the work itself
-  - name: lines-spent
-    purpose: the length of every manifesto, digest, skill, and file this session writes or loads
-  - name: decide-while-away
-    purpose: the owner's decisions, settled or queued while the owner is away
-    source: skill agent-conduct:decide-while-away
+  stack:
+    - name: write-well
+      purpose: every sentence of prose, in manifestos, skills, records, commits, and this conversation
+      source: skill agent-conduct:write-well
+    - name: manifesto-writing
+      purpose: the tone and shape of every manifesto this repo holds
+      source: skill manifesto:manifesto-writing
+    - name: first-principles
+      purpose: reasoning about what a manifesto, digest, or hook must do
+    - name: cargo-cult-science
+      purpose: every eval, judge, gate, and claim that a digest or manifesto works
+    - name: dry
+      purpose: one home for each piece of knowledge across manifestos, digests, skills, the README, and the plugin
+    - name: simple-made-easy
+      purpose: the organisation of the repo, the plugin, and the work itself
+    - name: lines-spent
+      purpose: the length of every manifesto, digest, skill, and file this session writes or loads
+    - name: decide-while-away
+      purpose: the owner's decisions, settled or queued while the owner is away
+      source: skill agent-conduct:decide-while-away
+  blocks:
+    reading:
+      file: .manifestos/blocks/reading.md
 
 subagents:
   prompt-optimize:
