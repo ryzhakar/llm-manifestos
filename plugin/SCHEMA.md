@@ -262,7 +262,7 @@ Output accumulates in conversation history (platform behavior) — this is inten
 
 ### Standing down under unharness
 
-When `UNHARNESS` is set and not `0`, both SessionStart hooks and UserPromptSubmit each print nothing and exit 0, because the compiled system prompt already carries the binding. They stand down too when `launch` gets no PROMPT and a terminal on stdin, although that session's prompt is empty and carries no binding. SubagentStart runs as in a plain session, since a subagent's prompt is not the compiled prompt.
+When `UNHARNESS` is set and not `0`, both SessionStart hooks and UserPromptSubmit each print nothing and exit 0, because the compiled system prompt already carries the binding. They stand down even when, given no PROMPT and a terminal on stdin, `launch` passes an empty prompt that carries no binding. SubagentStart runs as in a plain session, since a subagent's prompt is not the compiled prompt.
 
 ### Launch switches
 
