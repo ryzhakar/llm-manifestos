@@ -365,6 +365,7 @@ class PropagationDuty(unittest.TestCase):
                     self.assertNotIn(retired_order, r.stdout)
 
 
+USER_ELEMENTS_HEADING = "## User-Provided Constitution Elements"
 LAST_FOOTER_SENTENCES = (
     ("session-start.sh", "If it conflicts with configured elements, flag the tension explicitly and ask the user for disambiguation priority."),
     ("post-compact.sh", "Once re-specified, load and bind them using the same full protocol and layer them on top of the base stack."),
@@ -377,15 +378,16 @@ class MainSessionFooter(unittest.TestCase):
             with self.subTest(script):
                 r = run_hook(script, HAPPY)
                 self.assertEqual(r.returncode, 0, r.stderr)
-                _, user_elements_block = injected_context(script, r.stdout).split("\n## User-Provided Constitution Elements\n")
+                _, user_elements_block = injected_context(script, r.stdout).split(f"\n{USER_ELEMENTS_HEADING}\n")
                 self.assertEqual(user_elements_block[-len(last_sentence):], last_sentence)
 
-    def test_the_footer_takes_the_elements_a_user_adds_and_gives_no_order_for_launching_a_subagent(self):
+    def test_the_main_session_footer_holds_only_the_block_on_user_elements(self):
         for script in MAIN_SESSION_BINDING_HOOKS:
             with self.subTest(script):
                 r = run_hook(script, HAPPY)
                 self.assertEqual(r.returncode, 0, r.stderr)
-                self.assertIn("## User-Provided Constitution Elements", r.stdout)
+                headings = [line for line in injected_context(script, r.stdout).splitlines() if line.startswith("## ")]
+                self.assertEqual(headings[-1], USER_ELEMENTS_HEADING)
                 self.assertNotIn("## Subagent Constitution Dispatch", r.stdout)
                 self.assertNotIn("## Subagent Binding Reinforcement", r.stdout)
 
