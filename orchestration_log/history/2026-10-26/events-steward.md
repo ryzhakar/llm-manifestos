@@ -191,3 +191,6 @@
 2026-12-22T13:13+0200 | agent:spec-writer | receipt | 4.5.0 spec part written, read whole, and appended; its 14 decisions accepted (queue 126); its build starts when 4.4.0 is out
 2026-12-22T13:26+0200 | self | release | unharness and manifesto plugin 4.4.0 shipped at 7669ee1 (main, session/long-run, v4.4.0, pypi-4.4.0; publish run 51045180661; PyPI serves it; plugin 4.4.0 installed): prompt --force, bare launch; R12 capture: 62 system characters against 10,628 in a plain start; the branch push reached GitHub but its ssh hung, and I killed that ssh by PID
 2026-12-22T13:26+0200 | self | delegation | 4.5.0 starts on integration/manifesto-4-5-0 by recon/2026-12-22/plans/manifesto-4-5-0.md: units require-binding-skill and launching-text-one-home, both opus at high
+2026-12-22T13:27+0200 | self | notice | 4.4.0 announced to instruction-smith, dev-lead, ml-lead, lab-chief, harbormaster (queue 118)
+2026-12-22T13:30+0200 | owner | order | move to the estafette protocol; instruction-smith asked (queue 128)
+2026-12-22T13:30+0200 | self | state | three agents stopped for the owner's reload, their work on disk; resume point in orchestration_log/recon/2026-12-22/dev-status.md
