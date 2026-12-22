@@ -336,22 +336,23 @@ def _prompt_size_finding(
 ) -> Finding:
     """Count the words of the full prompt and of the shortest one, the blocks of you included; warn when the shortest cannot compile."""
     name = "prompt size"
-    full = _prompt_word_count(documents, documents, directory, FULL_FILES, blocks)
+    preamble = load_preamble(directory).text
+    full = _prompt_word_count(documents, preamble, documents, directory, FULL_FILES, blocks)
     try:
         cover_blocks = constitution_blocks(elements, documents, directory, plugin, STACKS_WITH_OVERLAP)
     except UnharnessError as error:
         return Finding(Status.WARN, name, f"shortest mode cannot compile: {error}")
-    shortest = _prompt_word_count(documents, cover_blocks, directory, MINIFIED_FILES, blocks)
+    shortest = _prompt_word_count(documents, preamble, cover_blocks, directory, MINIFIED_FILES, blocks)
     return Finding(Status.OK, name, f"full {full} words; shortest {shortest} words")
 
 
 def _prompt_word_count(
-    documents: list[Document], constitution: list[Document], directory: Path, files: SessionFiles, blocks: list[Document],
+    documents: list[Document], preamble: str, constitution: list[Document], directory: Path, files: SessionFiles, blocks: list[Document],
 ) -> int:
-    """Count the words of the prompt with that constitution and that pair of session files, a faulty file taken in as under --force."""
+    """Count the words of the prompt with that preamble, that constitution, and that pair of session files, a faulty file taken in as under --force."""
     interplay, commitments = (read_if_present(directory / path) for path in files.paths)
     prompt = compile_prompt(
-        documents, load_preamble(directory).text, interplay, commitments, constitution, files, blocks, _take_faulty_file,
+        documents, preamble, interplay, commitments, constitution, files, blocks, _take_faulty_file,
     )
     return _word_count([prompt])
 
