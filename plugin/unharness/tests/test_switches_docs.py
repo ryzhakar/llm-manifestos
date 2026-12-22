@@ -83,7 +83,9 @@ def test_the_schema_points_at_the_readme_for_the_version_rule():
 COMPACTION_PARAGRAPH = (
     "**Compaction.** Without `--autocompact`, launch turns automatic and idle compaction off, and it sets `DISABLE_AUTO_COMPACT=1`,"
     " so that no settings source, a policy file included, turns automatic compaction back on through `autoCompactEnabled`;"
-    " `--autocompact` passes `0` for the variable. `--autocompact 500k` turns both on and sets the window to 500000 tokens; `500`"
+    " `--autocompact` passes `0` for the variable. A `--settings` of the launcher's own that sets `autoCompactEnabled` true no longer"
+    " turns compaction on either, though launch leaves its own value of that setting out; `--autocompact` does."
+    " `--autocompact 500k` turns both on and sets the window to 500000 tokens; `500`"
     " means the same, and the size runs from 100k to 1000k. Claude Code compacts when the conversation reaches the window less the"
     " room it keeps for the summary, not at the window itself. Claude Code's settings schema at 2.1.355 says that `idleCompaction`"
     " defaults to true and that `false` stops Claude Code from compacting a long conversation while the session is idle, or before"
