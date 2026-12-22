@@ -9,13 +9,15 @@ from pathlib import Path
 
 import pytest
 from helpers import write
+from unharness.switches import newest_version, registry_versions, shipped_switches
 
 LAUNCH_COMMAND = [sys.executable, "-m", "unharness.cli", "launch"]
 CLOSED_STDIN_SCRIPT = 'exec "$0" "$@" <&-'
 HANG_TIMEOUT_SECONDS = 20
 PROMPT = "You are bound.\n"
 EMPTY_PROMPT_FILE = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.md"
-REGISTRY_VERSION_OUTPUT = "2.1.355 (Claude Code)"
+NEWEST_VERIFIED_CLAUDE = newest_version(shipped_switches())
+REGISTRY_VERSION_OUTPUT = f"{NEWEST_VERIFIED_CLAUDE} (Claude Code)"
 LAUNCHER_NAME = "fakeclaude"
 LAUNCHER_STATUS = 3
 FAKE_LAUNCHER = f'#!/bin/sh\nprintf "%s\\n" "$@" > "$DUMP/argv"\nenv > "$DUMP/env"\nexit {LAUNCHER_STATUS}\n'
@@ -201,7 +203,7 @@ def test_a_closed_stdin_without_a_prompt_stops_before_anything_is_written_or_run
 def test_a_prompt_argument_runs_the_launcher_though_stdin_is_closed(tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch_with_closed_stdin(tmp_path, PROMPT, "--claude-version", "2.1.355", "--", LAUNCHER_NAME)
+    run = run_launch_with_closed_stdin(tmp_path, PROMPT, "--claude-version", NEWEST_VERIFIED_CLAUDE, "--", LAUNCHER_NAME)
 
     assert (run.returncode, run.stdout, run.stderr) == (LAUNCHER_STATUS, "", "")
     assert cached(tmp_path).read_text() == PROMPT
@@ -247,7 +249,7 @@ def test_a_launcher_that_prints_nothing_gets_the_newest_set_and_a_note(tmp_path)
     run = run_launch(tmp_path, PROMPT, "--", LAUNCHER_NAME, VERSION_OUTPUT="")
 
     assert run.returncode == LAUNCHER_STATUS
-    assert run.stderr == f"unharness: {LAUNCHER_NAME} --version printed no version; using switches verified at 2.1.355\n"
+    assert run.stderr == f"unharness: {LAUNCHER_NAME} --version printed no version; using switches verified at {NEWEST_VERIFIED_CLAUDE}\n"
 
 
 def test_a_launcher_off_the_path_is_asked_for_its_version_through_the_interactive_shell(tmp_path):
@@ -286,7 +288,7 @@ def test_a_size_out_of_bounds_fails_in_one_line_with_status_1_and_runs_nothing(t
     assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
 
 
-@pytest.mark.parametrize("version", ["2.1.309", "2.1.355"])
+@pytest.mark.parametrize("version", registry_versions(shipped_switches()))
 @pytest.mark.parametrize(("autocompact", "shell_exports", "assignment"), [
     ([], {}, "DISABLE_AUTO_COMPACT=1"),
     (["--autocompact", "500k"], {}, "DISABLE_AUTO_COMPACT=0"),
