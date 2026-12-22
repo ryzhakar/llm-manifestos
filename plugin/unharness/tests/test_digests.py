@@ -8,7 +8,7 @@ from itertools import combinations
 from pathlib import Path
 
 import pytest
-from helpers import NOT_UTF_8_BYTES, UNREADABLE_DIGEST_FILES, WITH_OR_WITHOUT_FORCE, deadline, write
+from helpers import NOT_UTF_8_BYTES, UNREADABLE_DIGEST_FILES, UNREADABLE_INDEXES, WITH_OR_WITHOUT_FORCE, deadline, write
 from unharness.cli import main
 from unharness.compile import stack_block, stack_view
 from unharness.config import Element, UnharnessError, load
@@ -616,6 +616,20 @@ def test_stamp_replaces_its_stems_entry_and_keeps_the_others(world, monkeypatch,
     assert json.loads((digest.parent / "index.json").read_text()) == {
         "a+b": {"a": "1", "b": "2"}, "alpha": {"alpha": "kept"}, "beta": {"beta": source_hash(world.bodies["beta"])},
     }
+
+
+@pytest.mark.parametrize("file_name, spoil, reason", UNREADABLE_INDEXES)
+def test_stamp_stops_in_one_line_at_an_index_that_cannot_be_read_and_writes_nothing(world, monkeypatch, capsys, file_name, spoil, reason):
+    digest = world.digest("beta", "BETA DIGEST", place="local")
+    index = digest.parent / file_name
+    spoil(index)
+    before = index.lstat()
+
+    status, out, err = stamp(world, monkeypatch, capsys, digest)
+
+    after = index.lstat()
+    assert (status, out, err) == (1, "", f"unharness: {index} cannot be read: {reason}\n")
+    assert (after.st_ino, after.st_size, after.st_mtime_ns) == (before.st_ino, before.st_size, before.st_mtime_ns)
 
 
 def test_stamp_writes_a_plugin_stack_digests_entry_in_the_parent_of_stacks(world, monkeypatch, capsys):

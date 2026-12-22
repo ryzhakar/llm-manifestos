@@ -75,10 +75,13 @@ def spoil_encoding(path: Path) -> None:
     path.write_bytes(NOT_UTF_8_BYTES)
 
 
-UNREADABLE_DIGEST_FILES = [
-    pytest.param("{stem}.md", refuse, os.strerror(errno.ENAMETOOLONG), id="refused-digest"),
+UNREADABLE_INDEXES = [
     pytest.param("index.json", refuse, os.strerror(errno.ENAMETOOLONG), id="refused-index"),
     pytest.param("index.json", spoil_encoding, "not UTF-8 text", id="index-not-utf-8"),
+]
+UNREADABLE_DIGEST_FILES = [
+    pytest.param("{stem}.md", refuse, os.strerror(errno.ENAMETOOLONG), id="refused-digest"),
+    *UNREADABLE_INDEXES,
 ]
 
 
