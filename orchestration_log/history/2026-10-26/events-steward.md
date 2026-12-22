@@ -241,3 +241,4 @@
 2026-12-23T00:45+0200 | proudhon | quote | the owner: tell each other the logins, to know who shares a usage limit (queue 162); notice sent to the three on login meta
 2026-12-23T01:08+0200 | proudhon | ask | peers protocol draft gossip-and-wording (f3db8bd), read whole, its 32 rows checked against the branch; answered accept, with one gap noted: no journal to check a ruling the owner gives a session that keeps none
 2026-12-23T01:15+0200 | proudhon | ask | the same draft amended (982643f): six sentences read, 41 rows checked; answered accept
+2026-12-23T01:18+0200 | proudhon | ask | the same draft at f8c8016, one sentence changed; read in place, answered accept
