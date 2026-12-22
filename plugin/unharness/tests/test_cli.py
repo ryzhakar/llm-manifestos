@@ -141,6 +141,15 @@ def test_a_forced_prompt_takes_each_faulty_file_with_one_warning_line_interplay_
     assert run.stdout.endswith("\n\n".join(["</constitution>", *bodies]) + "\n")
 
 
+def test_a_forced_prompt_takes_a_file_without_a_block_from_its_first_line_of_text(login, project):
+    write(project / ".manifestos/interplay.md", "\n\n" + FAULTY_TEXTS[NO_BLOCK])
+
+    run = unharness(login, "prompt", "--force", cwd=project)
+
+    assert run.returncode == 0
+    assert run.stdout.endswith(f"</constitution>\n\n{FAULTY_BODIES[NO_BLOCK]}\n")
+
+
 def test_a_failure_prints_one_line_on_stderr_and_exits_1_with_nothing_on_stdout(login, project):
     write(project / ".manifestos/interplay.md", FAULTY_TEXTS[STALE])
 
