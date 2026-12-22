@@ -60,8 +60,8 @@ def run_launch_with_closed_stdin(tmp_path: Path, *arguments: str) -> subprocess.
     )
 
 
-def fake_launcher(tmp_path: Path, name: str = "fakeclaude") -> None:
-    script = write(tmp_path / "bin" / name, FAKE_LAUNCHER)
+def fake_launcher(tmp_path: Path) -> None:
+    script = write(tmp_path / "bin" / "fakeclaude", FAKE_LAUNCHER)
     script.chmod(0o755)
 
 
