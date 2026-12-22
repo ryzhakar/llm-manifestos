@@ -181,3 +181,4 @@
 2026-12-22T12:45+0200 | peer:claude-skills/instruction-smith | receipt | asked where dev-lead's feedback lives and what bears on claude-skills; answered: report 1 (orchestration plugin) is theirs and unsettled by me, report 2 is mine, ruled in queue 116, no claude-skills change
 2026-12-22T12:54+0200 | owner | answer | queue 78/88 answered 'Tell from now': catch-up notice for 4.0.1-4.3.0 now, each release from 4.4.0 announced the day it ships (queue 118)
 2026-12-22T12:54+0200 | self | state | window for the owner's reload: no agent or cron in flight; next steps in orchestration_log/recon/2026-12-22/dev-status.md (decision 15 to the owner, 4.4.0 units, 4.5.0 spec, catch-up notice, rest of the round)
+2026-12-22T12:55+0200 | owner | answer | spec 4.4.0 decision 15: a bare launch keeps the hooks (queue 119); 'carry on'; my model is now claude-opus-5-6
