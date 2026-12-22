@@ -153,6 +153,8 @@ def find_previous(version, explicit):
         path = Path(explicit)
         if not path.is_file():
             raise SweepError(f"--previous {path} is not a file")
+        if not holds_code_names(load_record(path)):
+            raise SweepError(f"--previous {path} holds no code names")
         return path
     others = [p for p in SWEEPS.glob("*.json") if VERSION.fullmatch(p.stem) and p.stem != version]
     newest_first = sorted(others, key=lambda p: version_key(p.stem), reverse=True)

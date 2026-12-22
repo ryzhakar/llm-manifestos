@@ -183,6 +183,21 @@ class SweepTest(unittest.TestCase):
         self.assertIn("## New since 2.1.200\n\nnone\n", out)
         self.assertIn("## Gone since 2.1.200\n\nnone\n", out)
 
+    def test_an_unread_record_alone_counts_as_no_previous_sweep(self):
+        self.bytecode("2.1.355")
+        code, out, _ = self.standard("2.1.360")
+        self.assertEqual(code, 0)
+        self.assertIn("## New and gone since the previous sweep\n\nno previous sweep\n", out)
+
+    def test_naming_an_unread_record_as_previous_stops_the_sweep(self):
+        self.bytecode("2.1.355")
+        unread = self.sweeps / "2.1.355.json"
+        for sweep_version in (self.standard, self.bytecode):
+            with self.subTest(sweep_version.__name__):
+                self.assertEqual(sweep_version("2.1.360", ("--previous", str(unread))),
+                                 (1, "", f"sweep: --previous {unread} holds no code names\n"))
+                self.assertFalse((self.sweeps / "2.1.360.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
