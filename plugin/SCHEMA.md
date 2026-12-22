@@ -147,7 +147,7 @@ The login folder is `$CLAUDE_CONFIG_DIR`, else `~/.claude`. Versions compare by 
 
 ## Errors
 
-Every error is one line, except the old-layout error, which holds one line per command. `unharness` prints `unharness: <message>` on stderr and exits 1. A line that opens `unharness: warning: ` is no error: `prompt --force` writes it in place of a stop and goes on. When `config.py --json` exits 1, or a config, parse, or resolve error otherwise stops a hook, the SessionStart hook at startup and resume, the SessionStart hook after compaction, and SubagentStart each print the whole message on stderr, then one line on stdout in the hook's own output form, plain text for the first and `hookSpecificOutput.additionalContext` for the other two, and exit 0. The line enters the session's context:
+Every error is one line, except the old-layout error, which holds one line per command. `unharness` prints `unharness: <message>` on stderr and exits 1. A line that opens `unharness: warning: ` is no error: `prompt --force` writes it in place of a stop and goes on for four messages alone, a session file's `<file> is stale (...)` and `<file> has no <stack> block` and a digest's `<digest path> has no entry in <index path>; ...` and `<digest path> is stale (changed: <slug>, ...); ...`; every other row of the table that stops `prompt` stops `prompt --force` too. When `config.py --json` exits 1, or a config, parse, or resolve error otherwise stops a hook, the SessionStart hook at startup and resume, the SessionStart hook after compaction, and SubagentStart each print the whole message on stderr, then one line on stdout in the hook's own output form, plain text for the first and `hookSpecificOutput.additionalContext` for the other two, and exit 0. The line enters the session's context:
 
     No manifesto bound: <the message's first line>; run unharness doctor for the fix.
 
@@ -181,7 +181,7 @@ In a line, `<agent>` stands for `you` or `subagents.<key>`, and `<list>` for an 
 | `key 'K' holds a block scalar; block scalars are not supported; write the value on one line`, `the line 'L' holds a block scalar; ...` | a value that is `>` or `|` with an optional `-` or `+` and digit, as a mapping value or a list item, in the config or in manifesto frontmatter |
 | `subagents key 'K' cannot name a folder` | a `subagents:` key that holds `/` or is `.` or `..` |
 | `the stack is empty` | `unharness prompt`, or `stack` with no slug, and no element in `you` |
-| `<file> is stale (...)`, `<file> has no <stack> block` | a session file of `unharness prompt`, the min pair under `--minified`, that is stale or holds no `<stack>` block; each names the file by its path under the project folder and ends `run /compile-commitments`, or `run /compile-commitments <key>` for `.manifestos/agents/<key>/` under `--agent`; under `prompt --force` each message follows `warning: ` and stops nothing |
+| `<file> is stale (...)`, `<file> has no <stack> block` | a session file of `unharness prompt`, the min pair under `--minified`, that is stale or holds no `<stack>` block; each names the file by its path under the project folder and ends `run /compile-commitments`, or `run /compile-commitments <key>` for `.manifestos/agents/<key>/` under `--agent` |
 | `<file> is missing; run /compile-commitments`, `<file> is missing; run /compile-commitments <key>` | not an error: the detail of doctor's WARN for an absent session file; the WARN stops nothing |
 | `<type> matches no subagents key and the config has no other:; keys: <key>, <key>` | `--agent` with a type no key matches and no `other:`; `keys: none` when the config has no subagents |
 | `subagents.<key> is empty` | the matched `subagents:` key holds no element |
@@ -193,8 +193,8 @@ In a line, `<agent>` stands for `you` or `subagents.<key>`, and `<list>` for an 
 | `--overlap requires --stack-digests` | `--overlap` without `--stack-digests` |
 | `manifesto <slug> appears twice in the stack; digest modes need each once` | a digest flag on a stack that lists one manifesto twice |
 | `no digest for <slug>: tried <local path> and <plugin path>; run /compile-digest <slug>` | a digest flag, and no single or stack digest covers the manifesto |
-| `<digest path> has no entry in <index path>; run unharness stamp <digest path>` | a digest the flags load, and its index lacks its stem or holds an entry for other slugs; under `prompt --force` the message follows `warning: ` and stops nothing |
-| `<digest path> is stale (changed: <slug>, ...); run /compile-digest <slug> ...` | a manifesto changed since its digest was stamped; under `prompt --force` the message follows `warning: ` and stops nothing |
+| `<digest path> has no entry in <index path>; run unharness stamp <digest path>` | a digest the flags load, and its index lacks its stem or holds an entry for other slugs |
+| `<digest path> is stale (changed: <slug>, ...); run /compile-digest <slug> ...` | a manifesto changed since its digest was stamped |
 | `<index path> is not a JSON object of stems to slug hashes; fix or delete it, then run unharness stamp on each digest it covers` | a malformed `index.json` |
 | `no cover without overlap; add --overlap or run /compile-digest <slug> for each of: <slugs>` | stack digests cover a manifesto that has no single digest, and every choice of them overlaps |
 | `no digest at <path>`, `<name> is not named by sorted, distinct slugs joined by +` | `unharness stamp` on a missing file, or on a stem with unsorted or repeated slugs |
