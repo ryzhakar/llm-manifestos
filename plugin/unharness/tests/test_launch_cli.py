@@ -11,6 +11,7 @@ import pytest
 from helpers import write
 
 LAUNCH_COMMAND = [sys.executable, "-m", "unharness.cli", "launch"]
+CLOSED_STDIN_SCRIPT = 'exec "$0" "$@" <&-'
 HANG_TIMEOUT_SECONDS = 20
 PROMPT = "You are bound.\n"
 EMPTY_PROMPT_FILE = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.md"
@@ -50,6 +51,13 @@ def run_launch_at_a_terminal(tmp_path: Path, *arguments: str, cwd: Path | None =
     finally:
         os.close(master)
         os.close(slave)
+
+
+def run_launch_with_closed_stdin(tmp_path: Path, *arguments: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["/bin/sh", "-c", CLOSED_STDIN_SCRIPT, *LAUNCH_COMMAND, *arguments],
+        capture_output=True, text=True, timeout=HANG_TIMEOUT_SECONDS, env=launch_environment(tmp_path, {}),
+    )
 
 
 def fake_launcher(tmp_path: Path, name: str = "fakeclaude") -> None:
@@ -175,6 +183,25 @@ def test_a_piped_prompt_of_whitespace_stops_before_anything_is_written_or_run(tm
 
     assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: the prompt is empty\n")
     assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
+
+
+def test_a_closed_stdin_without_a_prompt_stops_before_anything_is_written_or_run(tmp_path):
+    fake_launcher(tmp_path)
+
+    run = run_launch_with_closed_stdin(tmp_path, "--", "fakeclaude")
+
+    assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: the prompt is empty\n")
+    assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
+
+
+def test_a_prompt_argument_runs_the_launcher_though_stdin_is_closed(tmp_path):
+    fake_launcher(tmp_path)
+
+    run = run_launch_with_closed_stdin(tmp_path, PROMPT, "--claude-version", "2.1.355", "--", "fakeclaude")
+
+    assert (run.returncode, run.stdout, run.stderr) == (3, "", "")
+    assert cached(tmp_path).read_text() == PROMPT
+    assert (tmp_path / "argv").read_text().splitlines()[:2] == ["--system-prompt-file", str(cached(tmp_path))]
 
 
 def test_launch_refuses_force_as_an_unknown_argument_and_runs_nothing(tmp_path):
