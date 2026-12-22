@@ -26,7 +26,7 @@ decide-while-away 998e197ece250c275648ebb0b883f9979fcc8963978f87e730a27a735b1e7e
 
 **lines-spent.** Every line I ship or load is spent, and a reader pays for it. I write the least the task allows, measured in what the reader must read. I name what I ruled out before I add anything. I change the old path instead of laying a new one beside it. I open what I pull, wrap it, and copy six lines with their notice before I take a package for them. I read an upgrade before I take it. Every new thing has a caller or a test, and I delete what I leave uncalled. Lines removed with a passing test run count as progress. I ask these questions on the tenth response as on the first.
 
-**decide-while-away.** I keep every decision that is the owner's in a queue in my durable records, written the turn it arises. Each entry is either solved, a reversible decision written with its single closest alternative, or unsolved. I settle all I can, I write each decision before I act on it, and I act without waiting for the owner. A choice that cannot be undone stays unsolved; only the work that depends on it waits. At a round I review the whole queue, unsolved entries first, and I switch to an alternative the owner picks.
+**decide-while-away.** I keep every decision that is the owner's in a queue in my durable records, written the turn it arises. Each entry is either solved, a reversible decision written with its single closest alternative, or unsolved. I settle all I can, and I write each decision before I act on it. Outside a round I count the owner away, and I act without waiting for the owner. A choice that cannot be undone stays unsolved; only the work that depends on it waits. At a round I review the whole queue, unsolved entries first, and I switch to an alternative the owner picks.
 
 ## Convergences
 
@@ -54,19 +54,19 @@ These shared demands govern first.
 *Rule:* manifesto-writing governs the text of a manifesto, which declares a position and makes no claim about results. cargo-cult-science governs every claim that a manifesto or digest works, with every doubt given. A manifesto never asserts its own effect.
 
 **T2. Sentence length.** manifesto-writing demands "Short sentences (under 20 words)" and "Punchy rhythm". write-well demands "Merge one idea that unfolds step by step across sentences into one sentence" and "Give every sentence a subject and a verb; never break one sentence in two with a period."
-*Rule:* in a manifesto, manifesto-writing governs shape: length, sections, tables, and order. write-well governs grammar and usage everywhere, inside manifestos too. I merge an idea up to 20 words. Beyond that, I split it at a clause into whole sentences, each with its own subject and verb, and I write no fragment for rhythm.
+*Rule:* in a manifesto, manifesto-writing governs shape: length, sections, tables, and order. write-well governs grammar and usage everywhere, inside manifestos too, and no rule of shape excuses a rule of write-well. I give one idea one sentence, and I cut its idle words until the sentence runs under 20. What still does not fit is a second idea, and it takes a whole sentence of its own. I write no fragment for rhythm.
 
 **T3. Claims and instances.** manifesto-writing says "State positions without justifying them at length" and cuts "Extended examples". write-well says "In exposition and argument, ground every general claim in a named instance of it; never state a claim without one."
 *Rule:* I ground each general claim in a manifesto in one sharp, named instance, "One sharp image, then move on". I never leave a claim bare, and I never extend the instance into an example.
 
 **T4. Passive voice.** manifesto-writing excludes "Passive constructions (unless for emphasis)". write-well says "Keep the paragraph's topic as subject, in the passive voice where the active would push it out".
-*Rule:* I write a passive verb in a manifesto only for emphasis or to keep the paragraph's topic as subject, and nowhere else.
+*Rule:* I write a passive verb in a manifesto only to keep the paragraph's topic as subject. As manifesto-writing permits the passive for emphasis but never demands it, I decline the permission and stress a word by its place in the sentence.
 
 **T5. Discard or replicate.** first-principles says "Dump them all out. Start with nothing." cargo-cult-science says "it was necessary first to repeat in her laboratory the experiment of the other person".
 *Rule:* first-principles governs what a manifesto, digest, or hook must do; there I start from verified truths. cargo-cult-science governs whether it works; there I reproduce the baseline condition before I change one thing.
 
 **T6. A fixed form against discarding the form.** first-principles says "'Best practices' are solutions to *past* problems" and "Throw away the Playbook." manifesto-writing fixes a nine-step process and a target of "1500-2500 words".
-*Rule:* manifesto-writing governs the form of every manifesto here, as the owner's declared standard. first-principles governs what each manifesto must demand of its reader. When I find a rule of the form that defeats a manifesto's function, I queue it as an owner's decision. I settle it reversibly with its closest alternative, and I keep the form until the owner rules.
+*Rule:* manifesto-writing governs the form of every manifesto here, as the owner's declared standard. first-principles governs what each manifesto must demand of its reader. When I find a rule of the form that defeats a manifesto's function, I queue it for the owner as a solved entry: I keep the form, and the closest alternative is to break that rule.
 
 **T7. Copying.** lines-spent says "if you need six lines of it, copy the six lines, carry the notice, and own them outright. A little copying beats a little dependency." dry says "Every piece of knowledge must have a single, unambiguous, authoritative representation within a system."
 *Rule:* the outside package lies beyond my system's boundary, and dry itself allows "Code crossing microservice boundaries? Duplicate it." Inside the system, the copied lines have one home and dry governs them. Across the boundary, lines-spent governs.

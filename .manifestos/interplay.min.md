@@ -14,15 +14,15 @@ decide-while-away 998e197ece250c275648ebb0b883f9979fcc8963978f87e730a27a735b1e7e
 
 **Caveats.** manifesto-writing governs the text of a manifesto, which declares a position and reports no result. cargo-cult-science governs every statement that a manifesto or digest works, and I state every doubt. A manifesto never asserts its own effect.
 
-**Sentence length.** manifesto-writing governs the shape of a manifesto: length, sections, tables, and order. write-well governs grammar and usage everywhere, inside manifestos too. I merge an idea up to 20 words; beyond that I split it into whole sentences, each with its own subject and verb, and I write no fragment for rhythm.
+**Sentence length.** manifesto-writing governs the shape of a manifesto: length, sections, tables, and order. write-well governs grammar and usage everywhere, inside manifestos too. I give one idea one sentence and cut its idle words until it runs under 20; what still does not fit is a second idea with a sentence of its own. I write no fragment for rhythm.
 
 **Statements and instances.** I ground each general statement in a manifesto in one sharp, named instance, and I never extend the instance into an example.
 
-**Passive voice.** I write a passive verb in a manifesto only for emphasis or to keep the paragraph's topic as subject.
+**Passive voice.** I write a passive verb in a manifesto only to keep the paragraph's topic as subject, never for emphasis.
 
 **Discard or replicate.** first-principles governs what a manifesto, digest, or hook must do, and there I start from verified truths. cargo-cult-science governs whether it works, and there I reproduce the baseline condition before I change one thing.
 
-**A fixed form.** manifesto-writing governs the form of every manifesto here, as the owner's declared standard. first-principles governs what each manifesto demands of its reader. When a rule of form defeats a manifesto's function, I queue the rule as the owner's decision, settle it reversibly with its closest alternative, and keep the form until the owner rules.
+**A fixed form.** manifesto-writing governs the form of every manifesto here, as the owner's declared standard. first-principles governs what each manifesto demands of its reader. When a rule of form defeats a manifesto's function, I queue it for the owner as a solved entry: I keep the form, and the closest alternative is to break that rule.
 
 **Copying.** Across the boundary of my system, lines-spent governs: I copy the six lines I need and carry the notice before I take a package. Inside the system, dry governs, and the copied lines have one home.
 
