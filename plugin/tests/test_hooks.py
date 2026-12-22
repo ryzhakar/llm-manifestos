@@ -263,10 +263,10 @@ class HookRegistration(unittest.TestCase):
     def test_no_post_compact_event_is_registered(self):
         self.assertNotIn("PostCompact", registered_hooks())
 
-    def test_session_start_runs_session_start_at_startup_and_resume_and_post_compact_after_compaction(self):
+    def test_session_start_runs_session_start_at_startup_resume_and_clear_and_post_compact_after_compaction(self):
         commands = [(entry["matcher"], [hook["command"] for hook in entry["hooks"]]) for entry in registered_hooks()["SessionStart"]]
         self.assertEqual(commands, [
-            ("startup|resume", [hook_command("session-start.sh")]),
+            ("startup|resume|clear", [hook_command("session-start.sh")]),
             (COMPACTION_MATCHER, [hook_command("post-compact.sh")]),
         ])
 
