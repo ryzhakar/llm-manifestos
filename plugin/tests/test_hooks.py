@@ -347,29 +347,21 @@ BINDING_RUNS = (
 
 DUTY = "Every dispatched agent binds before working."
 HANDOVER = "Before you launch a subagent, use the skill `manifesto:require-binding` to choose how to require its binding."
+RETIRED_ORDERS = ("That injection is the enforcement mechanism", "Write the command form")
 
 
 class PropagationDuty(unittest.TestCase):
-    def test_the_duty_section_of_every_binding_hook_holds_the_duty_and_the_handover_alone(self):
-        for script in BINDING_HOOKS:
-            with self.subTest(script):
-                r = run_hook(script, ONE_KEY_AGENTS, stdin=json.dumps({"agent_type": "worker"}))
-                self.assertEqual(r.returncode, 0, r.stderr)
-                _, from_the_duty_on = injected_context(script, r.stdout).split("\n## Propagation Duty\n")
-                section_body = from_the_duty_on.partition("\n## ")[0]
-                self.assertEqual(section_body.strip("\n"), f"{DUTY} {HANDOVER}")
-
-    def test_every_binding_hook_states_the_duty_and_names_the_skill_that_holds_the_ways(self):
+    def test_every_printed_binding_orders_the_binding_of_subagents_by_the_duty_section_alone(self):
         for script, agent_type, binding in BINDING_RUNS:
             with self.subTest(script=script, agent_type=agent_type):
                 r = run_hook(script, ONE_KEY_AGENTS, stdin=json.dumps({"agent_type": agent_type}))
                 self.assertEqual(r.returncode, 0, r.stderr)
                 self.assertIn(binding, r.stdout)
-                self.assertIn("## Propagation Duty", r.stdout)
-                self.assertIn(DUTY, r.stdout)
-                self.assertIn("manifesto:require-binding", r.stdout)
-                self.assertNotIn("That injection is the enforcement mechanism", r.stdout)
-                self.assertNotIn("Write the command form", r.stdout)
+                _, from_the_duty_on = injected_context(script, r.stdout).split("\n## Propagation Duty\n")
+                section_body = from_the_duty_on.partition("\n## ")[0]
+                self.assertEqual(section_body.strip("\n"), f"{DUTY} {HANDOVER}")
+                for retired_order in RETIRED_ORDERS:
+                    self.assertNotIn(retired_order, r.stdout)
 
 
 LAST_FOOTER_SENTENCES = (
