@@ -53,10 +53,7 @@ def test_the_shipped_registry_marks_what_the_spec_marks():
     undocumented = {name for name, switch in by_name.items() if not switch.documented}
     uncontrolled = {name for name, switch in by_name.items() if not switch.control}
     assert undocumented == {"CLAUDE_CODE_SILENT_TURN_REMINDER", "CLAUDE_CODE_TODO_REMINDER_MODE", "CLAUDE_CODE_TOTAL_TOKENS_REMINDER"}
-    assert uncontrolled == {
-        "attribution", "outputStyle", "autoMemoryEnabled", "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
-        "autoCompactEnabled", "autoCompactWindow", "idleCompaction", "DISABLE_AUTO_COMPACT",
-    }
+    assert uncontrolled == {"autoCompactEnabled", "autoCompactWindow", "idleCompaction", "DISABLE_AUTO_COMPACT"}
     assert {name: switch.option for name, switch in by_name.items() if switch.option} == {
         "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "--keep-claude-md",
         "--disallowedTools": "--keep-web-search",
