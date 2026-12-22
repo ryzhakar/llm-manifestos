@@ -568,8 +568,19 @@ def test_a_digest_or_index_that_cannot_be_read_stops_prompt_in_one_line(
     assert err == f"unharness: {unreadable} cannot be read: {reason}\n"
 
 
+def put_a_file_in_place_of_the_folder(folder: Path) -> None:
+    """Write a file at the path where the digest folder belongs."""
+    write(folder, "A file, not a folder.\n")
+
+
+def link_the_digest_to_itself(folder: Path) -> None:
+    """Make the folder with an alpha.md that is a link to itself."""
+    folder.mkdir()
+    (folder / "alpha.md").symlink_to("alpha.md")
+
+
 @pytest.mark.parametrize("put_no_digest", [
-    lambda folder: write(folder, "A file, not a folder.\n"), lambda folder: (folder.mkdir(), (folder / "alpha.md").symlink_to("alpha.md")),
+    put_a_file_in_place_of_the_folder, link_the_digest_to_itself,
 ], ids=["folder-is-a-file", "digest-links-to-itself"])
 def test_a_local_path_that_leads_to_no_file_leaves_the_plugins_digest_in_place(world, monkeypatch, capsys, put_no_digest):
     digest_all_singles(world)
