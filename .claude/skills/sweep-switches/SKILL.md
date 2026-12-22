@@ -12,7 +12,7 @@ Never edit the registry from the sweep alone.
 
 <read-the-report>
 Read the four report sections: undocumented env names, undocumented settings candidates, names new and gone since the previous sweep, and registry switches the version's code no longer holds.
-When the report says `Code names not read` in place of those sections, capture every registry switch, since that report lists none as absent.
+When the report says `Code names not read` in place of those sections, confirm every registry switch, since that report lists none as absent: a switch that governs request text by a pair of captures, and a switch that changes behavior and no request text by running the version's binary with each value.
 Find the new names of such a version by comparing `documented_env` and `documented_settings` in its record with the same two lists in the previous version's record.
 A settings candidate is a key the schema pattern matched, so it may be a tool-input key; never treat one as a switch before reading its source.
 Read the extracted source around each name that suggests injected text, such as `REMINDER`, `PROMPT`, `ATTACH`, `DISABLE`, `MEMORY`, or `INSTRUCTIONS`; never judge a name by its spelling alone.
@@ -24,7 +24,7 @@ Run `env -i <strip> CLAUDE_CODE_ENABLE_TELEMETRY=1 OTEL_LOG_RAW_API_BODIES=file:
 Diff the system array and the first user message between the two captures; never compare only the model's reply.
 A switch is confirmed when the text it names is present without the switch and absent with it.
 Mark a switch whose capture shows no difference as failed; never carry it forward as untested.
-Confirm a switch that changes behavior and no request text, such as a compaction setting, by a binary check in place of a capture: the settings-schema literal, its validator, and its reader in the version's binary. Record such a switch with `control` false.
+Confirm a switch that changes behavior and no request text, such as a compaction setting, by a binary check in place of a capture. For a version whose code names the script read, check the settings-schema literal, its validator, and its reader in the version's binary; for a version whose code names it did not read, run that binary with each value and compare what it does. Record such a switch with `control` false.
 </capture-each-candidate>
 
 <record-the-result>
