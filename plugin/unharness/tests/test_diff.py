@@ -83,24 +83,32 @@ def test_an_absent_file_prints_no_line_and_a_file_without_a_block_prints_its_lin
     assert run.stdout == ".manifestos/commitments.min.md: no <stack> block\n"
 
 
-@pytest.mark.parametrize("stale_file", SESSION_FILES)
-def test_diff_agent_compares_the_four_files_of_the_matched_key(login, tmp_path, stale_file):
+@pytest.fixture
+def reviewer_project(login, tmp_path) -> Path:
+    """A project with agents whose key reviewer alone has session files, all four current."""
     project = tmp_path / "agents"
     write(project / ".manifestos" / "config.yaml", AGENT_CONFIG)
-    folder = project / ".manifestos" / "agents" / "reviewer"
-    [line] = current_lines(project, login, "reviewer")
-    write_session_files(folder, [line])
+    write_session_files(project / ".manifestos" / "agents" / "reviewer", current_lines(project, login, "reviewer"))
+    return project
 
-    current = unharness(login, "stack", "--diff", "--agent", "reviewer", cwd=project)
-    absent = unharness(login, "stack", "--diff", "--agent", "dev-cycle:implementer", cwd=project)
+
+@pytest.mark.parametrize("agent_type", ["reviewer", "dev-cycle:implementer"], ids=["current-files", "absent-files"])
+def test_diff_agent_prints_nothing_for_a_matched_key_without_a_faulty_file(login, reviewer_project, agent_type):
+    run = unharness(login, "stack", "--diff", "--agent", agent_type, cwd=reviewer_project)
+
+    assert (run.returncode, run.stdout, run.stderr) == (0, "", "")
+
+
+@pytest.mark.parametrize("stale_file", SESSION_FILES)
+def test_diff_agent_compares_each_of_the_four_files_of_the_matched_key(login, reviewer_project, stale_file):
+    [line] = current_lines(reviewer_project, login, "reviewer")
     stale_line = f"dry {'0' * 64}"
-    write(folder / stale_file, f"<stack>\n{stale_line}\n</stack>\n")
-    stale = unharness(login, "stack", "--diff", "--agent", "reviewer", cwd=project)
+    write(reviewer_project / ".manifestos" / "agents" / "reviewer" / stale_file, f"<stack>\n{stale_line}\n</stack>\n")
 
-    assert (current.returncode, current.stdout) == (0, "")
-    assert (absent.returncode, absent.stdout, absent.stderr) == (0, "", "")
+    run = unharness(login, "stack", "--diff", "--agent", "reviewer", cwd=reviewer_project)
+
     hunk = f"--- .manifestos/agents/reviewer/{stale_file}\n+++ current\n@@ -1 +1 @@\n-{stale_line}\n+{line}\n"
-    assert (stale.returncode, stale.stdout, stale.stderr) == (1, hunk, "")
+    assert (run.returncode, run.stdout, run.stderr) == (1, hunk, "")
 
 
 def test_diff_refuses_slugs_and_an_empty_stack(login, project, tmp_path):
