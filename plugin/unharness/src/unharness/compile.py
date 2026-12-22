@@ -3,10 +3,9 @@
 import difflib
 import re
 from collections import Counter
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import PurePosixPath
-from typing import NoReturn
 
 from unharness.config import (
     AGENTS_PATH,
@@ -14,7 +13,7 @@ from unharness.config import (
     INTERPLAY_PATH,
     MINIFIED_COMMITMENTS_PATH,
     MINIFIED_INTERPLAY_PATH,
-    UnharnessError,
+    FaultHandler,
 )
 from unharness.resolve import Document
 
@@ -23,13 +22,6 @@ DOUBLE_QUOTE = '"'
 SINGLE_QUOTE = "'"
 WRITING_SKILL = "/compile-commitments"
 CURRENT_LABEL = "current"
-
-FaultHandler = Callable[[str], None]
-
-
-def stop_at_fault(message: str) -> NoReturn:
-    """Stop with the message of the check that a text failed."""
-    raise UnharnessError(message)
 
 
 @dataclass(frozen=True)

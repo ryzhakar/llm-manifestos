@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 from helpers import NOT_UTF_8_BYTES, UNREADABLE_FILES, WITH_OR_WITHOUT_FORCE, write
-from unharness.compile import FULL_FILES, compile_prompt, stack_block, stack_view, stop_at_fault
-from unharness.config import load
+from unharness.compile import FULL_FILES, compile_prompt, stack_block, stack_view
+from unharness.config import load, stop_at_fault
 from unharness.resolve import resolve_stack
 
 CONFIG = "you:\n  - name: dry\n    purpose: one home\n  - name: write-well\n    source: skill agent-conduct:write-well\n"

@@ -6,8 +6,10 @@ import argparse
 import json
 import re
 import sys
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import NoReturn
 
 TEXT_ENCODING = "utf-8"
 LIST_MARKER = "- "
@@ -61,6 +63,14 @@ BLOCK_SCALAR_CAUSE = "block scalars are not supported; write the value on one li
 
 class UnharnessError(Exception):
     """A failure whose one-line message tells the owner what to fix."""
+
+
+FaultHandler = Callable[[str], None]
+
+
+def stop_at_fault(message: str) -> NoReturn:
+    """Stop with the message of the check that a text failed."""
+    raise UnharnessError(message)
 
 
 class MissingConfigError(UnharnessError):

@@ -8,8 +8,7 @@ from functools import cache
 from pathlib import Path
 from stat import S_ISREG
 
-from unharness.compile import FaultHandler, stop_at_fault
-from unharness.config import DIGESTS_PATH, TEXT_ENCODING, Element, UnharnessError
+from unharness.config import DIGESTS_PATH, TEXT_ENCODING, Element, FaultHandler, UnharnessError, stop_at_fault
 from unharness.resolve import Document, manifesto_elements, manifesto_slug, read_text, resolve_stack
 
 PLUGIN_FOLDER = "digests"

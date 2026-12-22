@@ -13,7 +13,6 @@ from unharness.compile import (
     compile_prompt,
     session_file_diff,
     stack_view,
-    stop_at_fault,
 )
 from unharness.config import (
     CONFIG_PATH,
@@ -26,6 +25,7 @@ from unharness.config import (
     fail,
     load,
     no_subagent_key_message,
+    stop_at_fault,
     subagent_match,
 )
 from unharness.digests import DIGESTS_FLAG, OVERLAP_FLAG, STACK_DIGESTS_FLAG, constitution_blocks, digest_mode, stamp_digest

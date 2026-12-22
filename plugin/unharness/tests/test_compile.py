@@ -1,6 +1,6 @@
 import pytest
-from unharness.compile import FULL_FILES, compile_prompt, constitution_block, stack_block, stack_view, stop_at_fault
-from unharness.config import UnharnessError
+from unharness.compile import FULL_FILES, compile_prompt, constitution_block, stack_block, stack_view
+from unharness.config import UnharnessError, stop_at_fault
 from unharness.resolve import Document
 
 DRY = Document("dry", "one home", "DRY TEXT", "a" * 64)
