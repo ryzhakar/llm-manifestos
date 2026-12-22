@@ -181,7 +181,7 @@ def test_each_element_reports_the_path_it_resolved_to(host, project, capsys):
     )
 
 
-def test_the_you_stack_reports_how_many_elements_resolved_right_after_the_element_lines(host, project, capsys):
+def test_the_you_stack_reports_how_many_elements_resolved_right_after_the_element_lines(project, capsys):
     _, lines = doctor(capsys, "--config", str(project))
 
     names = [line.split(": ")[0] for line in lines]
@@ -199,7 +199,7 @@ def test_an_element_that_does_not_resolve_fails_with_the_resolvers_message(host,
     assert status == 1
 
 
-def test_a_plugin_skill_whose_cached_version_matches_the_installed_one_is_ok(host, project, capsys):
+def test_a_plugin_skill_whose_cached_version_matches_the_installed_one_is_ok(project, capsys):
     _, lines = doctor(capsys, "--config", str(project))
 
     assert finding(lines, "skill agent-conduct:write-well") == f"OK skill agent-conduct:write-well: {SKILL_PLUGIN_VERSION}"
@@ -225,7 +225,7 @@ def test_a_plugin_skill_with_no_installed_record_warns(host, project, capsys):
     )
 
 
-def test_a_plugin_skill_that_does_not_resolve_fails_as_an_element_and_gets_no_version_line(host, project, capsys):
+def test_a_plugin_skill_that_does_not_resolve_fails_as_an_element_and_gets_no_version_line(project, capsys):
     write(project, CONFIG + "  - name: absent\n    source: skill nowhere:absent\n")
 
     status, lines = doctor(capsys, "--config", str(project))
@@ -248,13 +248,13 @@ def write_session_files(project: Path, login: Path, names: tuple[str, ...], key:
         write(project.parent.parent / name, f"{block}\n\nBound.\n")
 
 
-def test_the_shipped_preamble_is_reported_when_the_project_has_no_override(host, project, capsys):
+def test_the_shipped_preamble_is_reported_when_the_project_has_no_override(project, capsys):
     _, lines = doctor(capsys, "--config", str(project))
 
     assert finding(lines, "preamble") == "OK preamble: shipped"
 
 
-def test_a_preamble_override_is_reported_by_its_file_name(host, project, capsys):
+def test_a_preamble_override_is_reported_by_its_file_name(project, capsys):
     write(project.parent.parent / ".manifestos/preamble.md", "Mine.\n")
 
     _, lines = doctor(capsys, "--config", str(project))
@@ -271,7 +271,7 @@ def test_current_session_files_are_ok(host, project, capsys):
 
 
 @pytest.mark.parametrize("flags", [(), ("--minified",)])
-def test_an_absent_session_file_warns_with_the_command_that_writes_it_whatever_the_flags_and_exits_0(host, project, capsys, flags):
+def test_an_absent_session_file_warns_with_the_command_that_writes_it_whatever_the_flags_and_exits_0(project, capsys, flags):
     status, lines = doctor(capsys, "--config", str(project), *flags)
 
     assert [finding(lines, name) for name in FULL_PAIR + MINIFIED_PAIR] == [
@@ -323,7 +323,7 @@ def test_a_subagents_key_with_current_session_files_is_ok_in_config_order_after_
     assert finding(lines, "stack subagents.other") == "OK stack subagents.other: 2 elements resolved; session files current"
 
 
-def test_a_subagents_key_without_session_files_warns_with_the_path_and_the_keys_command(host, project, capsys):
+def test_a_subagents_key_without_session_files_warns_with_the_path_and_the_keys_command(project, capsys):
     write(project, AGENT_CONFIG)
 
     status, lines = doctor(capsys, "--config", str(project))
@@ -352,7 +352,7 @@ def test_a_keys_line_reports_its_first_fail_else_its_first_warn_among_the_four_f
     )
 
 
-def test_a_keys_line_reports_the_first_of_its_warns_in_file_order_whether_the_file_is_absent_or_faulty(host, project, capsys):
+def test_a_keys_line_reports_the_first_of_its_warns_in_file_order_whether_the_file_is_absent_or_faulty(project, capsys):
     write(project, AGENT_CONFIG)
     write(project.parent.parent / AGENT_PAIRS["implementer"][0], "no block\n")
 
@@ -398,7 +398,7 @@ def test_an_unresolvable_element_under_a_key_warns_with_the_resolvers_message(ho
     assert finding(lines, "stack subagents.implementer") == f"WARN stack subagents.implementer: element kiss did not resolve; tried {expected}"
 
 
-def test_an_empty_subagents_list_warns_as_prompt_would_refuse_it(host, project, capsys):
+def test_an_empty_subagents_list_warns_as_prompt_would_refuse_it(project, capsys):
     write(project, CONFIG + "subagents:\n  implementer:\n")
 
     _, lines = doctor(capsys, "--config", str(project))
@@ -406,7 +406,7 @@ def test_an_empty_subagents_list_warns_as_prompt_would_refuse_it(host, project, 
     assert finding(lines, "stack subagents.implementer") == "WARN stack subagents.implementer: subagents.implementer is empty"
 
 
-def test_a_failing_you_element_does_not_hide_the_subagents_lines(host, project, capsys):
+def test_a_failing_you_element_does_not_hide_the_subagents_lines(project, capsys):
     write(project, CONFIG + "  - name: kiss\nsubagents:\n  implementer:\n    - name: dry\n")
 
     _, lines = doctor(capsys, "--config", str(project))
@@ -425,7 +425,7 @@ def test_agent_match_names_the_key_a_type_matches_after_the_main_session_files(h
     assert finding(lines, "agent match") == "OK agent match: dev-cycle:implementer -> implementer"
 
 
-def test_no_agent_match_line_appears_without_the_agent_flag(host, project, capsys):
+def test_no_agent_match_line_appears_without_the_agent_flag(project, capsys):
     write(project, AGENT_CONFIG)
 
     _, lines = doctor(capsys, "--config", str(project))
@@ -433,7 +433,7 @@ def test_no_agent_match_line_appears_without_the_agent_flag(host, project, capsy
     assert not [line for line in lines if " agent match:" in line]
 
 
-def test_a_type_that_falls_through_to_other_warns_with_the_default_stack(host, project, capsys):
+def test_a_type_that_falls_through_to_other_warns_with_the_default_stack(project, capsys):
     write(project, AGENT_CONFIG)
 
     _, lines = doctor(capsys, "--config", str(project), "--agent", "reviewer")
@@ -441,7 +441,7 @@ def test_a_type_that_falls_through_to_other_warns_with_the_default_stack(host, p
     assert finding(lines, "agent match") == "WARN agent match: reviewer -> other, the default stack"
 
 
-def test_a_type_that_is_other_itself_matches_without_a_warning(host, project, capsys):
+def test_a_type_that_is_other_itself_matches_without_a_warning(project, capsys):
     write(project, AGENT_CONFIG)
 
     _, lines = doctor(capsys, "--config", str(project), "--agent", "other")
@@ -449,7 +449,7 @@ def test_a_type_that_is_other_itself_matches_without_a_warning(host, project, ca
     assert finding(lines, "agent match") == "OK agent match: other -> other"
 
 
-def test_a_type_that_matches_no_key_fails_with_the_keys_in_config_order(host, project, capsys):
+def test_a_type_that_matches_no_key_fails_with_the_keys_in_config_order(project, capsys):
     write(project, CONFIG + "subagents:\n  implementer:\n    - name: dry\n  planner:\n    - name: dry\n")
 
     status, lines = doctor(capsys, "--config", str(project), "--agent", "reviewer")
@@ -458,13 +458,13 @@ def test_a_type_that_matches_no_key_fails_with_the_keys_in_config_order(host, pr
     assert status == 1
 
 
-def test_a_type_that_matches_no_key_in_a_config_without_subagents_fails_with_keys_none(host, project, capsys):
+def test_a_type_that_matches_no_key_in_a_config_without_subagents_fails_with_keys_none(project, capsys):
     _, lines = doctor(capsys, "--config", str(project), "--agent", "reviewer")
 
     assert finding(lines, "agent match") == "FAIL agent match: reviewer matches no subagents key and the config has no other:; keys: none"
 
 
-def test_a_faulty_file_of_the_matched_key_fails_while_the_other_keys_only_warn(host, project, capsys):
+def test_a_faulty_file_of_the_matched_key_fails_while_the_other_keys_only_warn(project, capsys):
     write(project, AGENT_CONFIG)
     write(project.parent.parent / AGENT_PAIRS["implementer"][0], "no block\n")
     write(project.parent.parent / AGENT_PAIRS["other"][0], "no block\n")
@@ -475,7 +475,7 @@ def test_a_faulty_file_of_the_matched_key_fails_while_the_other_keys_only_warn(h
     assert finding(lines, "stack subagents.other").startswith("WARN stack subagents.other: ")
 
 
-def test_a_problem_in_the_matched_keys_elements_fails(host, project, capsys):
+def test_a_problem_in_the_matched_keys_elements_fails(project, capsys):
     write(project, CONFIG + "subagents:\n  implementer:\n    - name: kiss\n")
 
     _, lines = doctor(capsys, "--config", str(project), "--agent", "implementer")
@@ -483,7 +483,7 @@ def test_a_problem_in_the_matched_keys_elements_fails(host, project, capsys):
     assert finding(lines, "stack subagents.implementer").startswith("FAIL stack subagents.implementer: element kiss did not resolve")
 
 
-def test_a_fall_through_type_fails_the_other_keys_problems(host, project, capsys):
+def test_a_fall_through_type_fails_the_other_keys_problems(project, capsys):
     write(project, AGENT_CONFIG)
     write(project.parent.parent / AGENT_PAIRS["implementer"][0], "no block\n")
     write(project.parent.parent / AGENT_PAIRS["other"][0], "no block\n")
@@ -519,7 +519,7 @@ def test_a_stale_full_file_of_the_matched_key_only_warns_under_the_minified_flag
     )
 
 
-def test_the_you_stack_only_warns_when_agent_names_another_stack(host, project, capsys):
+def test_the_you_stack_only_warns_when_agent_names_another_stack(project, capsys):
     write(project, CONFIG + "  - name: kiss\nsubagents:\n  implementer:\n    - name: dry\n")
 
     _, lines = doctor(capsys, "--config", str(project), "--agent", "implementer")
@@ -581,7 +581,7 @@ def healthy(host, project) -> Path:
 
 
 @needs_digests
-def test_a_healthy_project_gives_one_ok_line_per_check_and_exits_0(host, healthy, capsys):
+def test_a_healthy_project_gives_one_ok_line_per_check_and_exits_0(healthy, capsys):
     status, lines = doctor(capsys, "--config", str(healthy))
 
     assert status == 0
@@ -595,7 +595,7 @@ def test_a_healthy_project_gives_one_ok_line_per_check_and_exits_0(host, healthy
 
 
 @needs_digests
-def test_a_digest_line_names_where_the_digest_lives_and_that_it_is_current(host, healthy, capsys):
+def test_a_digest_line_names_where_the_digest_lives_and_that_it_is_current(healthy, capsys):
     _, lines = doctor(capsys, "--config", str(healthy))
 
     assert [finding(lines, f"digest {stem}") for stem in STEMS] == [f"OK digest {stem}: plugin, current" for stem in STEMS]
@@ -680,7 +680,7 @@ def test_a_malformed_index_gives_its_message_on_every_digest_line_it_covers(host
 
 
 @needs_digests
-def test_the_cover_line_names_the_chosen_stems_in_render_order_and_their_words(host, healthy, capsys):
+def test_the_cover_line_names_the_chosen_stems_in_render_order_and_their_words(healthy, capsys):
     _, best_case = doctor(capsys, "--config", str(healthy))
     _, singles = doctor(capsys, "--config", str(healthy), "--digests")
 
@@ -749,7 +749,7 @@ def test_under_agent_a_stack_digest_without_an_index_entry_only_warns_under_stac
 
 
 @needs_digests
-def test_overlap_without_stack_digests_fails_the_cover_line_with_the_flags_message(host, healthy, capsys):
+def test_overlap_without_stack_digests_fails_the_cover_line_with_the_flags_message(healthy, capsys):
     status, lines = doctor(capsys, "--config", str(healthy), "--overlap")
 
     assert finding(lines, "cover") == "FAIL cover: --overlap requires --stack-digests"
@@ -757,7 +757,7 @@ def test_overlap_without_stack_digests_fails_the_cover_line_with_the_flags_messa
 
 
 @needs_digests
-def test_prompt_size_counts_the_full_prompt_and_the_shortest_one(host, healthy, capsys):
+def test_prompt_size_counts_the_full_prompt_and_the_shortest_one(healthy, capsys):
     _, lines = doctor(capsys, "--config", str(healthy))
 
     full, shortest = map(int, re.fullmatch(r"OK prompt size: full (\d+) words; shortest (\d+) words", finding(lines, "prompt size")).groups())
@@ -775,7 +775,7 @@ def test_a_shortest_mode_that_cannot_compile_warns_in_the_size_line_with_its_mes
 
 
 
-def test_an_empty_stack_fails_the_you_stack_line_as_prompt_would(host, project, capsys):
+def test_an_empty_stack_fails_the_you_stack_line_as_prompt_would(project, capsys):
     write(project, "you:\n")
 
     status, lines = doctor(capsys, "--config", str(project))
@@ -793,7 +793,7 @@ def test_an_element_that_does_not_resolve_fails_the_you_stack_line_with_its_mess
     assert finding(lines, "stack you") == f"FAIL stack you: element kiss did not resolve; tried {expected}"
 
 
-def test_an_element_that_does_not_resolve_leaves_out_the_checks_that_need_the_stack(host, project, capsys):
+def test_an_element_that_does_not_resolve_leaves_out_the_checks_that_need_the_stack(project, capsys):
     write(project, CONFIG + "  - name: kiss\n")
 
     _, lines = doctor(capsys, "--config", str(project))
@@ -813,7 +813,7 @@ def test_warnings_alone_exit_0(host, healthy, capsys):
 
 
 @needs_digests
-def test_doctor_makes_no_network_call(host, healthy, capsys, monkeypatch):
+def test_doctor_makes_no_network_call(healthy, capsys, monkeypatch):
     def refuse(*arguments, **keywords):
         raise AssertionError("doctor opened a socket")
 
@@ -898,7 +898,7 @@ def test_a_uvx_without_uv_prints_the_one_path_found(host, missing_config, capsys
     assert finding(lines, "uv") == f"OK uv: {host / 'bin' / 'uvx'}"
 
 
-def test_the_config_line_prints_the_absolute_path_of_a_relative_config(host, project, capsys, monkeypatch):
+def test_the_config_line_prints_the_absolute_path_of_a_relative_config(project, capsys, monkeypatch):
     monkeypatch.chdir(project.parent)
 
     _, lines = doctor(capsys, "--config", project.name)
@@ -906,7 +906,7 @@ def test_the_config_line_prints_the_absolute_path_of_a_relative_config(host, pro
     assert lines[1] == f"OK config: {project.resolve()}"
 
 
-def test_a_stack_of_skills_alone_reports_a_cover_of_none(host, project, capsys):
+def test_a_stack_of_skills_alone_reports_a_cover_of_none(project, capsys):
     write(project, "you:\n  - name: write-well\n    source: skill agent-conduct:write-well\n")
 
     _, lines = doctor(capsys, "--config", str(project))
@@ -925,13 +925,13 @@ def switch_entry(**overrides) -> dict:
     }
 
 
-def test_the_switch_registry_line_names_the_newest_version_and_the_entry_count(host, missing_config, capsys):
+def test_the_switch_registry_line_names_the_newest_version_and_the_entry_count(missing_config, capsys):
     _, lines = doctor(capsys, *missing_config)
 
     assert finding(lines, "switch registry") == f"OK switch registry: newest {NEWEST_VERIFIED_CLAUDE}; {len(SWITCH_NAMES)} switches"
 
 
-def test_the_three_compaction_settings_follow_disable_all_hooks_as_switch_lines(host, missing_config, capsys):
+def test_the_three_compaction_settings_follow_disable_all_hooks_as_switch_lines(missing_config, capsys):
     _, lines = doctor(capsys, *missing_config)
 
     after_hooks = lines[lines.index("OK switch settings disableAllHooks: verified at 2.1.309") + 1:][:3]
@@ -942,7 +942,7 @@ def test_the_three_compaction_settings_follow_disable_all_hooks_as_switch_lines(
     ]
 
 
-def test_every_switch_verified_at_the_version_in_use_is_ok_in_registry_order(host, missing_config, capsys):
+def test_every_switch_verified_at_the_version_in_use_is_ok_in_registry_order(missing_config, capsys):
     _, lines = doctor(capsys, *missing_config)
 
     switch_lines = [line for line in lines if " switch " in line and "registry" not in line]
@@ -971,7 +971,7 @@ def test_a_claude_whose_version_is_unknown_warns_on_every_switch_with_the_newest
     assert switch_lines == [f"WARN {name}: verified at {NEWEST_VERIFIED_CLAUDE}, claude version unknown" for name in SWITCH_NAMES]
 
 
-def test_a_switch_not_verified_at_the_chosen_version_is_left_out_and_names_its_last_version(host, missing_config, capsys, monkeypatch):
+def test_a_switch_not_verified_at_the_chosen_version_is_left_out_and_names_its_last_version(missing_config, capsys, monkeypatch):
     registry_of(monkeypatch, [
         switch_entry(name="DROPPED", verified=["2.1.300"]),
         switch_entry(name="KEPT", removes="Other", verified=["2.1.300", TESTED_CLAUDE]),
@@ -993,7 +993,7 @@ def test_claude_version_replaces_the_detected_version_in_the_switch_lines_alone(
     assert finding(lines, "switch env SWITCH_ONE") == "OK switch env SWITCH_ONE: verified at 2.1.300"
 
 
-def test_claude_version_off_the_registry_chooses_the_nearest_lower_version(host, missing_config, capsys):
+def test_claude_version_off_the_registry_chooses_the_nearest_lower_version(missing_config, capsys):
     _, lines = doctor(capsys, *missing_config, "--claude-version", "2.1.400")
 
     assert finding(lines, "switch env CLAUDE_CODE_ATTRIBUTION_HEADER") == (
@@ -1001,14 +1001,14 @@ def test_claude_version_off_the_registry_chooses_the_nearest_lower_version(host,
     )
 
 
-def test_a_malformed_claude_version_fails_in_one_line_with_status_1(host, missing_config, capsys):
+def test_a_malformed_claude_version_fails_in_one_line_with_status_1(missing_config, capsys):
     status = main(["doctor", *missing_config, "--claude-version", "latest"])
 
     captured = capsys.readouterr()
     assert (status, captured.out, captured.err) == (1, "", "unharness: --claude-version takes X.Y.Z, got latest\n")
 
 
-def test_no_switch_line_fails_whatever_the_version(host, missing_config, capsys, monkeypatch):
+def test_no_switch_line_fails_whatever_the_version(missing_config, capsys, monkeypatch):
     registry_of(monkeypatch, [switch_entry(verified=["2.1.300"]), switch_entry(name="TWO", verified=["2.1.300", "2.1.400"], removes="Other")])
 
     _, lines = doctor(capsys, *missing_config, "--claude-version", "1.0.0")
@@ -1033,7 +1033,7 @@ def blocks_project(project) -> Path:
     return project
 
 
-def test_each_block_prints_one_line_by_its_path_after_the_subagent_stacks_and_before_the_preamble(host, blocks_project, capsys):
+def test_each_block_prints_one_line_by_its_path_after_the_subagent_stacks_and_before_the_preamble(blocks_project, capsys):
     _, lines = doctor(capsys, "--config", str(blocks_project))
 
     folder = blocks_project.parent.parent
@@ -1062,7 +1062,7 @@ LOADED_AGENT_STATUSES = [((), "FAIL", "WARN"), (("--agent", "implementer"), "WAR
 @pytest.mark.parametrize("spoil, problem", [(remove, "did not resolve; tried"), (empty, "has no text in")])
 @pytest.mark.parametrize("arguments, you_status, implementer_status", LOADED_AGENT_STATUSES)
 def test_a_missing_or_empty_block_file_fails_for_the_loaded_agent_and_warns_for_another(
-    host, blocks_project, capsys, spoil, problem, arguments, you_status, implementer_status,
+    blocks_project, capsys, spoil, problem, arguments, you_status, implementer_status,
 ):
     folder = blocks_project.parent.parent
     reading, scope = folder / ".manifestos/blocks/reading.md", folder / "scope.md"
@@ -1085,7 +1085,7 @@ def checks(lines: list[str]) -> list[str]:
 @pytest.mark.parametrize("unreadable, reason", UNREADABLE_FILES)
 @pytest.mark.parametrize("arguments, you_status, implementer_status", LOADED_AGENT_STATUSES)
 def test_a_block_file_that_cannot_be_read_fails_for_the_loaded_agent_and_warns_for_another_among_every_check(
-    host, blocks_project, capsys, unreadable, reason, arguments, you_status, implementer_status,
+    blocks_project, capsys, unreadable, reason, arguments, you_status, implementer_status,
 ):
     folder = blocks_project.parent.parent
     _, before = doctor(capsys, "--config", str(blocks_project), *arguments)
@@ -1103,7 +1103,7 @@ def test_a_block_file_that_cannot_be_read_fails_for_the_loaded_agent_and_warns_f
 
 @pytest.mark.parametrize("unreadable, reason", UNREADABLE_FILES)
 def test_a_file_element_that_cannot_be_read_fails_its_line_and_prints_the_checks_a_missing_file_prints(
-    host, project, capsys, unreadable, reason,
+    project, capsys, unreadable, reason,
 ):
     folder = project.parent.parent
     write(project, CONFIG + "  - name: rules\n    source: file rules.md\n")
@@ -1116,7 +1116,7 @@ def test_a_file_element_that_cannot_be_read_fails_its_line_and_prints_the_checks
     assert (status, checks(lines)) == (1, checks(missing))
 
 
-def test_block_lines_stay_when_an_element_fails(host, blocks_project, capsys):
+def test_block_lines_stay_when_an_element_fails(blocks_project, capsys):
     write(blocks_project, BLOCKS_CONFIG.replace("  blocks:\n    tone:", "    - name: kiss\n  blocks:\n    tone:", 1))
 
     _, lines = doctor(capsys, "--config", str(blocks_project))
