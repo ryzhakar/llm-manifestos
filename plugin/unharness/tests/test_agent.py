@@ -96,10 +96,11 @@ def test_a_type_that_names_other_matches_it_without_a_warning(login, project, ag
     assert (run.returncode, run.stderr) == (0, "")
 
 
-def test_a_type_that_matches_no_key_and_has_no_other_stops_with_the_keys_in_config_order(login, tmp_path):
+@pytest.mark.parametrize("arguments", [("stack",), ("prompt", "--force")])
+def test_a_type_that_matches_no_key_and_has_no_other_stops_with_the_keys_in_config_order(login, tmp_path, arguments):
     write(tmp_path / ".manifestos" / "config.yaml", "you:\n  - dry\nsubagents:\n  implementer:\n    - dry\n  reviewer:\n    - dry\n")
 
-    run = unharness(login, "stack", "--agent", "explorer", cwd=tmp_path)
+    run = unharness(login, *arguments, "--agent", "explorer", cwd=tmp_path)
 
     assert (run.returncode, run.stdout) == (1, "")
     assert run.stderr == "unharness: explorer matches no subagents key and the config has no other:; keys: implementer, reviewer\n"
@@ -113,9 +114,9 @@ def test_the_no_match_message_says_none_when_the_config_has_no_subagents(login, 
     assert run.stderr == "unharness: explorer matches no subagents key and the config has no other:; keys: none\n"
 
 
-@pytest.mark.parametrize("verb", ["prompt", "stack"])
-def test_an_empty_matched_list_stops_the_verb(login, project, verb):
-    run = unharness(login, verb, "--agent", "empty", cwd=project)
+@pytest.mark.parametrize("arguments", [("prompt",), ("prompt", "--force"), ("stack",)])
+def test_an_empty_matched_list_stops_the_verb(login, project, arguments):
+    run = unharness(login, *arguments, "--agent", "empty", cwd=project)
 
     assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: subagents.empty is empty\n")
 
@@ -156,6 +157,22 @@ def test_an_agent_file_without_a_stack_block_names_the_key_to_recompile(login, p
 
     assert run.stderr == (
         "unharness: .manifestos/agents/implementer/interplay.md has no <stack> block; run /compile-commitments implementer\n"
+    )
+
+
+def test_a_forced_agent_prompt_takes_the_keys_faulty_files_and_names_the_key_to_recompile(login, project):
+    folder = project / ".manifestos" / "agents" / "implementer"
+    write(folder / "interplay.md", "<interplay>\nNo block.\n</interplay>\n")
+    write(folder / "commitments.md", "<stack>\nstale\n</stack>\n\n<commitments>\nOld.\n</commitments>\n")
+
+    run = unharness(login, "prompt", "--force", "--agent", "implementer", cwd=project)
+
+    assert run.returncode == 0
+    assert run.stdout.endswith("</constitution>\n\n<interplay>\nNo block.\n</interplay>\n\n<commitments>\nOld.\n</commitments>\n")
+    assert run.stderr == (
+        "unharness: warning: .manifestos/agents/implementer/interplay.md has no <stack> block; run /compile-commitments implementer\n"
+        "unharness: warning: .manifestos/agents/implementer/commitments.md is stale (changed: stale, write-well); "
+        "run /compile-commitments implementer\n"
     )
 
 
