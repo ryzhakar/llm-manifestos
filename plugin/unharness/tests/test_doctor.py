@@ -240,12 +240,12 @@ WRITING_SKILL = "/compile-commitments"
 STALE_FILE = f"<stack>\ndry {'0' * 64}\n</stack>\n\nBound.\n"
 
 
-def write_session_files(project: Path, login: Path, names: tuple[str, ...], body: str = "Bound.\n", key: str | None = None) -> None:
+def write_session_files(project: Path, login: Path, names: tuple[str, ...], key: str | None = None) -> None:
     config = load(project)
     elements = config.you.stack if key is None else config.subagents[key].stack
     block = stack_block(resolve_stack(elements, config.directory, config.registry, login))
     for name in names:
-        write(project.parent.parent / name, f"{block}\n\n{body}")
+        write(project.parent.parent / name, f"{block}\n\nBound.\n")
 
 
 def test_the_shipped_preamble_is_reported_when_the_project_has_no_override(host, project, capsys):
