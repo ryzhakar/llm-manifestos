@@ -158,11 +158,20 @@ def test_a_bare_call_without_a_launcher_prints_the_command_that_names_the_empty_
     assert str(cached(tmp_path, "")) in shlex.split(run.stdout)
 
 
-@pytest.mark.parametrize(("arguments", "piped"), [([""], ""), ([" \n"], ""), ([], " \n")])
-def test_a_passed_prompt_with_no_text_stops_before_anything_is_written_or_run(arguments, piped, tmp_path):
+@pytest.mark.parametrize("argument", ["", " \n"])
+def test_a_prompt_argument_with_no_text_stops_at_a_terminal_before_anything_is_written_or_run(argument, tmp_path):
     fake_launcher(tmp_path)
 
-    run = run_launch(tmp_path, *arguments, "--", "fakeclaude", stdin=piped)
+    run = run_launch_at_a_terminal(tmp_path, argument, "--", "fakeclaude")
+
+    assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: the prompt is empty\n")
+    assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
+
+
+def test_a_piped_prompt_of_whitespace_stops_before_anything_is_written_or_run(tmp_path):
+    fake_launcher(tmp_path)
+
+    run = run_launch(tmp_path, "--", "fakeclaude", stdin=" \n")
 
     assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: the prompt is empty\n")
     assert not (tmp_path / "cache").exists() and not (tmp_path / "argv").exists()
