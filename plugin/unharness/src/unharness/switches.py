@@ -17,7 +17,6 @@ OPTIONS = ("--keep-claude-md", "--keep-web-search", "--no-hooks", VALUED_OPTION)
 KEYS = ("name", "kind", "value", "removes", "documented", "control", "verified", "default", "option")
 GIVEN_KEY = "given"
 SIZE_PLACEHOLDER = "<size>"
-BOOLEAN_KEYS = ("documented", "control", "default")
 SHARED_ROW_KEYS = ("control", "default", "option")
 VERSION_PATTERN = re.compile(r"\d+\.\d+\.\d+")
 LINE_VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+", re.MULTILINE)
