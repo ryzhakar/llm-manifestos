@@ -345,6 +345,17 @@ class PropagationDuty(unittest.TestCase):
                 self.assertNotIn("Write the command form", r.stdout)
 
 
+class MainSessionFooter(unittest.TestCase):
+    def test_the_footer_takes_the_elements_a_user_adds_and_gives_no_order_for_launching_a_subagent(self):
+        for script in ("session-start.sh", "post-compact.sh"):
+            with self.subTest(script):
+                r = run_hook(script, HAPPY)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn("## User-Provided Constitution Elements", r.stdout)
+                self.assertNotIn("## Subagent Constitution Dispatch", r.stdout)
+                self.assertNotIn("## Subagent Binding Reinforcement", r.stdout)
+
+
 class BrokenCascadeImport(unittest.TestCase):
     def test_a_cascade_import_that_fails_unbinds_the_subagent_with_the_import_error(self):
         with tempfile.TemporaryDirectory() as root:

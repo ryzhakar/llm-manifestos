@@ -234,7 +234,7 @@ Read the config through `config.py --json`, render `you:` elements as natural la
 
 Compose output from three parts: hook-specific preamble + shared binding core + inline footer. NEVER inject raw YAML.
 
-The footer includes a SUBAGENT BINDING REINFORCEMENT block instructing the orchestrator to use first-person user voice in dispatch prompts, so subagents receive binding directives as owner instructions rather than forwarded AI text.
+The footer tells the session how to take the elements a user adds. For the launching of subagents, the Propagation Duty of the injected oath skill names the skill `require-binding`, which maps the ways to require a subagent's binding.
 
 The orchestrator is NOT responsible for supplying base subagent bindings — SubagentStart handles that automatically. The orchestrator MAY augment subagent bindings via dispatch prompts.
 

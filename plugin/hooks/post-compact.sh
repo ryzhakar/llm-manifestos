@@ -44,7 +44,7 @@ SKILL_MD="$SCRIPT_DIR/../skills/manifesto-oath/SKILL.md"
     echo ""
     cat "$SKILL_MD"
 
-    # Inline footer: compacted user-elements recovery + subagent dispatch note
+    # Inline footer: compacted user-elements recovery
     cat << 'FOOTER'
 
 ## User-Provided Constitution Elements
@@ -52,9 +52,5 @@ SKILL_MD="$SCRIPT_DIR/../skills/manifesto-oath/SKILL.md"
 The elements above are the BASE STACK. If the user previously provided additional constitution elements in this session, those bindings were also lost in compaction.
 
 User-provided elements cannot be reliably recovered from a compacted summary — the compaction may have elided exactly that information. Do not attempt to reconstruct them from inference. Instead: ask the user to re-specify any elements they added during the session before this compaction. Once re-specified, load and bind them using the same full protocol and layer them on top of the base stack.
-
-## Subagent Constitution Dispatch
-
-The SubagentStart hook injects role-matched element names, purposes, and the oath protocol into subagents automatically — never element content. Subagents load content from source, so your dispatch prompt MUST carry the path or URL for every element without a configured source. You MAY add extra elements in dispatch prompts to augment the automatic stack.
 FOOTER
 } | emit_context "$REBINDING_HOOK_EVENT_NAME"

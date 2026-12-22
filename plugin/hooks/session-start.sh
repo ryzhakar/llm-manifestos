@@ -42,7 +42,7 @@ echo "## Manifesto Oath Protocol (injected from skill)"
 echo ""
 cat "$SKILL_MD"
 
-# Inline footer: user-provided elements + subagent dispatch note
+# Inline footer: user-provided elements
 cat << 'FOOTER'
 
 ## User-Provided Constitution Elements
@@ -58,16 +58,4 @@ When a valid user-provided element is confirmed:
 - Load and bind it using the same full protocol: resolve, read transitively, analyze interplay, bind.
 - Layer it on top of the base stack. It augments, it does not replace.
 - If it conflicts with configured elements, flag the tension explicitly and ask the user for disambiguation priority.
-
-## Subagent Constitution Dispatch
-
-The SubagentStart hook injects role-matched element names, purposes, and the oath protocol into subagents automatically — never element content. Subagents load content from source, so your dispatch prompt MUST carry the path or URL for every element without a configured source. You MAY add extra elements in dispatch prompts to augment the automatic stack.
-
-## Subagent Binding Reinforcement
-
-The SubagentStart hook injects binding ceremonies into subagents as system context. System context has lower compliance authority than user messages. You are the user-substitute for subagents — your dispatch prompt IS their user message.
-
-When dispatching subagents, open your dispatch prompt with a one-line binding command: "Bind to [element1], [element2] — show your commitments before working. Non-compliant work is rejected." Command the binding; never merely declare that it exists.
-
-This dual injection — hook as system context, orchestrator as user voice — is the binding's enforcement mechanism. The hook provides the ceremony. You provide the authority.
 FOOTER
