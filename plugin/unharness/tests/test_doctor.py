@@ -967,6 +967,8 @@ def test_prompt_size_equals_the_word_count_of_the_forced_prompts_it_names(host, 
     write(plugin_folder(host) / "digests" / "dry.md", "Short.")
     stamp(host, project, plugin_folder(host) / "digests", "dry")
     write_session_files(project, host / "login", compiled_files)
+    for full_file in (project.parent.parent / name for name in compiled_files if name in FULL_PAIR):
+        write(full_file, full_file.read_text() + "Bound at more length than the min pair.\n")
     if faulty_text:
         for name in (FULL_PAIR[0], MINIFIED_PAIR[1]):
             write(project.parent.parent / name, faulty_text)
