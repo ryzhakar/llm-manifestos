@@ -22,6 +22,8 @@ you:
       purpose: the owner's decisions, settled or queued while the owner is away
       source: skill agent-conduct:decide-while-away
   blocks:
+    identity:
+      file: .manifestos/blocks/identity.md
     reading:
       file: .manifestos/blocks/reading.md
 
