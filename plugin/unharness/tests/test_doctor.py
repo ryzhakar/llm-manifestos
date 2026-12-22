@@ -886,7 +886,7 @@ def switch_entry(**overrides) -> dict:
 def test_the_switch_registry_line_names_the_newest_version_and_the_entry_count(host, missing_config, capsys):
     _, lines = doctor(capsys, *missing_config)
 
-    assert finding(lines, "switch registry") == f"OK switch registry: newest {NEWEST_VERIFIED_CLAUDE}; 16 switches"
+    assert finding(lines, "switch registry") == f"OK switch registry: newest {NEWEST_VERIFIED_CLAUDE}; {len(SWITCH_NAMES)} switches"
 
 
 def test_the_three_compaction_settings_follow_disable_all_hooks_as_switch_lines(host, missing_config, capsys):
