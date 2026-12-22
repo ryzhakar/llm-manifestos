@@ -188,3 +188,4 @@
 2026-12-22T13:07+0200 | agent:converter | receipt | nine old configs converted, uncommitted, 141 of 141 elements loading (checked by me with doctor and prompt); both Strunk files became agent-conduct:write-well; report recon/2026-12-22/reports/converter-old-manifesto-configs.md
 2026-12-22T13:08+0200 | owner | order | test the preamble's nudge sentences live in tmux on Haiku with the permission-skipping switch (queue 123); designer launched, prompt recon/2026-12-22/prompts/designer-silence-nudge-test.md
 2026-12-22T13:12+0200 | owner | order | versioning is mine; everything under my ownership and control (queue 125); docs-and-version and prompt-force integrated at 90a365f, bare-launch in its second fix
+2026-12-22T13:13+0200 | agent:spec-writer | receipt | 4.5.0 spec part written, read whole, and appended; its 14 decisions accepted (queue 126); its build starts when 4.4.0 is out
