@@ -147,7 +147,7 @@ The login folder is `$CLAUDE_CONFIG_DIR`, else `~/.claude`. Versions compare by 
 
 ## Errors
 
-Every error is one line, except the old-layout error, which holds one line per command. `unharness` prints `unharness: <message>` on stderr and exits 1. A line that opens `unharness: warning: ` is no error: `prompt --force` writes it in place of a stop and goes on for four messages alone, a session file's `<file> is stale (...)` and `<file> has no <stack> block` and a digest's `<digest path> has no entry in <index path>; ...` and `<digest path> is stale (changed: <slug>, ...); ...`; every other row of the table that stops `prompt` stops `prompt --force` too. When `config.py --json` exits 1, or a config, parse, or resolve error otherwise stops a hook, the SessionStart hook at startup and resume, the SessionStart hook after compaction, and SubagentStart each print the whole message on stderr, then one line on stdout in the hook's own output form, plain text for the first and `hookSpecificOutput.additionalContext` for the other two, and exit 0. The line enters the session's context:
+Every error is one line, except the old-layout error, which holds one line per command. `unharness` prints `unharness: <message>` on stderr and exits 1. A line that opens `unharness: warning: ` is no error: `prompt --force` writes it in place of a stop and goes on for four messages alone, a session file's `<file> is stale (...)` and `<file> has no <stack> block` and a digest's `<digest path> has no entry in <index path>; ...` and `<digest path> is stale (changed: <slug>, ...); ...`; every other row of the table that stops `prompt` stops `prompt --force` too. When `config.py --json` exits 1, or a config, parse, or resolve error otherwise stops a hook, the SessionStart hook at startup, at resume, and after `/clear`, the SessionStart hook after compaction, and SubagentStart each print the whole message on stderr, then one line on stdout in the hook's own output form, plain text for the first and `hookSpecificOutput.additionalContext` for the other two, and exit 0. The line enters the session's context:
 
     No manifesto bound: <the message's first line>; run unharness doctor for the fix.
 
@@ -212,7 +212,7 @@ Block mappings and lists of string scalars, indented with spaces. A list must be
 
 | Key | Meaning |
 |-----|---------|
-| `you:` | Orchestrator constitution. Injected as natural language prose by the SessionStart hooks at startup, at resume, and after compaction. |
+| `you:` | Orchestrator constitution. Injected as natural language prose by the SessionStart hooks at startup, at resume, after `/clear`, and after compaction. |
 | `subagents:` | Mapping of agent-type keys. Each key holds the agent for that agent type: a list of elements, or a mapping with `stack:` and `blocks:`. |
 | `other:` (under `subagents:`) | The default stack: the key for agents matching no specific key. |
 
