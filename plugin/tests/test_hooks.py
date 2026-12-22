@@ -282,7 +282,8 @@ FOLDED_DESCRIPTION = r"(?m)^description: >\n  \S"
 class RequireBindingSkill(unittest.TestCase):
     def test_a_harness_finds_the_require_binding_skill_by_its_name_and_description(self):
         with open(os.path.join(PLUGIN_ROOT, "skills", REQUIRE_BINDING, "SKILL.md")) as f:
-            _, frontmatter, _ = f.read().split("---\n", 2)
+            before_frontmatter, frontmatter, _ = f.read().split("---\n", 2)
+        self.assertEqual(before_frontmatter, "")
         self.assertIn(f"name: {REQUIRE_BINDING}\n", frontmatter)
         self.assertRegex(frontmatter, FOLDED_DESCRIPTION)
 
