@@ -284,7 +284,7 @@ def test_launch_composes_env_flags_and_settings_from_the_registry_in_its_order(t
     ]
 
 
-def test_launch_leaves_out_settings_when_no_settings_entry_passes(tmp_path):
+def test_launch_leaves_out_settings_when_no_settings_entry_passes(tmp_path, capsys):
     command = printed_command_of([entry()], Options(False, False, False, []), tmp_path, capsys)
 
     assert "--settings" not in command
