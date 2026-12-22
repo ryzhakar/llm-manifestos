@@ -138,6 +138,16 @@ def documented(pages):
     return env, settings
 
 
+def load_record(path):
+    """Return the sweep record stored at path."""
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def holds_code_names(record):
+    """Tell whether the record holds names read from the version's code."""
+    return record["settings_candidates"] is not None
+
+
 def find_previous(version, explicit):
     if explicit is not None:
         path = Path(explicit)
@@ -145,12 +155,8 @@ def find_previous(version, explicit):
             raise SweepError(f"--previous {path} is not a file")
         return path
     others = [p for p in SWEEPS.glob("*.json") if VERSION.fullmatch(p.stem) and p.stem != version]
-    return max(others, key=lambda p: version_key(p.stem), default=None)
-
-
-def holds_code_names(record):
-    """Tell whether the record holds names read from the version's code."""
-    return record["settings_candidates"] is not None
+    newest_first = sorted(others, key=lambda p: version_key(p.stem), reverse=True)
+    return next((p for p in newest_first if holds_code_names(load_record(p))), None)
 
 
 def names_of(record):
@@ -250,7 +256,7 @@ def main(argv=None):
             "documented_settings": doc_settings,
         }
         previous_path = find_previous(args.version, args.previous)
-        previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path else None
+        previous = load_record(previous_path) if previous_path else None
         if holds_code_names(record):
             output = report(record, source, previous, previous_path.stem if previous_path else None,
                             registry_absent(record, text))

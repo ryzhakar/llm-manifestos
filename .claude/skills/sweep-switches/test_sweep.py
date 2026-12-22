@@ -175,6 +175,14 @@ class SweepTest(unittest.TestCase):
             "documented_settings": ["attribution", "docKey", "lazyDoc"],
         })
 
+    def test_an_unread_record_is_passed_over_for_an_older_readable_one(self):
+        self.standard("2.1.200")
+        self.bytecode("2.1.355")
+        code, out, _ = self.standard("2.1.360")
+        self.assertEqual(code, 0)
+        self.assertIn("## New since 2.1.200\n\nnone\n", out)
+        self.assertIn("## Gone since 2.1.200\n\nnone\n", out)
+
 
 if __name__ == "__main__":
     unittest.main()
