@@ -6,21 +6,7 @@ _Last verified: 2026-10-12 (first pass; `date -u` read 20:30 UTC), corrected 202
 
 ## Manifesto Inventory
 
-| File | Title | Tagline | Theme | Version |
-|------|-------|---------|-------|---------|
-| `cargo-cult-science.md` | Cargo Cult Science | "the first principle is that you must not fool yourself" | cognitive-science | 1.0.0 |
-| `correct-by-construction.md` | Correct By Construction | "invalid states cannot compile" | software-engineering | 1.0.0 |
-| `dry.md` | Knowledge Has One Home | "knowledge has one home" | software-engineering | 1.0.0 |
-| `first-principles.md` | The First Principles | "atoms, not analogies" | cognitive-science | 1.0.1 |
-| `intervention.md` | Trust Nothing, Restore Everything | "roots, not canopy" | cognitive-science | 1.0.0 |
-| `kiss.md` | Decomplect | "incidental is Latin for your fault" | software-engineering | 2.0.0 |
-| `lines-spent.md` | Lines Spent | "spent, not produced. yours, not theirs." | software-engineering | 1.0.0 |
-| `postgres.md` | Respect the Engine | "you use 5% of what you bought." | software-engineering | 1.0.0 |
-| `self-documenting-code.md` | Code Speaks | "comments are lies" | software-engineering | 1.0.0 |
-| `simple-made-easy.md` | The Simplicity Manifesto | "the confusion is killing you" | cognitive-science | 2.0.0 |
-| `stop-yapping.md` | Stop Yapping | "answer. shut up." | cognitive-science | 1.0.0 |
-| `yagni.md` | Build For Today | "build for today" | software-engineering | 1.0.0 |
-| `zen-of-python.md` | The Zen of Python | "refuse to guess" | software-engineering | 1.0.0 |
+The collection's titles, taglines, themes, and versions stand in the root `README.md`, which `just readme` generates from the frontmatter.
 
 **Total:** 13 files. 8 software-engineering, 5 cognitive-science.
 
