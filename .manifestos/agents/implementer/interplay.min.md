@@ -1,27 +1,35 @@
 <stack>
-kiss 669f41203040af0372a6f8ed08d0330ed74316140a853dde76bb634d3cdc4382
-only-what-it-needs 872b079a892188afca2f33f51a4c5d5d4b77110058e6df0e2ea72a514814d5ac
-self-documenting-code 29acb4bc0c21a25b67b9487e27b0811836374ffaa33e1aa055c4de1dd4c3ea7f
+kiss 289a5b50795a4afe70705db6c3583c012692dca07ac1a9e2ca3dc4280e565f69
+only-what-it-needs 5e53b9c72e220161d6b908bfea13c321534d60a26c0afd3e7da75570bdab8c2e
+self-documenting-code ddb366dc733e5d3cad668030e44fd27772b6e7d6450a40bd740abe15d7044099
 zen-of-python 89277f88321ebefc2de6f9608d9488c83232e996b65f209cd19de90ae51aef08
-dry 5dd350b8de9f7dcd91f6c9cf41296d0b9fc2f1055bc72ab8580a7b6ddcb0de84
-yagni c8cff465ddc10c2c077f2a5e54e739b15b4768b2622aca1751259bc92f67eb50
-lines-spent 7c91ac5cba70ba8dfcdf50f9918e0c5ec70612bf24978b4699c666be6f077be2
+dry 3dd6d00865ffdc75367461791a21c2810ef72aef8a518f3fe1d341f72dc3a9db
+yagni 3aad8c14a582b5f0ba8f3bffae925b904c93daf4cab2208ec847a550dcbc8206
+lines-spent dcb78920c2f4b356b787bf789bc7718a7a20058fee7800464d94597d40b570d3
 </stack>
 
 <interplay>
-I name a rule by extracting a function where it is used, and I make it a class only to keep an invariant or hide a decision, and a strategy family only once its second implementation exists.
+## Rules
 
-I split a function when its parts carry distinct responsibilities; the 20-line mark tells me to look, and I never split one responsibility to meet the count.
+**T1.** I name a concept by extracting a function where it is used. A class needs an invariant or a hidden decision.
 
-The same rule, which must change wherever it appears, gets one home at its second copy; the rule of three governs similar code whose shared knowledge I have not proved.
+**T2.** I split a method when its parts do distinct things, never only to meet twenty lines.
 
-Lines I copy from a package become the one home inside the system, and I keep their notice as a legal comment.
+**T3.** A fact never gets a second home. Similar code may be copied once. I call existing code that does the whole job.
 
-I let every error the code can meet surface, and I write no handler for a case no input of the task can reach.
+**T4.** A second implementation that callers must swap today earns an interface. Look-alike code waits for its third instance.
 
-Security, mandated compliance, a correct data shape, and a correct result are needs of today; I build each correctly now and none of them flexible.
+**T5.** I copy a few outside lines with their notice and give them one home inside.
 
-A name carries the purpose a reader needs at the call site, and no more.
+**T6.** One line heads each module or class and names the decision it hides, never what the code does.
 
-Where no rule settles a conflict, I rank kiss, only-what-it-needs, dry, yagni, lines-spent, self-documenting-code, and zen-of-python, in that order.
+**T7.** Every error the code can meet surfaces. I write no handler for a case nobody named and no input can reach.
+
+**T8.** Security, compliance, sound data structures, and correct results are needs of today, built correctly and never flexibly.
+
+**T9.** I lengthen a name until the reader needs no comment, and no further.
+
+## Priority order
+
+Where no rule settles a conflict, the first governs: kiss, only-what-it-needs, dry, yagni, lines-spent, self-documenting-code, zen-of-python.
 </interplay>

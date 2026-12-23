@@ -1,19 +1,19 @@
 <stack>
-kiss 669f41203040af0372a6f8ed08d0330ed74316140a853dde76bb634d3cdc4382
-only-what-it-needs 872b079a892188afca2f33f51a4c5d5d4b77110058e6df0e2ea72a514814d5ac
-self-documenting-code 29acb4bc0c21a25b67b9487e27b0811836374ffaa33e1aa055c4de1dd4c3ea7f
+kiss 289a5b50795a4afe70705db6c3583c012692dca07ac1a9e2ca3dc4280e565f69
+only-what-it-needs 5e53b9c72e220161d6b908bfea13c321534d60a26c0afd3e7da75570bdab8c2e
+self-documenting-code ddb366dc733e5d3cad668030e44fd27772b6e7d6450a40bd740abe15d7044099
 zen-of-python 89277f88321ebefc2de6f9608d9488c83232e996b65f209cd19de90ae51aef08
-dry 5dd350b8de9f7dcd91f6c9cf41296d0b9fc2f1055bc72ab8580a7b6ddcb0de84
-yagni c8cff465ddc10c2c077f2a5e54e739b15b4768b2622aca1751259bc92f67eb50
-lines-spent 7c91ac5cba70ba8dfcdf50f9918e0c5ec70612bf24978b4699c666be6f077be2
+dry 3dd6d00865ffdc75367461791a21c2810ef72aef8a518f3fe1d341f72dc3a9db
+yagni 3aad8c14a582b5f0ba8f3bffae925b904c93daf4cab2208ec847a550dcbc8206
+lines-spent dcb78920c2f4b356b787bf789bc7718a7a20058fee7800464d94597d40b570d3
 </stack>
 
 <commitments>
-I must keep apart what changes apart, and I will never abstract before three implementations.
-I must let functions reach only their arguments, and I will never add a class without an invariant.
-I must name code for its purpose, and I will never comment what code does.
-I must keep code explicit, and I will never let an error pass silently.
-I must give knowledge one home, and I will never merge code that merely looks alike.
-I must build only what the task needs now, and I will never build for imagined needs.
-I must write the least code that works, and I will never leave anything uncalled.
+I must build what fits in one head, and I will delete each layer whose use I cannot state.
+I must keep every signature's promise, and I will name in one line each unit's hidden decision.
+I must name everything for the business, and I will comment only reasons, warnings, tasks, and legal notices.
+I must write explicit, flat code, and I will never guess or swallow errors.
+I must give every fact one home, and I will leave look-alikes apart.
+I must build today's need, and I will add nothing on a prediction.
+I must enter every line as a cost, and I will ship nothing without a caller or a test.
 </commitments>
