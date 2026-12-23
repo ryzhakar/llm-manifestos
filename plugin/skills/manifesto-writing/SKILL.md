@@ -25,6 +25,8 @@ A manifesto declares, commands, and names enemies.
 
 The transformation: cut words, state positions.
 
+A manifesto is no cookbook. It says what we stand for, what we stand against, and why it matters. The method lives in skills and digests, so a manifesto holds no numbered step, no procedure, and no checklist. Every demand still reaches the reader at full strength, as a principle the reader can apply unaided.
+
 ## What to Preserve
 
 - **Core distinctions** — the conceptual hinges the argument turns on
@@ -112,9 +114,7 @@ When transforming someone else's work, attribute clearly. Use "After [Author]" t
 > "I think that collectively we are infatuated with these two notions of easy. We are just so self-involved in these two aspects, it's hurting us tremendously. All we care about is, can I get this instantly and start running it in five seconds?"
 
 **Manifesto:**
-> We are infatuated with easy. We want tools we can install in five seconds. We want syntax that looks like what we already know. We mistake familiarity for quality.
->
-> This infatuation is destroying us.
+> Easy means near: familiar, close at hand, within our present skill. The enemy is the habit of taking the familiar for the simple. A library that installs in five seconds stays in the artifact for years.
 
 ---
 
@@ -122,24 +122,14 @@ When transforming someone else's work, attribute clearly. Use "After [Author]" t
 > "And I like to ask this question: What's true of every bug found in the field? It got written, yes. What's a more interesting fact about it? It passed a type checker. What else did it do? It passed all the tests. Okay. So now what do you do?"
 
 **Manifesto:**
-> The tests will not save you. Every bug found in the field passed the type checker. Every bug found in the field passed all the tests. When the guardrails fail — and they will fail — you will need to *think*.
-
----
-
-**Source (spoken):**
-> "I didn't put the definition in here, but incidental is Latin for your fault."
-
-**Manifesto:**
-> *Incidental* is Latin for *your fault*.
-
-(Some lines need no transformation — only extraction.)
+> In a typed and tested program, every bug found in the field passed the type checker and the tests. Finding that bug takes thought. You cannot safely change what you cannot reason about.
 
 ## Length
 
-A manifesto should be readable in one sitting. For transformation of a 45-minute talk, aim for 1500-2500 words. Shorter is usually better.
+A manifesto should be readable in one sitting. For transformation of a 45-minute talk, aim for 600 to 1,200 words. Shorter is usually better.
 
 ## Prerequisites
 
-Manifestos require conviction and flatten nuance: the first example above cuts "I think that collectively we are" to "We are".
+Manifestos require conviction and flatten nuance: the first example above cuts "I think that collectively we are infatuated" to "The enemy is the habit".
 
 A manifesto is a tool for crystallization and transmission, not for discovery or persuasion.
