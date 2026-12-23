@@ -242,3 +242,4 @@
 2026-12-23T01:08+0200 | proudhon | ask | peers protocol draft gossip-and-wording (f3db8bd), read whole, its 32 rows checked against the branch; answered accept, with one gap noted: no journal to check a ruling the owner gives a session that keeps none
 2026-12-23T01:15+0200 | proudhon | ask | the same draft amended (982643f): six sentences read, 41 rows checked; answered accept
 2026-12-23T01:18+0200 | proudhon | ask | the same draft at f8c8016, one sentence changed; read in place, answered accept
+2026-12-23T04:07+0200 | proudhon | notice | peers protocol 0.9.0 in force (071933d); my loaded skills stay 0.8.0, so I apply its change line, PROTOCOL.md line 29, over them until the plugin is updated: ask around and spread around by gossip from at most the square root of the live members, tell for a peer's own or shared work, answers from records, no card edit for updated alone
