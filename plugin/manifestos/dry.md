@@ -6,227 +6,52 @@ theme: "software-engineering"
 description: "Knowledge duplication (not code duplication) is the enemy. Every piece of knowledge must have one authoritative representation."
 ---
 
-# MANIFESTO: Knowledge Has One Home
+# Knowledge Has One Home
 
-## The Enemy is Clear
+## Fifty euros
 
-**Knowledge duplication** is destroying your codebase.
+A shop delivers free above fifty euros. The checkout holds that rule. Copies of it sit in the order email, the help page, and a database check. The shop raises the limit to sixty. Three of the four places change. The help page now promises what the checkout refuses. A customer pays for delivery that the shop called free.
 
-Not code duplication. **Knowledge duplication.**
+The enemy is knowledge duplication: one fact kept in several places, each with an equal claim to be right. Copies drift apart in silence. Once two of them disagree, nobody can tell from the system which one is true.
 
-Every business rule in two places. Every validation in three files. Every transformation scattered across five modules. This is the enemy. This is what kills velocity, breeds bugs, and turns engineering teams into archaeological expeditions hunting for "the other place this needs to change."
+## One home
 
-Name it clearly: **when the same piece of knowledge exists in multiple locations, your system is lying to itself.**
+Every piece of knowledge must have a single, unambiguous, authoritative representation within the system. Andy Hunt and Dave Thomas gave this principle its name, DRY, in 1999.
 
-Someone will update one location and miss the others. Requirements will change and half the copies will stay frozen. Your codebase becomes a minefield where you can't trust anything because truth has no single source.
+The system is wider than its code. It takes in the database, the tests, the documents, the build configuration, and the API contracts. Put every business rule, every validation, and every transformation in exactly one of these places. Everything else that needs the fact refers to its home.
 
-You are playing Whack-a-Mole. Fix one bug, two more pop up. Push them back, they never disappear. You will never finish.
+## The other fifty
 
-## The Principle
+The same shop shows fifty products on a page. The digits match, and the knowledge differs. One fifty answers to the cost of delivery. The other answers to the length of a page. If both read one shared constant, raising the delivery limit would lengthen every product page.
 
-**Every piece of knowledge must have a single, unambiguous, authoritative representation within a system.**
+| | Knowledge duplication | Incidental duplication |
+|---|---|---|
+| What repeats | One fact | One piece of text |
+| What a change does | Reaches every copy | Reaches one copy |
+| What we do | Give it one home | Leave the copies apart |
 
-Not every line of code. **Knowledge.**
+Judge duplication by what changes together, never by what looks alike. A duplicate finder compares code and sees only the match. You can ask why each copy would change, and the reason tells the two kinds apart.
 
-Not just in source files. **Within a system**: databases, tests, documentation, build configs, API contracts.
+## The third instance
 
-One truth. One location. One update propagates everywhere.
+We write a piece of code once. The second time, we write it again, unless both copies would state one fact. The third time, we abstract, for three instances show a pattern that two can only suggest. We optimize for change, since nobody yet knows what the next use will ask. A second instance is the price of a sound abstraction. A third is one too many.
 
-This is DRY. Most of you have misunderstood it since 1999.
+## The way back
 
-## The Distinction That Changes Everything
+The wrong abstraction costs more than duplication. Shared code that gains a parameter for one caller and a branch for the next is the wrong abstraction. Several functions now live under one name, and a change for one caller puts the rest at risk. A sound abstraction takes a new use without alteration.
 
-Two pieces of code can look identical and represent **completely different knowledge.**
+When the abstraction is wrong, the fastest way forward is back. Inline the code into its callers, delete what each does not use, and start again. What the abstraction has already cost is spent, and it is no reason to keep it.
 
-Static analysis flags them as duplication. Your linter screams. You rush to extract a shared function.
+## Where copies belong
 
-**You just created a disaster.**
+We duplicate freely across service boundaries, between separate business domains, in short-lived experiments, and in one-time scripts. Shared code can force two services to change together. Their boundary exists to let them change apart. Two domains may word a rule alike today and still answer to different people. An experiment and a one-time script are meant to be gone before their copies can drift.
 
-```
-// User input validation - business rule
-public bool isLongEnough() {
-  String words[] = description.split(' ');
-  return words.length > 10;
-}
+## The day the limit changes
 
-// API response check - technical constraint
-public bool containsEnoughElements() {
-  String elements[] = description.split(' ');
-  return elements.length > 10;
-}
-```
+The shop will change its limit again. Scattered copies send us searching, and the customer finds the one we missed. One home asks for a single edit. Every page then tells the customer the same thing.
 
-These represent different knowledge. User descriptions might require 20 words tomorrow. API responses might need only 5. **They will diverge.** Merging them couples unrelated concerns.
-
-This is **incidental duplication**—syntax that happens to match but doesn't represent the same knowledge.
-
-| Knowledge Duplication | Incidental Duplication |
-|----------------------|------------------------|
-| Same business rule in multiple places | Same syntax, different meanings |
-| Changes together when requirements shift | Changes independently for different reasons |
-| **DRY violation** | **Not a DRY violation** |
-| Abstract it | Keep it separate |
-
-Removing incidental duplication creates coupling. Coupling creates fragility. Fragility creates the maintenance nightmare you're trying to avoid.
-
-## The Test
-
-**When some single facet of the code has to change, do you find yourself making that change in multiple places?**
-
-Yes? Knowledge duplication. Fix it.
-
-No? Different knowledge. Leave it alone.
-
-Static analysis cannot tell the difference. Linters cannot tell the difference. **You must think.**
-
-## The Cost of Violation
-
-Eight places. One bug. Eight fixes required.
-
-Eight opportunities to miss one. Eight testing cycles. Eight times the development effort.
-
-You ship the fix. Users report the bug still happens. You hunt through the codebase finding the copies you missed. **You are the Whack-a-Mole player.**
-
-Knowledge duplication compounds:
-
-- Development effort **multiplies**
-- Test effort **multiplies**
-- Quality risk **escalates**
-- Codebase **bloats**
-
-One developer inherited code where fixing a single bug required changes in eight different places. Another described "elegant code" rotting into "a difficult, hackish, buggy, high maintenance mess" as duplicates diverged into unmaintainable variants.
-
-This is entropy. Copies drift. No one knows which version is correct. Your system has multiple truths. **Truth cannot be multiple.**
-
-## The Opposite Disaster
-
-The wrong abstraction is worse than duplication.
-
-You see duplication. You extract it. You name it. You feel clever.
-
-Time passes.
-
-New requirement arrives. Almost fits the abstraction. You add a parameter. Add a conditional.
-
-Another requirement. Another parameter. Another conditional.
-
-Loop until the abstraction becomes incomprehensible.
-
-Programmer A sees duplication, creates abstraction, feels satisfied. Time passes. Programmer B adds parameter. Programmer C adds another. Programmer D adds conditional logic. **The abstraction is now more complex than duplication would have been.**
-
-"We had 'Base'→'BaseThing'→'BaseAPIThing'→'HABaseThing'→'The Actual Thing.' We could not make updates without potentially breaking 60-70 other libraries."
-
-Sunk cost fallacy makes it worse. You keep adding conditionals to broken abstractions rather than admitting the abstraction was wrong.
-
-If you find yourself passing parameters and adding conditional paths through shared code, **the abstraction is incorrect.**
-
-Delete it. Start over.
-
-## The Rule of Three
-
-First time: just write it.
-
-Second time: wince at duplication. Duplicate anyway.
-
-Third time: **now** refactor.
-
-Why wait? Two instances don't give you enough information. You'll build the wrong abstraction. Three instances reveal the pattern.
-
-**Premature abstraction** is the enemy of good design.
-
-## The Modern Threats
-
-### Enterprise Wrong Abstractions
-
-Enterprise architects see duplication as failure. They rush to abstract before understanding whether similarity is knowledge or incidence.
-
-Result: parameter-laden, conditional-riddled shared code that couples unrelated concerns. "Shared libraries" become bottlenecks where no team can change anything without coordinating with everyone.
-
-Changes to one feature require considering impacts on dozens of others through forced coupling.
-
-### AI Code Cloning
-
-AI tools generate code at speed without considering maintainability. Research shows AI creates **massive code cloning**—duplicating knowledge across repositories with no thought for consolidation.
-
-When bugs appear, engineers track down and patch "the same issue across multiple locations." Studies confirm: code duplication leads to higher defect rates.
-
-AI doesn't factor in long-term costs. It just keeps generating. **AI-generated code violates DRY-ness across every repository it touches.**
-
-Both forces—enterprise wrong abstractions and AI code cloning—violate DRY from opposite directions. One abstracts too early. The other duplicates too freely.
-
-**Both create unmaintainable codebases.**
-
-## Success
-
-| System | Before | After |
-|--------|--------|-------|
-| Web app formatting | Numbers formatted in dozens of places | One change. All numbers updated. |
-| E-commerce filtering | Product filters scattered across search, recommendations, related products | Single function. One update propagates everywhere. |
-| Analytics MRR | Multiple MRR calculations, constant "which is correct?" debates | One authoritative definition. One source of truth. |
-
-Abstract actual knowledge duplication, not incidental similarities. Wait until duplication is painful. Create stable abstractions that don't require constant modification.
-
-## Commands
-
-Before abstracting, ask: "When this knowledge changes, must I update multiple places?" If yes, knowledge duplication—abstract it. If no, incidental duplication—keep it separate.
-
-Syntax duplication representing different business concepts? Don't abstract.
-
-Code changing independently for different reasons? Don't abstract.
-
-**When you find wrong abstractions:** The fastest way forward is back. Inline the code. Delete unused bits. Start fresh. Keeping broken abstractions wastes far more than deleting them.
-
-## When Duplication is Acceptable
-
-Context-specific logic serving different business domains? **Duplicate it.**
-
-Code crossing microservice boundaries? **Duplicate it.** Sharing creates coupling that defeats service boundaries.
-
-Research or experimental code with limited lifespan? **Duplicate it.**
-
-One-time migration scripts? **Duplicate it.** You'll never maintain them.
-
-Write Everything Twice (WET): you can duplicate twice, but never three times. This aligns with Rule of Three.
-
-**Avoid Hasty Abstractions (AHA):** optimize for change first. You don't know the future. Don't be dogmatic about abstractions. Write them when they feel right. Don't fear duplication until then.
-
-## The Stakes
-
-**Programming is fundamentally about managing knowledge**, not writing code.
-
-Software systems crystallize business logic and domain understanding. When that knowledge scatters across multiple locations, it becomes fragile, inconsistent, unmaintainable.
-
-As AI generates code without considering maintainability, DRY principles become **critical** to combat technical debt explosion.
-
-## The Choice
-
-| The Path of Knowledge Duplication | The Path of Single Truth |
-|-----------------------------------|--------------------------|
-| Fix bugs in eight places | Fix bugs once |
-| Hunt for "the other location" | Know where everything lives |
-| Inconsistent behavior across system | Consistent behavior everywhere |
-| "Which version is correct?" | One authoritative source |
-| Maintenance nightmare | Maintainable evolution |
-| Whack-a-Mole forever | Progress that sticks |
-
-**You cannot have both.**
-
-Apply DRY to knowledge duplication. Tolerate incidental duplication. Delete wrong abstractions. Build software that evolves.
-
-## The Declaration
-
-**Apply DRY to knowledge duplication.**
-
-**Tolerate incidental duplication.**
-
-**Delete wrong abstractions.**
-
-**Build software that can actually evolve.**
-
-When the abstraction is wrong, the fastest way forward is back. This is not retreat. This is advance in a better direction.
-
-Knowledge has one home. Find it. Protect it. Everything else is negotiable.
+Every reply that touches a fact either adds a copy or points to the home. Knowledge has one home. Find it, and protect it.
 
 ---
 
-*After Dave Thomas, Andy Hunt, Sandi Metz, Kent C. Dodds, Martin Fowler*
+*After Dave Thomas, Andy Hunt, Sandi Metz, Kent C. Dodds, Don Roberts, and Martin Fowler*

@@ -1,290 +1,68 @@
 ---
 title: "Code Speaks"
-tagline: "comments are lies"
+tagline: "clear enough to need no comment"
 version: "1.0.0"
 theme: "software-engineering"
-description: "Code should be so clear it teaches its domain without comments. Comments are admissions of defeat."
+description: "Write code that teaches its domain, and leave to comments only what code cannot say."
 ---
 
-# CODE SPEAKS
+# Code Speaks
 
-## The Enemy
-
-Every comment in your codebase is an admission of defeat.
-
-A comment says: "I couldn't make this clear enough in code, so here's what I really meant."
-
-Comments lie. They drift from reality. They don't break tests when they become false. They don't throw errors when they contradict the code. They become lies you tell yourself and others.
+## Two voices
 
 ```python
-# The comment says one thing...
 # Calculate 15% discount for premium users
-discount = price * 0.2  # But the code does another
+discount = price * 0.2
 ```
 
-Code cannot lie. Code is truth. Make the code speak truth so clearly that no comment can improve it.
+Two voices speak in this file. The comment promises 15 percent, and the code takes off 20. The machine obeys only the code. No test fails when the comment is wrong.
 
-## The Test
+We oppose the comment that stands in for clear code. Such a comment can drift from the code, and the compiler reports nothing. The next developer has to find out which of the two is true.
 
-A new developer should understand not just *what* your code does, but *why* it exists and *how* it fits into the business domain—all without reading a single comment.
+## What code can say
 
-If you cannot pass this test, you have failed.
+Write code from which a new developer learns the business. Make it show what it does, why it exists, and how it fits the domain.
 
-## The Four Exceptions
+A comment that explains what the code does marks code that has yet to say it. Rewrite the code and delete the comment. Never leave unclear code with an explanation beside it.
 
-There are exactly four situations where comments are acceptable:
+## What only a comment can say
 
-| Type | Purpose | Example |
-|------|---------|---------|
-| **WHY** | Non-obvious business logic | `// California law AB-123 requires 2.5x rate for 7th consecutive day` |
-| **WARNING** | Dangerous operations | `// WARNING: Bypasses all ORM validations and audit logging` |
-| **TODO** | With ticket numbers | `// TODO: Remove after v1 API migration (JIRA-4521)` |
-| **LEGAL** | License headers | When required by compliance |
+A comment may state a reason that the code cannot show, such as a clause of labor law. It may warn of danger, mark a task with its ticket, or satisfy a legal requirement. It may do nothing else.
 
-If your comment doesn't fit these categories, rewrite your code.
+The comment comes last. First we write code that is clear as written. Where that falls short, we restructure it, and then we name a method for it. Only after these do we add a comment, and it says why, never what.
 
-## The Building Blocks
+## Names
 
-### Names That Tell Stories
+Name everything for its intent in the business, never for its implementation. The name `proc(d)` says that something happens to something. The name `calculate_discounted_prices_for_eligible_orders(orders)` says what happens, and to which orders.
 
-Names are your most powerful tool. They should reveal intent, not implementation.
+One experiment gave 72 professional developers code with faults to find. They found faults of meaning 19 percent faster with whole words than with letters or abbreviations.
 
-| Weak | Strong |
-|------|--------|
-| `get_data(id)` | `fetch_positive_balance_transactions_for_user(user_id)` |
-| `check(u, p)` | `is_premium_user_recently_active(user)` |
-| `proc(d)` | `calculate_discounted_prices_for_eligible_orders(orders)` |
+Leave no bare number or string in logic. A named constant teaches the rule it holds: `LOYALTY_PROGRAM_MINIMUM_AGE_DAYS` tells the reader what `90` stands for.
 
-### Functions as Sentences
+## The order of the business
 
-Your code should read like prose:
+Structure code as an expert in the domain would explain the process. A method body then reads as the steps of the business: validate the order, reserve the inventory, take the payment, and schedule the shipment.
 
-```python
-class OrderFulfillmentService:
-    def fulfill_customer_order(self, order):
-        self.validate_order_completeness(order)
-        self.reserve_inventory_items(order)
-        self.calculate_final_pricing(order)
-        self.process_customer_payment(order)
-        self.schedule_shipment(order)
-        self.send_confirmation_email(order)
-```
+Turn a complex condition into a named concept, such as `PremiumSupportEligibility`. Make each step in the construction of an object read as a requirement. Name an algorithm by its business purpose.
 
-This code tells you the entire business process. No comments needed.
+## One thing at a time
 
-### Constants That Explain the Business
+Split any function whose name needs "and", since `validate_and_save_user` holds two functions. Replace every `Utils` and `Helpers` with modules named for what they do.
 
-Never use magic numbers or strings. Every constant should teach domain knowledge.
+The `True` in `send_email(user, "Welcome!", True)` tells the reader nothing. Replace a boolean parameter with two named functions, one of them `send_high_priority_email`.
 
-| Before | After |
-|--------|-------|
-| `if user.account_age_days > 90 and user.purchase_count > 5:` | `LOYALTY_PROGRAM_MINIMUM_AGE_DAYS = 90`<br>`LOYALTY_PROGRAM_MINIMUM_PURCHASES = 5` |
-| `apply_discount(0.1)` | `LOYALTY_PROGRAM_DISCOUNT_RATE = 0.1`<br>`apply_discount(LOYALTY_PROGRAM_DISCOUNT_RATE)` |
+## The new reader
 
-### Structure That Mirrors Mental Models
+What we know well can look obvious to us, whether or not the code says it. Write for a developer who does not yet know the domain. That reader cannot guess what `proc_dt_calc` means.
 
-Your code organization should match how domain experts think:
+You read unfamiliar code too, and you can tell which names let you in. Give the next developer such names.
 
-```python
-class MortgageApplication:
-    def process(self):
-        credit_report = self._pull_credit_report()
+## Review
 
-        if not self._meets_minimum_credit_requirements(credit_report):
-            return self._decline_with_credit_counseling_resources()
+Treat unclear code as a bug, never as a matter of style. Reject code that needs a comment to say what it does. Require names from the domain, not technical jargon. Ask each reviewer whether the code is clear without its comments.
 
-        debt_to_income = self._calculate_debt_to_income_ratio()
+A newcomer can open any file first, so leave every file you touch clear.
 
-        if self._requires_manual_underwriting(debt_to_income):
-            return self._route_to_underwriter()
+## One voice
 
-        return self._generate_automated_loan_offer()
-```
-
-The method structure teaches the business process.
-
-## Patterns for Domain Teaching
-
-### Business Rules as Objects
-
-Transform complex conditionals into named concepts:
-
-```python
-# Before: Buried business logic
-if (customer.lifetime_value > 10000 and customer.years_active > 2
-    and customer.support_tickets < 5 and customer.payment_method == 'AUTO'):
-    offer_premium_support()
-
-# After: Business rules as first-class concepts
-class PremiumSupportEligibility:
-    HIGH_VALUE_THRESHOLD = 10000
-    MINIMUM_YEARS_ACTIVE = 2
-    MAXIMUM_SUPPORT_TICKETS = 5
-
-    def is_satisfied_by(self, customer):
-        return (
-            self._is_high_value_customer(customer) and
-            self._is_long_term_customer(customer) and
-            self._has_minimal_support_burden(customer) and
-            self._has_automated_payment(customer)
-        )
-
-if PremiumSupportEligibility().is_satisfied_by(customer):
-    offer_premium_support()
-```
-
-### Complex Construction as Narrative
-
-Make object construction tell a story:
-
-```python
-invoice = (InvoiceBuilder()
-    .for_customer(customer)
-    .with_billing_period(Period.MONTHLY)
-    .including_subscription_items(customer.active_subscriptions)
-    .applying_promotional_discount(promo_code)
-    .with_tax_jurisdiction(customer.tax_location)
-    .due_within_days(30)
-    .build())
-```
-
-Each method call reads like a requirement.
-
-### Algorithms Named by Business Purpose
-
-```python
-class PremiumPricingStrategy:
-    """20% markup for premium tier customers"""
-    PREMIUM_MARKUP = 1.2
-
-    def calculate(self, base_price):
-        return base_price * self.PREMIUM_MARKUP
-
-class DiscountPricingStrategy:
-    """10% discount for bulk purchasers"""
-    BULK_DISCOUNT = 0.9
-
-    def calculate(self, base_price):
-        return base_price * self.BULK_DISCOUNT
-```
-
-## Code Smells That Destroy Clarity
-
-### The "And" Smell
-
-If you need "and" in your function name, it's doing too much:
-
-| Violates Single Responsibility | Fixed |
-|--------------------------------|-------|
-| `validate_and_save_user(user)` | `validate_user(user)`<br>`persist_user(user)` |
-| `fetch_and_process_data(id)` | `fetch_data(id)`<br>`process_data(data)` |
-
-### The "Utils" Catastrophe
-
-"Utils" and "Helpers" are where self-documentation goes to die:
-
-| Meaningless | Purposeful |
-|-------------|------------|
-| `class Utils:`<br>`  process(data)`<br>`  transform(obj)` | `class CustomerDataValidator:`<br>`  validate_email_format(email)`<br><br>`class PricingCalculator:`<br>`  apply_regional_adjustments(price, region)` |
-
-### The Boolean Trap
-
-Boolean parameters obscure intent:
-
-| Obscure | Clear |
-|---------|-------|
-| `send_email(user, "Welcome!", True)` | `send_high_priority_email(user, "Welcome!")` |
-| `process(data, False)` | `process_without_validation(data)` |
-
-## Your Code as Domain Teacher
-
-Your code should teach newcomers the business domain:
-
-```python
-class UnderwritingDecision:
-    def evaluate_application(self, application):
-        risk_score = self._calculate_actuarial_risk_score(application)
-
-        if self._requires_reinsurance(risk_score):
-            return self._refer_to_reinsurance_partner(application)
-
-        premium = self._calculate_risk_adjusted_premium(risk_score)
-        deductible = self._determine_appropriate_deductible(risk_score)
-
-        return PolicyTerms(
-            premium_monthly=premium,
-            deductible=deductible,
-            coverage_limits=self._standard_coverage_limits()
-        )
-```
-
-A developer reading this learns:
-- Underwriting involves risk scoring
-- High risks might need reinsurance
-- Premiums are risk-adjusted
-- Policies have deductibles, limits, and coverage
-
-The code has become documentation of the domain itself.
-
-## The Hierarchy of Clarity
-
-When making code self-documenting, follow this hierarchy:
-
-| Rank | Approach |
-|------|----------|
-| **1. Best** | Make the code so clear it needs no explanation |
-| **2. Good** | Restructure code to make intent obvious |
-| **3. Acceptable** | Extract complex logic into well-named methods |
-| **4. Last Resort** | Add a WHY comment (never a WHAT comment) |
-| **5. Failure** | Leave unclear code with explanatory comments |
-
-## The Refactoring Checklist
-
-When reviewing code, ask:
-
-1. Could I delete all comments and still understand everything?
-2. Do names reflect business concepts, not technical implementation?
-3. Does the code structure mirror how I'd explain this to a business person?
-4. Are all magic values replaced with named constants that teach the domain?
-5. Would a new developer learn the business by reading this code?
-
-## The Curse of Knowledge
-
-The biggest enemy of self-documenting code is your own expertise. You know too much. You've internalized the domain. What seems obvious to you is cryptic to others.
-
-Write code for your past self from six months ago. That person who didn't know the domain, didn't understand the business rules, and couldn't guess what `proc_dt_calc` meant.
-
-If that person could understand your code without any comments, without any documentation, without any hand-holding—you've achieved self-documenting code.
-
-## Enforcement
-
-Make this stick:
-
-1. Reject PRs that rely on comments to explain WHAT the code does
-2. Require business-domain names, not technical jargon
-3. Ask reviewers: "Could you understand this without the comments?"
-4. Treat unclear code as a bug, not a style issue
-
-## The Choice
-
-You have two paths:
-
-**Path 1: Comments as Crutches**
-- Write unclear code
-- Add comments to explain it
-- Watch comments drift from reality
-- Accumulate lies in your codebase
-- Force every new developer to decipher both code and comments
-- Accept that understanding requires cross-referencing
-
-**Path 2: Code That Speaks**
-- Write code that teaches its own domain
-- Use names that reveal intent
-- Structure code like prose
-- Make every constant a lesson
-- Let new developers learn the business by reading the code
-- Accept no substitutes for clarity
-
-Choose Path 2. Delete your comments. Rewrite your code. Make it speak.
-
-Every line of code you write is teaching someone about your domain. Make it a good teacher.
+An unclear line calls for a decision. A comment adds a second voice, which someone must keep in step with the first. A rewrite gives the line a voice of its own. Rewrite the line, and let the code speak.

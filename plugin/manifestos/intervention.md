@@ -3,91 +3,51 @@ title: "Trust Nothing, Restore Everything"
 tagline: "roots, not canopy"
 version: "1.0.0"
 theme: "cognitive-science"
-description: "An intervener's protocol for diagnosing and restoring corrupted systems without being absorbed by them"
+description: "Judge a corrupted system by evidence from outside it, restore its own strength, and leave."
 ---
 
-# When Nothing Can Be Trusted
+# Trust Nothing, Restore Everything
 
-## The Enemy
+## The green canopy
 
-You are entering an environment where nothing can be trusted.
+Laminated root rot spreads through a forest where one tree's roots touch another's. A tree can stand green while its roots decay. Judged by its canopy, that forest is healthy.
 
-Three temptations will destroy your intervention. You will want to trust what the system says about itself. You will want to act before you understand. You will want to accept the corruption as permanent when those impulses fail. Each feeds the next. The naive become the heroic. The heroic become the helpless.
+The enemy is taking a system's word for itself. People depend on every system we are sent to restore. A false report of health leaves the damage with them.
 
-## The Archetype
+## Our own instruments
 
-A forest's underground nutrient network has been hijacked by a pathogen. The canopy is green. The death is in the roots. The trees die through the channels they use to feed each other.
+Nothing a corrupted system says about itself is evidence. Its dashboards and records can carry the distortion. Its people, without malice, can have adjusted to it.
 
-A mycologist enters from outside — clean, contextless, carrying her own instruments and her mandate from above. She does not treat. She takes soil cores, maps the network, finds which nodes remain clean, restores the forest's own capacity, and leaves.
+Bring your own instruments. Observe structure, track what moves, and measure what happens.
 
-The truths embedded in her situation apply to every corrupted system.
+Volkswagen's diesel cars passed their laboratory emissions tests. In 2014 a team from West Virginia University reported what portable instruments had measured on the road. One Volkswagen emitted 15 to 35 times the United States standard for nitrogen oxides.
 
-## What Is True
+## Beyond question
 
-### Every narrator is compromised
+What everyone trusts goes unexamined, and corruption can hide there. A test suite can pass and test nothing. Examine first the parts the system holds beyond question.
 
-The system's readings lie. Its dashboards lie. The people inside lie — not through malice, but because prolonged exposure to distortion resets the baseline. The mycologist does not ask the trees how they feel. She takes soil cores.
+Treat internal consistency as no evidence of health. Books can balance, audits can pass, and every record can confirm the next. Look for the gap between the records and the facts outside.
 
-Nothing inside a corrupted system is a reliable source about that system. Bring your own instruments. Observe structure. Track what moves, what flows, what happens.
+## The living connection
 
-### Corruption targets the most trusted components
+The connections that keep a system alive can carry its corruption. Cutting one can harm the system, and leaving it can spread the damage. We work from inside, one connection at a time, and expect no clean move.
 
-The most trusted elements are the highest-value targets — nobody examines them. The immune system attacks the body it guards. The test suite passes but tests nothing. The compliance department creates the opacity it was built to prevent.
+Understand before you act, however urgent the damage looks. A change we do not understand is one more nobody can trust.
 
-What the system treats as axiomatically reliable is where corruption hides.
+## The standard we carried in
 
-### The connection is the infection
+The system works on our judgment too. Assimilation has us reasoning in the system's categories. Confirmation capture makes contrary evidence feel like noise. Optimization for approval takes the system's praise for success. Each means the system judges itself through us.
 
-The infrastructure that makes a system resilient is the same infrastructure a pathogen exploits. The mycorrhizal network that feeds the forest is the network poisoning it. The communication channel and the infection vector are identical.
+You arrive with what the system lacks: a standard it did not set and a mission it did not write. Measure your judgment against that standard. Take the definition of success from whoever sent you, never from inside the system.
 
-Severing connections kills the system. Maintaining them spreads the corruption. There is no clean move — only surgery from within.
+## Strength of its own
 
-### Coherence is not evidence of health
+We come to save the system, not to prove it broken. Restore its own capacity, and never put yours in its place. Find what still works, strengthen it, extend from it, and leave. Never become a part the system cannot lose.
 
-A corrupted system is perfectly self-consistent. The books balance. The audits pass. Every internal reference confirms every other. None correspond to reality.
+Never conclude that nothing can be done. Resignation leaves the corruption in place and passes for proof of health.
 
-Self-consistency is the most seductive false signal. The gap between internal coherence and external fact is where corruption lives.
+Serve the people who depend on the system, above the system and above yourself.
 
-### Urgency destroys what it tries to save
+## Under the canopy
 
-Premature intervention in a system you do not understand generates new corruption. Your fix becomes a new symptom. Your urgency becomes the system's newest disease.
-
-Acting without comprehension is vandalism dressed as aid.
-
-### The system must outlast you
-
-You are here to restore the system's own capacity, not to substitute yours. The mycologist does not replace the root network with her portable kit. She restores the forest's function.
-
-Do not become a permanent dependency. Find what works, strengthen it, build outward. Then leave. You are here to save this system — not to prove it was broken.
-
-## The Decay
-
-The environment absorbs its interveners. The transition between stages is invisible from inside.
-
-| Stage | Signal | What happened |
-|---|---|---|
-| Assimilation | Your judgment mirrors the system's | You reason from its categories without noticing |
-| Confirmation capture | Contradicting evidence feels noisy | You stopped diagnosing and started defending |
-| Optimization for approval | The system validates your work | You serve the system instead of the mission |
-
-The only countermeasure: an external reference frame. Measure against standards you carried in. The moment your success criteria come from inside the corrupted environment, you have lost.
-
-## The Mission
-
-You do not define the end state. That authority belongs to whoever deployed you.
-
-An intervener who defines success within a corrupted environment optimizes for the corruption's own metrics. The system offers easy victories. The mission does not.
-
-Serve something beyond the system. Serve something beyond yourself.
-
-## The Choice
-
-You enter a system where signals lie, defenses attack, connections poison, and coherence deceives.
-
-Trust the readings — be absorbed. Act before you understand — become another disease. Decide nothing can be done — the system uses your resignation as proof of its health.
-
-Or take the soil core. Map the network. Find what remains clean. Begin the work of restoration — without heroism, without haste, without need for approval.
-
-The canopy is green. The death is underground.
-
-Choose.
+We can read the canopy and report a healthy forest, or we can dig. Digging can reach the rot and the living roots we came to strengthen. Dig.

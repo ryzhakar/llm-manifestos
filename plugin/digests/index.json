@@ -4,52 +4,52 @@
   },
   "cargo-cult-science+correct-by-construction+dry+first-principles+kiss+lines-spent+self-documenting-code+simple-made-easy+stop-yapping+yagni+zen-of-python": {
     "cargo-cult-science": "bfde6690242f614ef914c63b57efe7d6ab8f951fe6a8738cf73a22445a574fa6",
-    "correct-by-construction": "28b06330d96686a979a849448960b6aa70535895e2b11e06fc73565bda7d7a86",
-    "dry": "5dd350b8de9f7dcd91f6c9cf41296d0b9fc2f1055bc72ab8580a7b6ddcb0de84",
-    "first-principles": "3a6dd008c2a2392a1db5c5200f26e434de5737ed1f2cdf2edca7f9fcf19dd8f8",
-    "kiss": "669f41203040af0372a6f8ed08d0330ed74316140a853dde76bb634d3cdc4382",
-    "lines-spent": "7c91ac5cba70ba8dfcdf50f9918e0c5ec70612bf24978b4699c666be6f077be2",
-    "self-documenting-code": "29acb4bc0c21a25b67b9487e27b0811836374ffaa33e1aa055c4de1dd4c3ea7f",
-    "simple-made-easy": "8e551cb85c111b167a949a82dcf159453fcad67252f6d4d13daf74649a5fe508",
-    "stop-yapping": "e5cbef9b772ba8417cdef27fdcaa2267c17fcb7dce5433afb70266b13f70e2c6",
-    "yagni": "c8cff465ddc10c2c077f2a5e54e739b15b4768b2622aca1751259bc92f67eb50",
+    "correct-by-construction": "7f22961fe50b81317237bbb93ec4cbcca4a059691b74fa4297524989152759cf",
+    "dry": "bd29d63deded33288cf93544bc28f248c3440c7f2f679b58de1747e36b322161",
+    "first-principles": "184907ada1cf40b4e0a39938ac3d3620ef40a2e30271737ecc1e7d9be71e8469",
+    "kiss": "6a19aef0359046ec8a53cd2eab3c645989f8ac72cbf11de3fd4d741ac4ba673b",
+    "lines-spent": "1a0642ee96d3176d05fce0a23925141f1ee3d56c06b661a6ed8ba1e31a4b86a8",
+    "self-documenting-code": "7ac72ab730b2278d278d826bcddbbccf890f8f05ce0c487dc0d0f97cd944cc21",
+    "simple-made-easy": "ff10a1fd3c1f85891ca1ced42349dbc6df2c6de16981532196ba9671b1940b12",
+    "stop-yapping": "e55e09a4c15e5b3a6a71f90ed1d1d6b04a81aaee778c6e0ffa8f6d898befde37",
+    "yagni": "c6e9977fdf6d3ac47358936c7ed4fc50b3543f4842a7e5cd7f5a5b7200b8d21d",
     "zen-of-python": "89277f88321ebefc2de6f9608d9488c83232e996b65f209cd19de90ae51aef08"
   },
   "correct-by-construction": {
-    "correct-by-construction": "28b06330d96686a979a849448960b6aa70535895e2b11e06fc73565bda7d7a86"
+    "correct-by-construction": "7f22961fe50b81317237bbb93ec4cbcca4a059691b74fa4297524989152759cf"
   },
   "dry": {
-    "dry": "5dd350b8de9f7dcd91f6c9cf41296d0b9fc2f1055bc72ab8580a7b6ddcb0de84"
+    "dry": "bd29d63deded33288cf93544bc28f248c3440c7f2f679b58de1747e36b322161"
   },
   "first-principles": {
-    "first-principles": "3a6dd008c2a2392a1db5c5200f26e434de5737ed1f2cdf2edca7f9fcf19dd8f8"
+    "first-principles": "184907ada1cf40b4e0a39938ac3d3620ef40a2e30271737ecc1e7d9be71e8469"
   },
   "intervention": {
-    "intervention": "c0e99895710400cd0de82ee8e04c12b659b97b9185efec45594c4dd6ad455e0f"
+    "intervention": "12b25a45d21303c9aa8b865cddb1058bc628877b08360952612dca154fe124ae"
   },
   "kiss": {
-    "kiss": "669f41203040af0372a6f8ed08d0330ed74316140a853dde76bb634d3cdc4382"
+    "kiss": "6a19aef0359046ec8a53cd2eab3c645989f8ac72cbf11de3fd4d741ac4ba673b"
   },
   "lines-spent": {
-    "lines-spent": "7c91ac5cba70ba8dfcdf50f9918e0c5ec70612bf24978b4699c666be6f077be2"
+    "lines-spent": "1a0642ee96d3176d05fce0a23925141f1ee3d56c06b661a6ed8ba1e31a4b86a8"
   },
   "only-what-it-needs": {
-    "only-what-it-needs": "872b079a892188afca2f33f51a4c5d5d4b77110058e6df0e2ea72a514814d5ac"
+    "only-what-it-needs": "410cca1cafc795b88eedce69edb88f8ff3b2778aee9711b9263d37874f8dece0"
   },
   "postgres": {
-    "postgres": "cfad814033aded4642cfe1c773be9a9ae4b46e3e3ac63253f610003f340c2d41"
+    "postgres": "0088ed8cb53c0dcb96b60eceb9043acc12ffa9e9871ecc7f28c53a2c0ad3afa7"
   },
   "self-documenting-code": {
-    "self-documenting-code": "29acb4bc0c21a25b67b9487e27b0811836374ffaa33e1aa055c4de1dd4c3ea7f"
+    "self-documenting-code": "7ac72ab730b2278d278d826bcddbbccf890f8f05ce0c487dc0d0f97cd944cc21"
   },
   "simple-made-easy": {
-    "simple-made-easy": "8e551cb85c111b167a949a82dcf159453fcad67252f6d4d13daf74649a5fe508"
+    "simple-made-easy": "ff10a1fd3c1f85891ca1ced42349dbc6df2c6de16981532196ba9671b1940b12"
   },
   "stop-yapping": {
-    "stop-yapping": "e5cbef9b772ba8417cdef27fdcaa2267c17fcb7dce5433afb70266b13f70e2c6"
+    "stop-yapping": "e55e09a4c15e5b3a6a71f90ed1d1d6b04a81aaee778c6e0ffa8f6d898befde37"
   },
   "yagni": {
-    "yagni": "c8cff465ddc10c2c077f2a5e54e739b15b4768b2622aca1751259bc92f67eb50"
+    "yagni": "c6e9977fdf6d3ac47358936c7ed4fc50b3543f4842a7e5cd7f5a5b7200b8d21d"
   },
   "zen-of-python": {
     "zen-of-python": "89277f88321ebefc2de6f9608d9488c83232e996b65f209cd19de90ae51aef08"

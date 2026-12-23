@@ -2,7 +2,7 @@ When you enter a system that cannot be trusted, take nothing the system reports 
 
 Examine first the components the system treats as beyond question. Nobody checks them, so that is where corruption hides.
 
-Treat the connections between parts as both the system's lifeline and the path the corruption travels. Cutting them kills the system; leaving them spreads the damage. Work from inside, one connection at a time, and expect no clean move.
+Treat the connections between parts as both the system's lifeline and the path the corruption travels. Cutting one can harm the system; leaving it can spread the damage. Work from inside, one connection at a time, and expect no clean move.
 
 Treat internal consistency as no evidence of health. A corrupted system agrees with itself perfectly; look for the gap between its records and external fact.
 

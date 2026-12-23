@@ -1,205 +1,84 @@
 ---
 title: "The Simplicity Manifesto"
-tagline: "the confusion is killing you"
+tagline: "easy is near, simple is untangled"
 version: "2.0.0"
 theme: "cognitive-science"
-description: "Distinguishes simple (untangled) from easy (familiar). A thinking framework — the conflation is a cognitive error before it is a software defect."
+description: "Simple means untangled and easy means familiar. This manifesto sets out how to think and build by the difference."
 ---
 
 # The Simplicity Manifesto
 
-*After Rich Hickey*
+*After Rich Hickey and Edsger Dijkstra*
 
----
+## Two words
 
-## The Problem
+Rich Hickey once said that he could not read German and that this did not make German unreadable. German was only far from him.
 
-We have a culture of complexity. We build systems we cannot understand, then blame our tools when they fail us. We confuse *easy* with *simple*, and this confusion is killing our software.
+Easy means near: familiar, close at hand, within our present skill. The word is relative, for what lies near you may lie far from me. Simple means one fold, from the Latin *simplex*. The word is objective, for a tangle does not depend on who looks.
 
-Simplicity is a prerequisite for reliability. You cannot make reliable what you cannot understand. You cannot change what you cannot reason about. Every entanglement you introduce is a burden you will carry forever.
+The enemy is the habit of taking the familiar for the simple. The two words name two things. Use each for its own.
 
-This is not about taste. This is about whether your software works.
+## The knot in the familiar
 
----
+Hickey took up an old word, *complect*, for tying together what could hang apart. Familiar constructs complect unannounced. An object ties state, identity, and value together. Inheritance ties two types together. A variable ties a value to a moment in time. Each lies near at hand, and each is a knot.
 
-## The Distinction
+We pay for a knot as long as the system lives. Whoever moves one thread must first understand every thread tied to it. Dijkstra called simplicity a prerequisite for reliability.
 
-**Simple** and **easy** are not the same thing. Learn the difference. Use the words precisely.
+Tests and types catch some failures, and they leave the knot in place. In a typed and tested program, every bug found in the field passed the type checker and the tests. Finding that bug takes thought. You cannot safely change what you cannot reason about.
 
-**Simple** comes from *sim-plex*: one fold, one braid. Simple means *not interleaved*. It is objective. You can look at a thing and see whether it is tangled with other things.
+## Construct and artifact
 
-**Easy** comes from the root of *adjacent*: to lie near. Easy means *close to hand*, *familiar*, *within our capabilities*. It is relative. What is easy for you may be hard for me. What is familiar is not necessarily simple.
+The construct is the code as we type it. The artifact is the program that runs, serves its users, and passes to the next maintainer. Judge a tool by its artifact, never by the pleasure of typing. A library that installs in five seconds stays in the artifact for years.
 
-We are infatuated with easy. We want tools we can install in five seconds. We want syntax that looks like what we already know. We mistake familiarity for quality.
+## From tangled to untangled
 
-This infatuation is destroying us.
+Choose the right column before the first line is written.
 
----
-
-## The Trap
-
-Some things that are easy are also complex. This is the trap.
-
-Object-oriented programming is easy. It is familiar. It is everywhere. It is also complex — it complects state, identity, and value into an inseparable knot.
-
-Inheritance is easy to describe. It is also definitionally complex — it says "these two types are braided together."
-
-Variables are easy. They are in every language. They complect value and time in ways you cannot undo.
-
-Easy and complex can coexist. When they do, easy wins in the short term and complex wins forever after.
-
----
-
-## The Cost
-
-You will pay for complexity. Not today. Not this sprint. But you will pay.
-
-Every intertwining limits your ability to reason. Every complection adds combinatorial burden. Every hidden dependency is a trap waiting for the next maintainer.
-
-The tests will not save you. Every bug found in the field passed the type checker. Every bug found in the field passed all the tests. When the guardrails fail — and they will fail — you will need to *think*. And you cannot think about what is tangled beyond comprehension.
-
-Guardrails do not guide you anywhere. They just keep you from falling off cliffs you should not be near.
-
----
-
-## The Terms
-
-Learn this vocabulary. Use it.
-
-**Complect**: to interleave, to braid together, to entangle. This is what you do to your software when you make it worse. It is an old word. Start using it again.
-
-**Compose**: to place together. This is what you should do instead. Composition requires that the things being composed are simple — otherwise you are just complecting at a higher level.
-
-**Incidental complexity**: complexity that was not in the problem. You introduced it. You chose the tool. You made the decision. *Incidental* is Latin for *your fault*.
-
-**Inherent complexity**: complexity that is actually in the problem. This is not your fault. But it is also rarer than you think.
-
-**Construct**: the code you write, the syntax you type, the experience of authoring.
-
-**Artifact**: the running program, the thing the user experiences, the system you must maintain for years.
-
-We optimize for constructs. We should optimize for artifacts. The user does not care how pleasant your typing experience was.
-
----
-
-## The Toolkit
-
-Complexity has simpler replacements. Choose them.
-
-| Complex | Simple |
-|---------|--------|
-| State, Objects | Values |
-| Methods | Functions, Namespaces |
-| Variables | Managed References |
-| Inheritance, Switch, Pattern Matching | Polymorphism à la carte |
+| Tangled | Simpler |
+|---|---|
+| State, objects | Values |
+| Methods | Functions, namespaces |
+| Variables | Managed references |
+| Inheritance, switch statements, pattern matching | Polymorphism through interfaces |
 | Syntax | Data |
-| Imperative Loops, Fold | Set Functions |
-| Actors | Queues |
-| ORM | Declarative Data Manipulation |
-| Conditionals scattered through code | Rules, gathered |
-| Inconsistency | Transactions, Values |
+| Imperative loops, folds | Set functions |
+| Direct calls, actors | Queues |
+| Object-relational mapping | Declarative data manipulation |
+| Conditionals scattered through the code | Rules gathered in one place |
+| Inconsistency | Transactions, values |
 
-This is not a ranking of bad to good. It is a map from tangled to untangled. The right column is not pure — it is *simpler*. That is enough.
+The right column is simpler, though never pure, and that is enough. Much of it is already in your hands. Most languages offer constants, stateless functions, maps, and sets.
 
----
+## Values and information
 
-## The Principles
+State complects value and time. A stateful thing cannot give you its value apart from the moment you ask. We give state a functional interface: the same input always returns the same output. Where asking twice can bring two answers, the knot has slipped through the interface. A program that does one thing at a time is no exception.
 
-### On State
+Information is simple until we wrap it. Represent it as data, in maps, sets, and sequences, never as a class for every kind of record. One function that sorts maps sorts customers, orders, and invoices alike. A method on the customer class serves customers alone.
 
-State complects value and time. When you have state, you cannot get a value independent of when you ask. When you have state, you cannot reproduce what happened at the client. When you have state, you have poison — it leaks through every abstraction you wrap around it.
+## Six questions
 
-The only cure is a functional interface: same input, same output. If the wrapper is still stateful — if you can ask the same question twice and get different answers — the complexity has escaped.
+Six questions run through every design, and each deserves its own thread.
 
-This has nothing to do with concurrency. Single-threaded programs full of variables are just as incomprehensible.
+- **What** names the operations. Keep it small, build it from values, and never let it dictate the how.
+- **Who** names the parts. Build each part from smaller parts that are injected from outside.
+- **How** names the implementations. Keep each one an island, joined to the others only by polymorphism.
+- **When** and **where** come apart at a queue. A direct call ties the caller to the callee's time and place.
+- **Why** names the policy. Gather its rules in one visible, declarative place.
 
-### On Information
+## What one part knows
 
-Information is simple. The only thing you can do to information is ruin it.
+Modular code can be tangled from end to end. Two classes in two files are tied together when one relies on the order in which the other runs. Partitioning does not imply simplicity. Simplicity enables partitioning.
 
-Objects were made to encapsulate I/O devices — screens you cannot touch, mice you cannot reach. They were never meant for information. Applying them to data is a category error.
+Look past the files for what one part secretly knows about another. One question opens any code you can read: what is interleaved here that could be independent? Look for the threads, even in a tool that feels familiar.
 
-When you wrap data in objects, you destroy your ability to build generic operations. You tie your logic to representation. You create thousands of variations where a handful of structures would suffice.
+## More threads
 
-Data has few essential forms: maps, sets, sequences. That is nearly all. Represent data as data. Use maps. Use sets. Stop writing classes for every new piece of information.
+Simplicity often leaves more parts. We accept them when each hangs free. Compose parts by setting them side by side, never by tying them together. Four straight threads are simpler than two knotted ones, for each of the four can be moved alone.
 
-### On Abstraction
+Simplicity also asks for time at the start. Think before you type. The slow start ends, and a tangled system stays slow while its knots remain.
 
-To abstract is to draw away — specifically, to draw away from the physical nature of something. Abstraction is not hiding. Hiding changes nothing about complexity. Abstraction means engaging only with what matters.
+## Near, or untangled
 
-Design by asking: who, what, when, where, why, how. Then *keep them separate*.
+Every design decision can be made in two ways. We can reach for what is near and leave its knots to the next maintainer. We can also look at the thing itself, see what is tied to what, and choose what hangs free.
 
-**What**: the operations, the specifications. Make them small — far smaller than you think. Use only values and other abstractions in their definitions. Never let "what" dictate "how."
-
-**Who**: the entities, the data. Build from subcomponents. Inject dependencies. You should have more subcomponents than you do.
-
-**How**: the implementation. Connect via polymorphism. Keep implementations as islands. The more declarative, the better.
-
-**When and Where**: decouple ruthlessly. If A calls B directly, you have complected when and where. Put a queue between them. Queues solve this problem. Use queues extensively.
-
-**Why**: the policy, the rules. Gather them. Do not scatter conditionals throughout your code. Find a declarative system. Make the rules visible.
-
-### On Modularity
-
-Modularity is necessary but not sufficient.
-
-You can write modular software that is completely complected. Separate classes that assume everything about each other. Clean APIs that secretly depend on timing. Layers that look independent but share hidden state.
-
-Partitioning does not imply simplicity. Simplicity enables partitioning. The components must be simple *first* — only then does separation help.
-
-Do not be fooled by code organization. Look for the hidden dependencies. Look for what one part must know about another. That is where the complexity lives.
-
----
-
-## The Practice
-
-### Choose Simpler Constructs
-
-Start here. Before you write anything, choose tools that produce simpler artifacts.
-
-- **Values**: Use `final`, `val`, `const`. Find persistent collections for your language.
-- **Functions**: Stateless methods. Most languages have them.
-- **Data**: Maps, sets, sequences. Not classes for every noun.
-- **Queues**: For decoupling when and where.
-- **Declarative data manipulation**: SQL, LINQ, Datalog.
-- **Polymorphism à la carte**: Protocols, type classes — if your language has them. If not, find approximations.
-
-### Simplify Before You Start
-
-You cannot go as fast as possible from the beginning if you care about simplicity. There is ramp-up. Accept it.
-
-The alternative is to start fast and slow down forever. Complexity accumulates. Each sprint accomplishes less. Eventually you are rewriting what you already wrote. The net forward motion approaches zero.
-
-Spend time up front. Think before you type. The investment pays compound interest.
-
-### Develop Entanglement Radar
-
-Train yourself to see complecting. Look at software and ask: what is interleaved here that could be independent? What does this component know about that component that it should not need to know?
-
-This is where the leverage is. Not in names, not in formatting, not in syntactic preferences. In the interconnections that did not need to exist.
-
-### Accept More Parts
-
-When you simplify, you often end up with more things. This is correct.
-
-Simplicity is not about counting. Four straight lines are simpler than two knotted ones. More pieces, hanging cleanly, are simpler than fewer pieces tangled together.
-
-The pieces that are separate can be changed independently. That is the payoff.
-
-> Simplicity is the ultimate sophistication.
-_- Leonardo da Vinci_
----
-
-## The Choice
-
-Simplicity is a choice. It requires vigilance. It requires discipline. It requires refusing the easy path when the easy path is complex.
-
-Your sensibilities are wrong. You have been trained to equate simple with easy. They are different things.
-
-The guardrails will not save you. Tests, types, refactoring tools — these are safety nets, not solutions. They do not touch the core problem.
-
-You can build the same systems you build now with dramatically simpler tools. You do not need the complexity. You never did.
-
-The complexity is your fault. The simplicity can be too.
-
-Choose.
+Look, and let the threads hang straight.

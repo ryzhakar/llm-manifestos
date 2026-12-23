@@ -43,30 +43,30 @@ This manifesto tells a writer how to state a demand, a belief, and the stakes, w
 ---
 
 ### [Stop Yapping](plugin/manifestos/stop-yapping.md) `1.0.0`
-*"answer. shut up."*
+*"answer, then stop"*
 
-Performative helpfulness degrades accuracy. Every word past the answer is failure.
+Performative helpfulness buries the answer. Give the answer and nothing else.
 
 ---
 
 ### [The First Principles](plugin/manifestos/first-principles.md) `1.0.1`
 *"atoms, not analogies"*
 
-Stop copying. Stop iterating. Deconstruct reality to its axioms and build the future from scratch.
+Reason from what is true, never from resemblance.
 
 ---
 
 ### [The Simplicity Manifesto](plugin/manifestos/simple-made-easy.md) `2.0.0`
-*"the confusion is killing you"*
+*"easy is near, simple is untangled"*
 
-Distinguishes simple (untangled) from easy (familiar). A thinking framework — the conflation is a cognitive error before it is a software defect.
+Simple means untangled and easy means familiar. This manifesto sets out how to think and build by the difference.
 
 ---
 
 ### [Trust Nothing, Restore Everything](plugin/manifestos/intervention.md) `1.0.0`
 *"roots, not canopy"*
 
-An intervener's protocol for diagnosing and restoring corrupted systems without being absorbed by them
+Judge a corrupted system by evidence from outside it, restore its own strength, and leave.
 
 ## 🔧 Software Engineering Principles
 Core principles for building maintainable, understandable software
@@ -75,28 +75,28 @@ Core principles for building maintainable, understandable software
 ### [Build For Today](plugin/manifestos/yagni.md) `1.0.0`
 *"build for today"*
 
-Stop building for imagined futures. Presumptive development creates cascading costs that compound into bankruptcy.
+Build what is needed now, and build nothing for a need that is only predicted.
 
 ---
 
 ### [Code Speaks](plugin/manifestos/self-documenting-code.md) `1.0.0`
-*"comments are lies"*
+*"clear enough to need no comment"*
 
-Code should be so clear it teaches its domain without comments. Comments are admissions of defeat.
+Write code that teaches its domain, and leave to comments only what code cannot say.
 
 ---
 
 ### [Correct By Construction](plugin/manifestos/correct-by-construction.md) `1.0.0`
 *"invalid states cannot compile"*
 
-Make invalid states unrepresentable. Every compiler error is a bug you didn't ship.
+Make invalid states unrepresentable, and let the compiler refuse the program that is wrong.
 
 ---
 
 ### [Decomplect](plugin/manifestos/kiss.md) `2.0.0`
-*"incidental is Latin for your fault"*
+*"start simple, grow what works"*
 
-Complexity from braiding is killing software. Concrete commands for unbraiding codebases, questioning layers, and resisting AI slop.
+Added complexity is the enemy: start with a simple system that works, and add only what a real need demands.
 
 ---
 
@@ -122,9 +122,9 @@ Whatever crosses a boundary is coupling: take in only the inputs you use, and hi
 ---
 
 ### [Respect the Engine](plugin/manifestos/postgres.md) `1.0.0`
-*"you use 5% of what you bought."*
+*"say what, and let the engine decide how"*
 
-Postgres is a precision instrument. You use it as a filing cabinet. The schema is the architecture. The application is the view layer. Everything else you believe is wrong.
+The database is the system, and the application is the view layer. Design the schema first, make every rule a constraint, ask for whole sets, and know what each feature costs.
 
 ---
 
