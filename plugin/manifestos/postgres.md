@@ -68,13 +68,13 @@ An index speeds a read, and every write that touches it pays. Judge each one by 
 
 Never hold a connection across a network or file call. When vacuum falls far enough behind, transaction IDs run short, and Postgres refuses new writes to protect the data.
 
-The engine reports its dead rows and its waits, and `pg_stat_statements` finds its slowest queries. Keep those instruments on, and read them in good health as well as in trouble.
+The engine can report its slowest queries, its dead rows, and its waits. Keep those instruments on, and read them in good health as well as in trouble.
 
 ## A migration is surgery
 
 No rollback of code restores the rows that a migration destroyed. Treat every migration as irreversible, and know the lock each change takes before it runs.
 
-Make a schema change whole or not at all, inside a transaction. An index on a live table is an exception. Build it concurrently, and drop whatever a failed build leaves. Add checks and foreign keys as `NOT VALID`, and validate old rows separately.
+Make a schema change whole or not at all. The people who use a table never wait for us to change it. Where the engine offers a slower way that keeps the table open, we take the slower way.
 
 ## Use what ships
 
@@ -82,7 +82,7 @@ Every system we add needs backups, monitoring, upgrades, and someone on call who
 
 Know the limit of each tool as well as its name. A notification that nobody is listening for is lost.
 
-Postgres already keeps a cache of its own. Start that cache near a quarter of a dedicated server's memory, and measure. Know where the time goes before you put a second cache on top.
+Postgres already keeps a cache of its own. Know where the time goes before you put a second cache on top.
 
 ## Two sentences
 
