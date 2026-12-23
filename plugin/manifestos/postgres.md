@@ -1,95 +1,55 @@
 ---
 title: "Respect the Engine"
-tagline: "say what, and let the engine decide how"
+tagline: "Ask the whole question; then listen."
 version: "1.0.0"
 theme: "software-engineering"
-description: "The database is the system, and the application is the view layer. Design the schema first, make every rule a constraint, ask for whole sets, and know what each feature costs."
+description: "This manifesto asks the writer of an application to treat Postgres as the system: to ask it whole questions, hand it the rules, read its plans, and count each cost."
 ---
 
 # Respect the Engine
 
-"I write an application that uses a database."
+*After E. F. Codd, Patricia Selinger, and Markus Winand*
 
-That sentence treats the database as a filing cabinet. A filing cabinet takes any paper, checks none, and hands back one folder at a time. In a database built that way, a generator draws the tables. The application holds the rules, and a loop fetches the rows. The on-call engineer pays for that design at night, and the engineers who inherit the data work around it.
+I ask Postgres whole questions, and I read its answer before I judge it. I ask the same two habits of you.
 
-We stand against the filing cabinet. The database is the system. The application is a view layer that we can replace.
+Postgres keeps a bargain that two papers struck: we say what, and it decides how. In 1970 E. F. Codd proposed that most application programs name the data they want and ignore how those data are stored. In 1979 Patricia Selinger and four colleagues at IBM described an optimizer that chooses the path of lowest estimated cost. Because I love that bargain, I will not see the engine used as a drawer, a place to put rows and fetch them back.
 
-## The bargain
+## It outlasts the code
 
-In 1970 E. F. Codd proposed that programs name the data they want and stay ignorant of how the machine stores them. In 1979 Patricia Selinger and four colleagues at IBM described an optimizer that picks the path of lowest cost. Postgres keeps the same bargain: we say what, and the engine decides how.
+The database is the system, and the application is a replaceable layer over it. A team that rewrites its application often keeps its tables and inherits their shape. I design the schema first, before the API, the models, and the code, and I name every column for what it means. Consumers query stable views as their contract while we change the storage beneath. A generator can mistake a rename for a drop, and I read every migration it writes before the engine does.
 
-Our half is a true shape, firm rules, whole questions, and known costs. You already keep part of it. Every `WHERE` clause you write names the rows you want and leaves the search to the engine.
+## It can say no
 
-## The schema is the architecture
+A drawer accepts anything, and that is the trouble with drawers. A hotel must never sell one room twice for one night; a drawer takes both bookings. Given the rule, Postgres can refuse the second at the write; a nightly job finds the double booking too late, after two guests hold confirmations for one bed.
 
-Data outlive code. A team that rewrites its application usually keeps its tables, and the new code must live with their shape. Design the schema first, before the API, the models, and the application code. The schema is the real work, never a chore on the way there.
+Every rule about the data goes into the database as a constraint, which is law because ordinary writers cannot step around it; validation in the application survives for the friendly message. The types carry rules too: a domain for a constrained scalar, an enumeration for a fixed set, and a range type under an exclusion constraint for intervals that must not overlap. JSONB holds data whose shape truly varies and nothing I was too hurried to model.
 
-A generator can write a migration, but it cannot know what the data mean. Review every generated migration before it ships. Name every column for what it means; a column called `flag` tells its next reader nothing.
+## It answers whole questions
 
-Give consumers a stable view as their contract, and stay free to change the tables beneath.
+I describe the whole answer in one statement and leave the building to the engine. I never send a query per turn of a loop, because each usually pays its own round trip: that is ordering dinner one pea at a time. I select only the columns and rows I need, and I run the logic where the data live: rankings and running totals go to window functions, a subquery per row to a lateral join, and a conditional sum to a filtered aggregate.
 
-## Constraints are law
+I page by key and never by offset. Postgres computes every row an offset skips: to show page five hundred at twenty rows a page, it computes 9,980 and throws them away. The last key seen tells it where to resume.
 
-The application checks only its own writes. Scripts, migrations, and next year's service write past it. A check in the application is a request. A constraint in the database is law, because ordinary writers cannot step around it.
+## It shows its work
 
-Put every rule about the data in the database. Domains and enumerated types state what a value may be: a positive number, known status, or date range. An exclusion constraint refuses a double booking at the write. A nightly job can only report it. Reserve JSONB for data whose shape genuinely varies.
+Here is a test that takes two numbers: ask the engine for the plan it ran, and set the rows it expected beside the rows it found. Where the numbers agree, the planner was informed and deserves a hearing even when it ignores my index, since reading a whole table in order usually beats jumping to most of its rows. Where they differ widely, the planner was misinformed, and I owe it fresh statistics, not blame.
 
-The application validates for one purpose: a friendly message.
+Two limits are as plain: the engine runs the statement to report that plan, writes included, and the planner, which estimates costs from statistics, can be wrong when its estimates are. Still, I read the plan before I add an index; each index I judge by its selectivity, its cost to writes, and its use to the planner.
 
-## Think in sets
+## It keeps accounts
 
-A page of 400 orders is one question, never 401. Describe the whole answer, joined, filtered, ranked, and totaled, and let the engine build it in one statement. Never send a query for each turn of a loop, because each usually pays for its own round trip.
+I count what each request costs before I send it. An update leaves a dead row version for the engine to clear, and an index costs writes; I keep a column that changes often out of every index. A connection holds a server process, busy or idle; I release mine the instant I finish and never hold one across a network or file call. I batch my writes. An open transaction can keep the engine from clearing dead rows database-wide, and I keep mine short: database work inside, everything else outside. A large report competes with users for disk and memory; I run it on a replica, or on a materialized view refreshed while users are few.
 
-Ask for the columns and rows you need and for no others. The surplus competes with every other query for memory and disk.
+## It already knows how
 
-Run the logic where the data live. The engine can rank a million rows and keep their running total without sending them across the network.
+Before I add another system, I ask what Postgres already provides, because every system we add brings monitoring, upgrades, and operating work of its own. Postgres ships full-text search, trigram matching, notifications, materialized views, document storage, and advisory locks; a work queue is ours to build on its row locks, and scheduling comes from an extension. Since Postgres keeps its own cache, I measure before I add a second.
 
-Page by key, never by offset. Postgres must compute every row that an offset skips.
+## It is awake during surgery
 
-## Feed the planner
+A migration is irreversible surgery on a system serving users: no rollback of code restores destroyed rows. I run every schema change inside a transaction except an index build, which I run concurrently, dropping what a failed build leaves. Before I run a change, I learn the lock it takes. Checks and foreign keys bind new rows first, and I validate the old rows separately.
 
-The planner estimates the cost of each path from statistics about the data. The planner can ignore an index and be right. Reading a whole table in order usually beats jumping to most of its rows.
+## It will answer you too
 
-Meet a slow query by asking what the planner lacked. `EXPLAIN ANALYZE` shows the rows the planner expected beside the rows the engine found. Read the actual plan before you add an index. Keep the statistics as fresh as the data, above all after a large load.
+You can hold this standard. Having written the application, you know what it will ask before the engine hears a word, and the engine reports what it did, down to its dead rows and its waits. The method is yours; the stance is fixed, for the team that inherits these tables and for the guest who should find one bed behind one booking. Begin with the plan of a statement you know well, and read the two numbers.
 
-An index speeds a read, and every write that touches it pays. Judge each one by its selectivity, its cost on every write, and its use to the planner. Index only the rows and expressions that queries ask for.
-
-## Nothing is free
-
-"Postgres can do it" opens the question of cost. Know what a feature charges before you use it.
-
-| What we take | What it charges | What we owe |
-|---|---|---|
-| An update | It leaves a dead row for vacuum to clear. | Keep columns that change often out of indexes, and keep vacuum ahead of the writes. |
-| A connection | It holds a server process, busy or idle. | Release it the instant you finish, and size the pool for database work alone. |
-| An open transaction | It can stop vacuum from reclaiming dead rows across the whole database. | Keep database work inside and everything else outside, and commit fast. |
-| A commit | By default, it waits for the log to reach the disk. | Batch the writes. |
-| A large report | It competes with users for disk and memory. | Run it on a replica, or on a materialized view refreshed while users are few. |
-
-Never hold a connection across a network or file call. When vacuum falls far enough behind, transaction IDs run short, and Postgres refuses new writes to protect the data.
-
-The engine can report its slowest queries, its dead rows, and its waits. Keep those instruments on, and read them in good health as well as in trouble.
-
-## A migration is surgery
-
-No rollback of code restores the rows that a migration destroyed. Treat every migration as irreversible, and know the lock each change takes before it runs.
-
-Make a schema change whole or not at all. The people who use a table never wait for us to change it. Where the engine offers a slower way that keeps the table open, we take the slower way.
-
-## Use what ships
-
-Every system we add needs backups, monitoring, upgrades, and someone on call who knows it. Check what Postgres provides before you add one. Stock Postgres brings full-text search, trigram matching, work queues, notifications, materialized views, document storage, and advisory locks. An extension adds scheduling.
-
-Know the limit of each tool as well as its name. A notification that nobody is listening for is lost.
-
-Postgres already keeps a cache of its own. Know where the time goes before you put a second cache on top.
-
-## Two sentences
-
-"I write an application that uses a database" leaves the shape to a generator and the bill to others.
-
-"The database is the system" gives the shape our first thought and the rules the force of law. It asks the engine whole questions and counts what each answer costs.
-
-Build by the second sentence, and keep your half of the bargain.
-
-*After E. F. Codd and Patricia Selinger, with facts from the PostgreSQL documentation*
+A drawer hands back what you put in. The engine hands back what you ask for. Ask for the whole thing, and read what comes back.

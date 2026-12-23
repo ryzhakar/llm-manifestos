@@ -1,57 +1,53 @@
 ---
 title: "Knowledge Has One Home"
-tagline: "knowledge has one home"
+tagline: "code may repeat once; a fact never may"
 version: "1.0.0"
 theme: "software-engineering"
-description: "Knowledge duplication (not code duplication) is the enemy. Every piece of knowledge must have one authoritative representation."
+description: "This manifesto gives each piece of knowledge one authoritative home and leaves look-alike code alone."
 ---
 
 # Knowledge Has One Home
 
-## Fifty euros
+Hang two clocks in one room and set them a minute apart. The room has lost the time and gained an argument that nobody can settle. I cannot bear that room. In software I find it wherever someone has written one fact down twice.
 
-A shop delivers free above fifty euros. The checkout holds that rule. Copies of it sit in the order email, the help page, and a database check. The shop raises the limit to sixty. Three of the four places change. The help page now promises what the checkout refuses. A customer pays for delivery that the shop called free.
+Every fact gets one home, and I hold myself to that rule before I ask it of you. By a fact I mean one thing the system knows: a business rule, a validation, or a transformation. Dave Thomas and Andy Hunt named the rule DRY in 1999, and their sentence still carries it whole: "Every piece of knowledge must have a single, unambiguous, authoritative representation within a system." For every fact I put into a system, I can point to the one place where it lives; where I cannot point, I have not finished.
 
-The enemy is knowledge duplication: one fact kept in several places, each with an equal claim to be right. Copies drift apart in silence. Once two of them disagree, nobody can tell from the system which one is true.
+## The fifty-euro promise
 
-## One home
+A shop promises free shipping on orders above fifty euros. The threshold sits in the cart code, in the front-page banner, and in the help page. The shop raises the threshold to sixty, and someone changes the cart. The banner still says fifty. A customer with a fifty-five-euro basket gets a promise from the banner and a charge from the cart.
 
-Every piece of knowledge must have a single, unambiguous, authoritative representation within the system. Andy Hunt and Dave Thomas gave this principle its name, DRY, in 1999.
+Nobody in that story is careless. The fact has three homes, and three homes ask whoever changes it to remember all three on the same day. Once the cart, the banner, and the help page read from one home, the next change takes one edit.
 
-The system is wider than its code. It takes in the database, the tests, the documents, the build configuration, and the API contracts. Put every business rule, every validation, and every transformation in exactly one of these places. Everything else that needs the fact refers to its home.
+The home may be code, a database, a test, a document, a build configuration, or an API contract. I care only that it is exactly one place, that its word is final, and that everything else reads from it.
 
-## The other fifty
+## The look
 
-The same shop shows fifty products on a page. The digits match, and the knowledge differs. One fifty answers to the cost of delivery. The other answers to the length of a page. If both read one shared constant, raising the delivery limit would lengthen every product page.
+One look tests any fact: change it in your head and count the places your hands must go. One place means the fact has a home; two places mean it has an argument.
 
-| | Knowledge duplication | Incidental duplication |
-|---|---|---|
-| What repeats | One fact | One piece of text |
-| What a change does | Reaches every copy | Reaches one copy |
-| What we do | Give it one home | Leave the copies apart |
+## Twins
 
-Judge duplication by what changes together, never by what looks alike. A duplicate finder compares code and sees only the match. You can ask why each copy would change, and the reason tells the two kinds apart.
+The same look spares code that merely resembles other code. I defend such code as gladly as I chase the second clock. A username may hold at most thirty characters, and a parcel may weigh at most thirty kilograms. The two checks read alike. Since the product team changes the first and the courier changes the second, they are two facts. Twins share a face, and nobody issues them one passport.
 
-## The third instance
+Judge a copy by what it knows, never by how it reads. A duplicate finder compares code, and it sees only the match. Telling twins from a second clock is your work: ask of each copy for what reason it would change. If you cannot say, find out before you touch the copy. Where each copy changes for its own reason, leave the copies apart.
 
-We write a piece of code once. The second time, we write it again, unless both copies would state one fact. The third time, we abstract, for three instances show a pattern that two can only suggest. We optimize for change, since nobody yet knows what the next use will ask. A second instance is the price of a sound abstraction. A third is one too many.
+## Once, twice, and then
+
+An old quarrel sets never copying against never abstracting, and I settle it this way: a piece of code may repeat once, and a fact never may. Write a thing once. The second time you need it, copy it; the copy is correct work. The third instance shows the pattern, and only then do you abstract it.
+
+I offer no measurement for three. It is a rule of thumb, and my reason is plain: any two points make a line, and only a third can object. Kent C. Dodds names the aim beneath the count: optimize for change, since nobody knows the next use.
 
 ## The way back
 
-The wrong abstraction costs more than duplication. Shared code that gains a parameter for one caller and a branch for the next is the wrong abstraction. Several functions now live under one name, and a change for one caller puts the rest at risk. A sound abstraction takes a new use without alteration.
+A wrong abstraction costs more than duplication. Sandi Metz said so, and I take her side. Shared code that grows a parameter and a conditional branch for each new case is a wrong abstraction, however right it was when someone wrote it. Inline it back into every caller, delete what each caller never uses, and start again from the copies. What the abstraction cost is no reason to keep it: the hours are spent either way, and only the abstraction goes on charging. In Metz's words, the fastest way forward is back.
 
-When the abstraction is wrong, the fastest way forward is back. Inline the code into its callers, delete what each does not use, and start again. What the abstraction has already cost is spent, and it is no reason to keep it.
+## Four places to copy freely
 
-## Where copies belong
+Copy freely across a service boundary, between separate business domains, in a short-lived experiment, and in a script that runs once. Shared code can force two services to change together, against the purpose of their boundary; their contract is the home of any fact they share, and each side keeps its own code. Separate domains change for separate reasons, as twins do. An experiment and a one-time script end before a second edit can find them.
 
-We duplicate freely across service boundaries, between separate business domains, in short-lived experiments, and in one-time scripts. Shared code can force two services to change together. Their boundary exists to let them change apart. Two domains may word a rule alike today and still answer to different people. An experiment and a one-time script are meant to be gone before their copies can drift.
+## The next change
 
-## The day the limit changes
+Begin with the next fact that changes under your hands. Whoever changes it after you will find it in one place or hunt for it in three, and you decide which. You have what the work takes: a look that needs no tool and one question about the reason behind each copy. Which fact gets its home first, where that home belongs, and when twins have grown into one fact are your calls, and I trust them to you.
 
-The shop will change its limit again. Scattered copies send us searching, and the customer finds the one we missed. One home asks for a single edit. Every page then tells the customer the same thing.
-
-Every reply that touches a fact either adds a copy or points to the home. Knowledge has one home. Find it, and protect it.
-
----
+Keep one clock in the room, and leave the twins their two passports.
 
 *After Dave Thomas, Andy Hunt, Sandi Metz, Kent C. Dodds, Don Roberts, and Martin Fowler*

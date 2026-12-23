@@ -43,88 +43,88 @@ This manifesto tells a writer how to state a demand, a belief, and the stakes, w
 ---
 
 ### [Stop Yapping](plugin/manifestos/stop-yapping.md) `1.0.0`
-*"answer, then stop"*
+*"Whoever asked is still waiting."*
 
-Performative helpfulness buries the answer. Give the answer and nothing else.
+A reply gives the answer exactly and spends no word past it.
 
 ---
 
 ### [The First Principles](plugin/manifestos/first-principles.md) `1.0.1`
-*"atoms, not analogies"*
+*"ask why until you reach the ground"*
 
-Reason from what is true, never from resemblance.
+This manifesto asks you to build from checked truths and to open every name, habit, and borrowed answer on the way down.
 
 ---
 
 ### [The Simplicity Manifesto](plugin/manifestos/simple-made-easy.md) `2.0.0`
-*"easy is near, simple is untangled"*
+*"easy never excuses a tangle"*
 
-Simple means untangled and easy means familiar. This manifesto sets out how to think and build by the difference.
+This manifesto shows a builder of software how to tell simple from easy and how to keep every part untangled.
 
 ---
 
 ### [Trust Nothing, Restore Everything](plugin/manifestos/intervention.md) `1.0.0`
-*"roots, not canopy"*
+*"bring your own instruments, and plan to leave"*
 
-Judge a corrupted system by evidence from outside it, restore its own strength, and leave.
+Judge an untrustworthy system by evidence you bring from outside, change it only after you understand it, and leave it standing on its own strength.
 
 ## 🔧 Software Engineering Principles
 Core principles for building maintainable, understandable software
 
 
 ### [Build For Today](plugin/manifestos/yagni.md) `1.0.0`
-*"build for today"*
+*"Ask me again when somebody needs it."*
 
-Build what is needed now, and build nothing for a need that is only predicted.
+Build what somebody needs now, build nothing for a need you only predict, and keep the code fit to bend.
 
 ---
 
 ### [Code Speaks](plugin/manifestos/self-documenting-code.md) `1.0.0`
-*"clear enough to need no comment"*
+*"Say it in the code."*
 
-Write code that teaches its domain, and leave to comments only what code cannot say.
+This manifesto tells a programmer how to write code that explains itself to its next reader, through names taken from the business, structure that follows the business process, and comments kept for what code cannot say.
 
 ---
 
 ### [Correct By Construction](plugin/manifestos/correct-by-construction.md) `1.0.0`
-*"invalid states cannot compile"*
+*"give the wrong state no shape"*
 
-Make invalid states unrepresentable, and let the compiler refuse the program that is wrong.
+This manifesto tells a programmer how to give wrong states no shape and let the compiler refuse faults before users meet them.
 
 ---
 
 ### [Decomplect](plugin/manifestos/kiss.md) `2.0.0`
-*"start simple, grow what works"*
+*"build what fits in one head"*
 
-Added complexity is the enemy: start with a simple system that works, and add only what a real need demands.
+This manifesto holds how much we build: the smallest thing that fits one head.
 
 ---
 
 ### [Knowledge Has One Home](plugin/manifestos/dry.md) `1.0.0`
-*"knowledge has one home"*
+*"code may repeat once; a fact never may"*
 
-Knowledge duplication (not code duplication) is the enemy. Every piece of knowledge must have one authoritative representation.
+This manifesto gives each piece of knowledge one authoritative home and leaves look-alike code alone.
 
 ---
 
 ### [Lines Spent](plugin/manifestos/lines-spent.md) `1.0.0`
-*"spent, not produced. yours, not theirs."*
+*"In these books red is profit."*
 
-Every line a model types or pulls is spent, never produced, and the one who ships it owns its cost.
+This manifesto tells whoever adds code to book each line, typed or imported, as a cost the maintainer pays.
 
 ---
 
 ### [Only What It Needs](plugin/manifestos/only-what-it-needs.md) `1.0.0`
-*"take in what you use. expose what must go out."*
+*"A signature is a promise. Keep it."*
 
-Whatever crosses a boundary is coupling: take in only the inputs you use, and hide each decision that is difficult or likely to change.
+Functions keep their signatures, and every module or class names the decision it hides.
 
 ---
 
 ### [Respect the Engine](plugin/manifestos/postgres.md) `1.0.0`
-*"say what, and let the engine decide how"*
+*"Ask the whole question; then listen."*
 
-The database is the system, and the application is the view layer. Design the schema first, make every rule a constraint, ask for whole sets, and know what each feature costs.
+This manifesto asks the writer of an application to treat Postgres as the system: to ask it whole questions, hand it the rules, read its plans, and count each cost.
 
 ---
 

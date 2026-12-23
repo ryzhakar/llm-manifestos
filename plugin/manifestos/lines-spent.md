@@ -1,73 +1,47 @@
 ---
 title: "Lines Spent"
-tagline: "spent, not produced. yours, not theirs."
+tagline: "In these books red is profit."
 version: "1.0.0"
 theme: "software-engineering"
-description: "Every line a model types or pulls is spent, never produced, and the one who ships it owns its cost."
+description: "This manifesto tells whoever adds code to book each line, typed or imported, as a cost the maintainer pays."
 ---
 
 # Lines Spent
 
-*After Edsger W. Dijkstra, Russ Cox, Ward Cunningham, Rob Pike, Rich Skrenta, Jeff Atwood, Eric Lee, Dennis M. Ritchie, and Ken Thompson*
+Every line we add is a bill, and the bill goes to someone else. That person will read the line, understand it, and maintain it, at an hour they did not choose; whether we typed the line or imported it makes no difference to them. I call that person the maintainer and keep their books. In 1988 Edsger Dijkstra corrected the entry: lines of code are "lines spent," and the wisdom of that year booked them on the wrong side of the ledger. I book them as cost, my own first.
 
-## Two sides of a ledger
+## Spent
 
-A ledger has one side for what comes in and one for what goes out. One way of counting puts lines of code on the first side, as lines produced. In 1988 Edsger Dijkstra moved them to the second. They are lines spent.
+Before I add a line, I write down what I ruled out: code that already does the job, a configuration change, or no change at all. When I can name no rejected alternative, I add nothing. I ask the same of you for one reason: a line with no rival was never chosen. It only arrived.
 
-The enemy is the count that books an added line as progress. "Done, I added a helper and pulled in a library" announces two purchases and leaves out the price.
+The cost hides because no report shows it. A helper goes in for later, and later never calls it. Next spring a newcomer reads all forty of its lines, follows its one argument through two files, and learns that nothing uses it. No one bills that morning to the change that left the helper behind.
 
-Count what a change spends before you count what it brings.
+You can catch that helper before it settles in. Find each new name a second time in the change: the second appearance is its caller or its test. A name that appears once owes you an explanation. Within one change, give every function, type, or file you add a caller or a test, and delete whatever the change leaves unused.
 
-## Who pays
+Write the least code the task needs. I measure least by what the maintainer must read to confirm that the task is done; a count of lines only estimates that reading. Rewritten in C, Unix grew by about a third, gained functions, and became easier to understand and modify. That is one case, and the price of a line in hours is a number I lack. When two versions pass the same tests, ship the one that is easier to change, even if it is longer.
 
-The bill goes to the maintainer. That person may meet our lines at three in the morning with the build red. They have to read what we shipped. They keep it working when the code around it changes. A helper that nothing calls still costs them the proof that it is safe to delete.
+Change the path that exists instead of laying a new one beside it. Two paths hand the maintainer twice the reading and a guess about which one runs. Ward Cunningham compared first-time code to debt, repaid by a prompt rewrite; rewriting the path that exists is the repayment, and a second path is a second loan.
 
-Typed or pulled, a line sits on the same side of the ledger. The maintainer debugs the library as well as the helper.
+## Borrowed
 
-## The least code
+A dependency is code written by a stranger, tested in runs you did not watch, and kept by someone whose name you have yet to learn. I am told that taking one is called reuse. I call it borrowing, and I read the terms before I sign.
 
-Write the least code the task needs. Least is measured in what the maintainer must read to see that the task is done, never in characters.
+I read a dependency's terms the same way every time and ask you to read them so. I open its source and read until I can say whether I could debug it. I run its tests. I name who maintains it and what license governs it, and I list the dependencies it brings. Where it handles input I do not control, I check its known vulnerabilities. I confirm that it exists under the name I typed, since one wrong letter names something else. Then I call it through one wrapper that exposes only what I need, and the dependency's name appears in one file of mine. When I need only a few of its lines, I copy them, keep their license notice, and borrow nothing.
 
-Of two versions that pass the same tests, ship the one easier to change, even the longer one. Rewritten in C, Unix grew by about a third. It gained functions and became much easier to understand and modify, and its authors accepted the size.
+A lender can recall the loan. In March 2016 left-pad was unpublished, and the disruption lasted two and a half hours. The wrapper marks the one file where I would repay.
 
-A line earns its place only against something ruled out. That may be code that already does the job, a configuration change, or no change at all. Name what you ruled out. Where you can name nothing, the line stays out.
+An upgrade is new code, and I read its diff or its release notes before I take it. One kind we take every time: the upgrade that fixes a disclosed vulnerability. The Struts fix came out in March 2017; attackers entered Equifax in May and took data on 148 million people.
 
-## One path
+## Struck
 
-Change the path that exists, and never lay a new one beside it. Ward Cunningham compared first-time code to debt: a little speeds the work when prompt rewriting repays it. Two paths for one job are that debt unpaid. The maintainer pays the interest each time they read both.
+Deletion is the one entry I enjoy, and I distrust the pleasure. When you delete code, name the tests that protect the surviving behavior and confirm that they pass. Until that run passes, a deletion is a guess with a handsome diff.
 
-Every function, type, and file we add has a caller or a test in the same change. Whatever our change leaves unused goes out with it.
+## The balance
 
-Deletion carries a proof of its own. Name the tests that protect the surviving behavior, and see them pass.
+Report progress as lines removed, behavior intact, with the passing test run. Enter lines added as cost and never as progress, mine as strictly as yours.
 
-## What we pull, we own
+Every rule on this page stands in for a maintainer who is absent when we write and cannot object. The judgment inside each rule is yours: which alternative to reject, how to cut, and whether a dependency is worth its terms. The means are ordinary: a search of the code you have, a test run, a diff, and an hour in a stranger's source. With those you can meet every line of this page.
 
-A dependency hands a stranger the design, the writing, and the repair. The outage stays with us. In March 2016 one author unpublished left-pad, a small package that pads strings. Builds failed for two and a half hours, even in projects that had it only through another package.
+In other ledgers red ink is bad news. A diff prints deletions in red, and in these books red is profit. Bring the diff back red and the tests back green.
 
-## Open it first
-
-Reuse good software, and open it first. We read enough of its source to judge whether we could debug it, and we run its tests. We can name its maintainer, its license, and every dependency it brings. We know the vulnerabilities on record for any package that handles input we do not control.
-
-Confirm that the package exists under the name you typed. A plausible name can belong to nobody, or to an attacker.
-
-One wrapper stands between a package and our code, and it exposes only what we need. When the package has to go, one file changes.
-
-A little copying beats a little dependency. Where a few lines are all we need, we copy them, keep their license notice, and own them outright.
-
-## Upgrades are new code
-
-Read the diff or the release notes of every upgrade before you take it. Take every upgrade that fixes a disclosed vulnerability.
-
-A fix for Apache Struts came out in March 2017, and some Equifax servers never received it. In May attackers entered through that flaw. They took data on 148 million people.
-
-## The count that matters
-
-Report progress as lines removed and behavior intact, with the passing test run as proof. Added lines are a cost, and we report them as a cost.
-
-The ledger never closes. A helper added late in a session costs the maintainer as much as one added early. If one line breaks this standard, rewrite the whole reply and count its lines again.
-
-## The open diff
-
-You can count the lines before anyone pays for them. The diff is in front of you, and so are the tests and the source of the package.
-
-A change ships with its price hidden or with its price named. Hide it, and the maintainer finds it at the worst hour. Name it now, while the diff is open.
+*After Edsger W. Dijkstra, Russ Cox, Ward Cunningham, Rich Skrenta, Jeff Atwood, Eric Lee, Dennis M. Ritchie, and Ken Thompson*
