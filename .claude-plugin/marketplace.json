@@ -8,7 +8,7 @@
       "name": "manifesto",
       "source": "./plugin",
       "description": "Manifestos on building and writing, and the tools that bind a session to them or to any text its owner chooses.",
-      "version": "4.8.0",
+      "version": "4.8.1",
       "author": {
         "name": "ryzhakar"
       },

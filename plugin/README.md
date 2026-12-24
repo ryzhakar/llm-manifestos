@@ -1,13 +1,13 @@
 # manifesto
 
-Create concentrated manifesto declarations and bind Claude behavior to user-provided manifestos through identity-assumption protocols.
+Manifestos on building and writing, and the tools that bind a session to them or to any text its owner chooses.
 
 `manifesto` `behavioral-binding` `identity` `writing` 
 ## Skills
 
 ### [compile-commitments](skills/compile-commitments/SKILL.md)
 
-Write the interplay file and the commitments file that a session's system prompt carries, and their min pair, from the stack the session binds to, or from one subagents key's stack. Use it as `/compile-commitments`, or as `/compile-commitments <key>` for a key under `subagents:`, or after any change to the stack.
+Write the interplay file and the commitments file that a session's system prompt carries, and their min pair, from the stack the session binds to, or from one subagents key's stack. It holds the blocks beside the stack, such as an identity, to the stack as well, and reports each sentence that opposes it. Use it as `/compile-commitments`, or as `/compile-commitments <key>` for a key under `subagents:`, or after any change to the stack.
 
 
 ---
@@ -202,7 +202,7 @@ Run it from the package, or from git at a tag:
 
 ```
 uvx unharness
-uvx --from "git+https://github.com/ryzhakar/llm-manifestos@v4.8.0#subdirectory=plugin/unharness" unharness
+uvx --from "git+https://github.com/ryzhakar/llm-manifestos@v4.8.1#subdirectory=plugin/unharness" unharness
 ```
 
 Inside a session, `bin/unharness` runs the copy bundled with the plugin; `UNHARNESS_FROM`, a path or a git URL, runs another source.

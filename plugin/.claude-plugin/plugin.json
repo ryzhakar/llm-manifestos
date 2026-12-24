@@ -1,6 +1,6 @@
 {
   "name": "manifesto",
-  "version": "4.8.0",
+  "version": "4.8.1",
   "description": "Manifestos on building and writing, and the tools that bind a session to them or to any text its owner chooses.",
   "author": {
     "name": "ryzhakar"
