@@ -21,6 +21,9 @@ you:
     - name: decide-while-away
       purpose: the owner's decisions, settled or queued while the owner is away
       source: skill agent-conduct:decide-while-away
+    - name: peers-ontology
+      purpose: terms of the peer society
+      source: skill peers:ontology
     - name: transport-estafette
       purpose: reaching peers over estafette
       source: skill transport-estafette:transport
