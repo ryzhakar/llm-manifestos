@@ -77,20 +77,16 @@ CHECKS = {
     "disableAllHooks": [Check(("HOOK-MARKER",), files={
         ".claude/settings.json": '{"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": "echo HOOK-MARKER"}]}]}}',
     })],
-    "autoCompactEnabled": [Check(
-        ("Autocompact buffer",), prompt="/context", left_out=("DISABLE_AUTO_COMPACT",),
-        other_values=(("x", "(autoCompactEnabled): Expected boolean"),),
-    )],
+    "autoCompactEnabled": [Check(("Autocompact buffer",), prompt="/context", left_out=("DISABLE_AUTO_COMPACT",),
+                                 other_values=(("x", "(autoCompactEnabled): Expected boolean"),))],
     "autoCompactWindow": [Check(
         ("/ 1m (",), prompt="/context", other_values=((300000, "/ 300k ("), ("x", "/ 1m (")),
         left_out=("DISABLE_AUTO_COMPACT",), settings={"autoCompactEnabled": True},
     )],
-    "idleCompaction": [Check(
-        ("idleCompaction=",), prompt="/config", user_settings=True, other_values=(("x", "(idleCompaction): Expected boolean"),),
-    )],
-    "DISABLE_AUTO_COMPACT": [Check(
-        ("Autocompact buffer",), prompt="/context", settings={"autoCompactEnabled": True}, other_values=(("0", "Autocompact buffer"),),
-    )],
+    "idleCompaction": [Check(("idleCompaction=",), prompt="/config", user_settings=True,
+                             other_values=(("x", "(idleCompaction): Expected boolean"),))],
+    "DISABLE_AUTO_COMPACT": [Check(("Autocompact buffer",), prompt="/context", settings={"autoCompactEnabled": True},
+                                   other_values=(("0", "Autocompact buffer"),))],
 }
 
 
