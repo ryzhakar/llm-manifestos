@@ -6,7 +6,7 @@ description: >
 ---
 
 <know-the-terms>
-The launching agent starts a subagent and receives its final message. The launch text is the first message the launching agent sends the subagent; the text the hook injects for a type without elements calls it the dispatch prompt. A binding order is a sentence of the launch text that commands the subagent to bind to named elements before the work. A mechanic is an act that a harness, the program an agent runs in, lets the agent perform.
+The launching agent starts a subagent and receives its final message. The launch text is the first message the launching agent sends the subagent. A binding order is a sentence of the launch text that commands the subagent to bind to named elements before the work. A mechanic is an act that a harness, the program an agent runs in, lets the agent perform.
 
 The skill `manifesto:manifesto-oath` defines a binding and, in its step 3, what the binding report holds.
 
@@ -20,7 +20,7 @@ W1 to W3 carry to the subagent the demand to bind.
 - **Needs:** a harness that runs the plugin's SubagentStart hook, and a config whose `subagents:` holds a key that matches the subagent's type, or `other:`. The hook injects the oath with each element's name, purpose, and absolute path, never its content; the subagent loads the content from the path. For an element whose file does not exist, the line ends in `no file found; look for it by this name` in place of the path. `unharness stack --agent TYPE` prints the stack the hook will name, since it matches a type as the hook does; it stops for a type the hook leaves without elements, and names the keys when none matches; it also stops at an element it cannot resolve, such as a skill listed without a `source`, though the hook still names that element, and `unharness prompt --agent` stops there too, which closes W3 to that type.
 - **Shows:** nothing of the binding. The binding report stays in the subagent's transcript, and the final message arrives when the work is done.
 - **Launch text:** the task alone.
-- **When lacking:** without a config, with an empty one, under `unharness launch --no-hooks`, or in a harness that runs no such hook, the subagent receives no word of binding, and nothing tells the launching agent. On a config error, the subagent receives the one line `No manifesto bound: ...`. In a config that binds others but gives the type neither a key nor `other:`, or gives it a key with no elements, the subagent receives no oath, only a text that opens "No role-specific elements matched for this agent type." and gives the absolute path of the oath's `SKILL.md`; it binds to nothing unless the launch text names elements.
+- **When lacking:** without a config, with an empty one, under `unharness launch --no-hooks`, or in a harness that runs no such hook, the subagent receives no word of binding, and nothing tells the launching agent. On a config error, the subagent receives the one line `No manifesto bound: ...`. In a config that binds others but gives the type neither a key nor `other:`, or gives it a key with no elements, the subagent receives no oath, only a text that opens "No element of this project's constitution is set for your agent type." and gives the absolute path of the oath's `SKILL.md`; it binds to nothing unless the launch text names elements.
 - **Fits:** work that is cheap to redo or that a review follows, when the hook names every element the work needs. One project reported that its subagents "do bind well when told only by the hook".
 
 **W2, a binding order in the launch text**

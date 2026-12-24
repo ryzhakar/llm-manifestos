@@ -26,9 +26,10 @@ def binding_text(frame_name, elements, project, manifesto_dir, login):
     return text.replace(PLUGIN_ROOT_PLACEHOLDER, str(manifesto_dir)).replace(ELEMENTS_PLACEHOLDER, "\n".join(lines))
 
 
-def text_without_elements():
-    """Return the frame for an agent whose config names no elements, with the path of the oath."""
-    return read_text(FRAMES / UNMATCHED_FRAME_NAME).replace(OATH_PLACEHOLDER, str(OATH))
+def text_without_elements(manifesto_dir):
+    """Return the frame for an agent whose config names no elements, with the path of the oath and the manifesto folder."""
+    frame = read_text(FRAMES / UNMATCHED_FRAME_NAME)
+    return frame.replace(OATH_PLACEHOLDER, str(OATH)).replace(PLUGIN_ROOT_PLACEHOLDER, str(manifesto_dir))
 
 
 def element_line(element, project, manifesto_dir, login):
@@ -44,7 +45,7 @@ def main(frame_name, project, manifesto_dir):
     """Write the binding text of the elements on stdin to stdout."""
     elements = [Element(**fields) for fields in json.load(sys.stdin)]
     login = login_dir(os.environ, Path.home())
-    text = binding_text(frame_name, elements, Path(project), Path(manifesto_dir), login) if elements else text_without_elements()
+    text = binding_text(frame_name, elements, Path(project), Path(manifesto_dir), login) if elements else text_without_elements(manifesto_dir)
     sys.stdout.write(text)
 
 

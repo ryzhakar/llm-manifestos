@@ -380,7 +380,7 @@ class RequireBindingSkill(unittest.TestCase):
         self.assertRegex(frontmatter, FOLDED_DESCRIPTION)
 
 
-NO_ROLE_MATCH = "No role-specific elements matched"
+NO_ROLE_MATCH = "No element of this project's constitution is set for your agent type."
 CONFIGS_WITHOUT_ELEMENTS_FOR_A_WORKER = (
     ("no key matches", HAPPY + "subagents:\n  reviewer:\n    - first-principles\n"),
     ("no subagents section", HAPPY),
@@ -411,8 +411,14 @@ class SubagentStart(unittest.TestCase):
                 self.assertEqual((r.returncode, r.stderr), (0, ""))
                 self.assertEqual(
                     injected_context("subagent-start.sh", r.stdout),
-                    f"{NO_ROLE_MATCH} for this agent type. Your orchestrator provides bindings in the dispatch prompt. Where it names any, "
-                    f"bind to them before your task, by the oath in {PLUGIN_ROOT}/skills/manifesto-oath/SKILL.md.")
+                    f"{NO_ROLE_MATCH} Where your launch text names any, bind to them before your task, by the oath in "
+                    f"{PLUGIN_ROOT}/skills/manifesto-oath/SKILL.md. A manifesto it names alone stands in {PLUGIN_ROOT}/manifestos/.")
+
+    def test_a_type_without_elements_is_pointed_to_the_folder_that_manifesto_dir_sets(self):
+        r = run_hook("subagent-start.sh", "manifesto_dir: reg\n" + HAPPY, stdin=json.dumps({"agent_type": "worker"}))
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+        manifestos = os.path.join(os.path.realpath(r.project), "reg", "manifestos")
+        self.assertTrue(injected_context("subagent-start.sh", r.stdout).endswith(f"stands in {manifestos}/."), r.stdout)
 
 
 CASCADE_ROWS = (
