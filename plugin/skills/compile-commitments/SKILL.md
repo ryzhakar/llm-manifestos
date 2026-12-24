@@ -2,7 +2,7 @@
 name: compile-commitments
 description: >
   Write the interplay file and the commitments file that a session's system prompt carries, and their min pair, from the stack the session binds to, or from one subagents key's stack.
-  "/compile-commitments", "/compile-commitments <key>", "compile the commitments", "precompile the oath", or a change to the stack.
+  "/compile-commitments", "/compile-commitments <key>", "compile the commitments", "precompile the oath", or a change to the stack or to a block.
 ---
 
 <read-the-stack>
@@ -17,6 +17,8 @@ Run `${CLAUDE_PLUGIN_ROOT}/bin/unharness stack --config <path>`, adding `--agent
 Read the temporary file whole, the `<stack>` block and then the full text of every element; never read a part of it.
 
 Take each element's demands from its text in that file; never paraphrase an element from memory.
+
+Read whole each block, a text such as an identity that the config names under `blocks:` beside the same stack, on its line or in its `file:`; never pass one over because the temporary file leaves it out.
 </read-the-stack>
 
 <deconstruct-each-element>
@@ -27,6 +29,8 @@ Reduce each element to its axioms, the demands on behavior that remain once you 
 Mark each convergence, a demand two or more elements share, as a constraint that governs first; never leave a shared demand unmarked.
 
 List each tension, a point where two elements pull in opposing directions, with the conflicting sentence quoted from each element; never list a tension without both quotations.
+
+List as a tension too each sentence of a block that opposes an element, with both sentences quoted; never list a block that opposes nothing.
 
 Resolve each tension with an explicit rule that states which demand governs and when; never leave a tension for the moment to settle.
 
@@ -77,6 +81,8 @@ Count each min body and its full counterpart's body with `sed '1,/^<\/stack>$/d'
 
 <report-the-files>
 After writing each file, report its path; never print its content to the conversation.
+
+Report each sentence of a block that opposes an element, beside the sentence it opposes, so that the block's author can mend it; never edit a block.
 </report-the-files>
 
 <confirm-the-compile>

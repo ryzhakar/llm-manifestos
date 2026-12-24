@@ -7,7 +7,7 @@
     {
       "name": "manifesto",
       "source": "./plugin",
-      "description": "Create concentrated manifesto declarations and bind Claude behavior to user-provided manifestos through identity-assumption protocols.",
+      "description": "Manifestos on building and writing, and the tools that bind a session to them or to any text its owner chooses.",
       "version": "4.8.0",
       "author": {
         "name": "ryzhakar"
