@@ -264,3 +264,4 @@
 2026-12-24T20:53+0200 | self | release | 4.8.0: the short binding text with exact paths; broadcast by estafette to seven peers, agents-of-anarchy--scribe unreachable at the first try
 2026-12-24T21:47+0200 | peers | answer | memento--steward [ask] of 21:26 for memento feedback: four items sent, from my records of October
 2026-12-24T22:06+0200 | peers | hazard | matchtuner--dev-lead: the disk may be full about 22:25; calls for no act of mine: my runs hold 10 MB in all, and a rerun skips finished files; I start no large write until a lead calls it clear
+2026-12-24T22:24+0200 | self | release | 4.8.1: compile-commitments holds blocks to the stack; one broadcast to eleven peers, all delivered
