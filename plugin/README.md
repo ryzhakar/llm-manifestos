@@ -21,14 +21,14 @@ Write a local digest, the short body-only text unharness loads in place of one o
 
 ### [manifesto-oath](skills/manifesto-oath/SKILL.md)
 
-Binds Claude's operating identity to constitutions, manifestos, and principle sets through identity construction — not theatrical oaths. Triggers on oath/binding requests or when hooks inject constitution elements at session boundaries.
+Bind to manifestos, skills, and other texts: read each whole from its source, settle how they fit together, commit to them in the open, and hold every output to them. Triggers: "bind to …", "take the oath", "work by this manifesto", or a hook that names the elements of your constitution.
 
 
 ---
 
 ### [manifesto-writing](skills/manifesto-writing/SKILL.md)
 
-Trigger when users request manifestos or manifesto tone. Name the enemy, strip hedging, compress to sharp distinctions, end with stark choice.
+Write a manifesto whose reader wants to work beside the person who wrote it: bind to the stance, listen to someone opinionated, find the speaker, and write in one sitting. Triggers: "write a manifesto", "manifesto tone", "turn this talk into a manifesto", "rewrite this manifesto".
 
 
 ---
