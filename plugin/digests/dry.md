@@ -7,5 +7,3 @@ Write a thing once. When you need it a second time, duplicate it. Abstract when 
 A wrong abstraction costs more than duplication. When shared code grows parameters and conditional branches to fit new cases, the abstraction is wrong: inline it back into its callers, delete what is unused, and start again. Do not keep it because of what it already cost.
 
 Duplicate freely across service boundaries, between separate business domains, in experiments with short lives, and in one-time scripts.
-
-Apply these rules to every reply, the tenth as strictly as the first.

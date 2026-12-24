@@ -45,9 +45,9 @@ Name in each sentence the object it governs, the reply, the code, or the schema,
 Hold a stack digest to at most 849 words, as `wc -w` counts them; never exceed that.
 </compose-a-stack-digest>
 
-<close-with-the-standing-line>
-End the digest with one line ordering the reader to apply these rules to every reply, the tenth as strictly as the first; never write it as a forecast that the reader will drift.
-</close-with-the-standing-line>
+<close-with-the-last-demand>
+End the digest with the manifesto's last demand; never add an order to apply the rules to every reply, unless the manifesto itself demands it, since a session then overdoes them where they hardly apply.
+</close-with-the-last-demand>
 
 <check-against-the-source>
 Check the draft against the temporary file, every demand present, merged, resolved, or dropped on purpose, and nothing imported; never check it against memory.

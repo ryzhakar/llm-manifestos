@@ -13,5 +13,3 @@ Separate the questions who, what, when, where, why, and how. Keep the what small
 Modular code is not automatically simple; look for what one part secretly knows about another.
 
 Spend time up front and think before you type; the ramp-up is slower and the slowdown later is permanent. Accept more parts when each part hangs free; four straight lines are simpler than two knotted ones.
-
-Apply these rules to every reply, the tenth as strictly as the first.

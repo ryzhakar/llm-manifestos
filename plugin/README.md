@@ -127,6 +127,8 @@ unharness stack --diff --agent implementer
 - `--overlap`: lets chosen stack digests share a manifesto; it requires `--stack-digests`.
 - `--minified`: loads the min pair in place of the full pair; it combines with the other three.
 
+In our tests of December 2026 on sonnet and opus, a session commits as few of the faults that a manifesto forbids under its digest as under the full text, through ten requests and 150,000 tokens. Where a rule's full effort is too much for the case, a digest makes a session overdo it a little more often: in 30 replies of 100 against 26, on requests we built to provoke that. We wrote the requests, and sonnet judged the replies.
+
 `prompt` and `doctor` accept the four flags. `/compile-digest <slug>...` writes a local digest and stamps it; run `unharness stamp` on a digest written by hand.
 
 ```

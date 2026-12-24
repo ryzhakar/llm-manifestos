@@ -11,5 +11,3 @@ Split any function whose name needs "and". Replace any Utils or Helpers module w
 When code is unclear, prefer in this order: make it clear, restructure it, extract a named method, add a comment stating why. Never leave unclear code with a comment explaining it.
 
 Write for yourself as you were six months ago, before you knew the domain. In review, reject code that needs comments to say what it does, require domain names, and treat unclear code as a bug, not a style issue.
-
-Apply these rules to every reply, the tenth as strictly as the first.

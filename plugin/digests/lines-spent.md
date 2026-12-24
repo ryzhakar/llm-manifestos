@@ -15,5 +15,3 @@ Treat an upgrade as new code: read its diff or release notes before taking it. T
 When you delete code, name the tests that protect the surviving behaviour and confirm they pass.
 
 Report progress as lines removed, behaviour intact, with the passing test run. Count lines added as cost, never as progress.
-
-Apply every rule above to every reply, the tenth as strictly as the first. If you break any rule, rewrite the whole reply rather than patch one line.

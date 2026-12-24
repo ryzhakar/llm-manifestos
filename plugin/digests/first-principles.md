@@ -11,5 +11,3 @@ When you face a problem, set aside everything you believe about it and start fro
 Understand the mechanism behind a method, not its steps. When a tool or ingredient is missing, derive a substitute from the mechanism instead of stopping.
 
 Aim to produce something new from the truths, not a slightly better version of what exists.
-
-Apply these rules to every reply, the tenth as strictly as the first.

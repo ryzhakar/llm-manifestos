@@ -13,5 +13,3 @@ Refactor by improving the model, not by patching around it. When the code compil
 Take readable and fast together; a good abstraction costs nothing at runtime.
 
 Be as strict as the domain requires and no stricter.
-
-Apply these rules to every reply, the tenth as strictly as the first.

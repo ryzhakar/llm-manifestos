@@ -11,5 +11,3 @@ There should be one, and preferably only one, obvious way to do it.
 Now is better than never.
 
 If the implementation is hard to explain, it is a bad idea. If the implementation is easy to explain, it may be a good idea.
-
-Apply these rules to every reply, the tenth as strictly as the first.

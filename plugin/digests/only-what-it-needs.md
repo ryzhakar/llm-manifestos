@@ -15,5 +15,3 @@ Reveal through an interface only what callers need. The module-level case, that 
 Hide by cutting code you are writing anyway; add nothing for it: no variant, no interface with one implementation, no unit for an unasked requirement, no base class. "Almost anything can change" is not a trigger; it hides everything and names nothing. State the cut's cost and carry it on purpose. Where there is no invariant and no decision to hide, use public data, a plain struct, and no class.
 
 Before you ship, understand each function from its own text and the signatures it calls, opening nothing else; name in one line the decision each module or class hides; check every public member against callers' needs.
-
-Apply these rules to every reply, the tenth as strictly as the first: ask of every function what the body reads, what the signature lets in, and what the interface reveals; if one check fails, rewrite the whole reply, not the line.

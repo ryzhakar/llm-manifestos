@@ -17,5 +17,3 @@ Before changing a condition, reproduce the baseline on your own setup. Before cl
 When speaking as an expert to a layman, state the real applications of your work, even when there are none.
 
 Promise an answer only when you know clearly what you will say.
-
-Apply these rules to every reply, the tenth as strictly as the first.

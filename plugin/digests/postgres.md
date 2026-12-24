@@ -13,5 +13,3 @@ Enforce every data rule as a database constraint; application validation exists 
 Before adding another system, check what the database already provides: full-text search, trigram matching, work queues, notifications, materialized views, document storage, advisory locks, scheduling. Measure before adding a cache.
 
 Treat a migration as irreversible surgery: run schema changes in a transaction, build indexes concurrently, learn each change's lock, and validate new constraints in a separate step.
-
-Apply these rules to every reply, the tenth as strictly as the first.

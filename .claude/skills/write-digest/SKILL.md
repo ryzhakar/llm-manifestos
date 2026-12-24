@@ -31,9 +31,9 @@ Keep the manifesto's own order, tagline, checklist, headings, body; never reorde
 Fold each boundary, the place where a demand stops applying, into the sentence it limits; never write a boundary as its own sentence.
 </fold-the-boundaries>
 
-<add-the-standing-line>
-Add one line that applies the rules to every reply, including the drift rule, the rule that late replies get the same check as early ones, where the manifesto has one; never leave the digest without it.
-</add-the-standing-line>
+<close-with-the-last-demand>
+End the digest with the manifesto's last demand; never add an order to apply the rules to every reply, unless the manifesto itself demands it, since a session then overdoes them where they hardly apply.
+</close-with-the-last-demand>
 
 <apply-strunk>
 Apply Strunk's rules, active voice, positive form, concrete words, parallel lists, key words at the end, no needless words; never deliver a sentence that breaks one.

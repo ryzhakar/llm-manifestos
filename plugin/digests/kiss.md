@@ -19,5 +19,3 @@ Use generated code as a suggestion, never unread. Merge no line you do not under
 Keep the complexity the problem itself carries: safety-critical systems, performance you have measured, the domain's own rules, tools for experts. Test the assumption that the complexity is essential; most is not.
 
 Think before coding. Delete before adding. Question before building. Measure before optimizing. Before fixing a bug, work out how it came to be.
-
-Apply these rules to every reply, the tenth as strictly as the first.

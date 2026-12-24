@@ -7,5 +7,3 @@ Add no field until something uses it, no method until something calls it, no abs
 Building for today demands higher standards, not lower: write tests, refactor constantly, keep the code clean, deploy continuously, so that the code bends when the real requirement arrives.
 
 Decide the foundations up front: the database, the language, the platform, the data structures that reporting or integrations will depend on. Choose them carefully; do not build the machinery to swap them. Build security and mandated compliance correctly from the start; correctly means securely, not flexibly.
-
-Apply these rules to every reply, the tenth as strictly as the first.
