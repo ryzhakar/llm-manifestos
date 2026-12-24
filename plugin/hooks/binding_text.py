@@ -8,7 +8,7 @@ from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).absolute().parents[1]
 sys.path.insert(0, str(PLUGIN_ROOT / "unharness" / "src"))
-from unharness.config import SKILL_SOURCE, Element
+from unharness.config import Element
 from unharness.resolve import FRONTMATTER, PLUGIN_ROOT_PLACEHOLDER, locate, login_dir, read_text
 
 FRAMES = PLUGIN_ROOT / "hooks" / "templates" / "parts"
@@ -33,10 +33,10 @@ def text_without_elements(manifesto_dir):
 
 
 def element_line(element, project, manifesto_dir, login):
-    """Return the line that gives an element's name, its purpose, and the path of its file, or the name to look for it by."""
+    """Return the line that gives an element's name, its purpose, and the path of its file, or the reference or name to look for it by."""
     path, _ = locate(element, project, manifesto_dir, login)
     found = os.path.isfile(path)
-    name = element.name if found or element.source_type != SKILL_SOURCE else element.reference
+    name = element.name if found else element.reference or element.name
     governs = f" governs {element.purpose}" if element.purpose else ""
     return f"- `{name}`{governs}: {path if found else NO_FILE_FOUND}"
 

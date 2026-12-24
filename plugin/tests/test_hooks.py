@@ -139,18 +139,20 @@ class ElementLines(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(element_lines(r.stdout), [f"- `notes` governs house rules: {r.project}/notes/rules.md"])
 
-    def test_an_element_without_a_file_is_named_to_look_for_and_a_skill_by_its_reference(self):
+    def test_an_element_without_a_file_is_named_to_look_for_by_its_reference_and_else_by_its_name(self):
         with tempfile.TemporaryDirectory() as login:
             r = run_hook("session-start.sh",
                          "you:\n  - agent-conduct:write-well\n  - name: prose\n    purpose: every sentence\n    source: skill agent-conduct:write-well\n"
-                         "  - name: mine\n    source: skill my-skill\n  - name: notes\n    source: file notes.md\n",
+                         "  - name: mine\n    source: skill my-skill\n  - name: notes\n    source: file notes.md\n"
+                         "  - name: again\n    source: manifesto no-such-manifesto\n",
                          CLAUDE_CONFIG_DIR=login)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(element_lines(r.stdout), [
             "- `agent-conduct:write-well`: no file found; look for it by this name",
             "- `agent-conduct:write-well` governs every sentence: no file found; look for it by this name",
             "- `my-skill`: no file found; look for it by this name",
-            "- `notes`: no file found; look for it by this name",
+            "- `notes.md`: no file found; look for it by this name",
+            "- `no-such-manifesto`: no file found; look for it by this name",
         ])
 
     def test_a_plugin_skill_is_the_file_of_its_highest_cached_version(self):
