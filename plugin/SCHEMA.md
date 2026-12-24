@@ -58,7 +58,7 @@ you:
 2. Only when that file is absent: the `## Active Manifestos` section of the `CLAUDE.md` in the project folder, the folder that holds `.manifestos/`, up to the next `## ` heading, read as the same YAML.
 3. Neither: the hooks stay silent; `unharness` stops with `no config: tried <path> and the Active Manifestos section of <CLAUDE.md path>`.
 
-One module reads it: `unharness/src/unharness/config.py`. The hooks run it with `python3 <config> --json --project <folder>`, which prints `directory` (the project folder), `registry` (the resolved `manifesto_dir`, or empty), and each element's `name`, `purpose`, `source_type`, and `reference`; `unharness` imports it. It needs only the standard library and runs on Python 3.9 or later when run as a script. Since `--json` prints each agent's stack alone, under `you` and under each key of `subagents`, whichever form the agent takes, and prints no block, the hooks read a mapping agent as they read a list and ignore its blocks.
+One module reads it: `unharness/src/unharness/config.py`. The hooks run it with `python3 <config> --json --project <folder>`, which prints `directory` (the project folder), `registry` (the resolved `manifesto_dir`, or empty), and each element's `name`, `purpose`, `source_type`, and `reference`; `unharness` imports it. It needs only the standard library and runs on Python 3.9 or later when run as a script, as does `hooks/binding_text.py`, which imports it and `resolve.py`. Since `--json` prints each agent's stack alone, under `you` and under each key of `subagents`, whichever form the agent takes, and prints no block, the hooks read a mapping agent as they read a list and ignore its blocks.
 
 ---
 
@@ -128,7 +128,7 @@ Any other top-level key is ignored.
 | Field | Required | Description |
 |-------|----------|-------------|
 | `name` | yes, except for a `file` source | The label and tag, with no whitespace. For a `file` source it defaults to the file's stem. |
-| `purpose` | no | Freeform text. Hooks inject it as natural language; `unharness` puts it in `governs`. |
+| `purpose` | no | Freeform text. Hooks put it after `governs` in the element's line; `unharness` puts it in `governs`. |
 | `source` | no | A source type and its reference, below. Absent means a registry manifesto named `name`. |
 
 ### Source types
@@ -212,7 +212,7 @@ Block mappings and lists of string scalars, indented with spaces. A list must be
 
 | Key | Meaning |
 |-----|---------|
-| `you:` | Orchestrator constitution. Injected as natural language prose by the SessionStart hooks at startup, at resume, after `/clear`, and after compaction. |
+| `you:` | Orchestrator constitution. Injected as one line per element by the SessionStart hooks at startup, at resume, after `/clear`, and after compaction. |
 | `subagents:` | Mapping of agent-type keys. Each key holds the agent for that agent type: a list of elements, or a mapping with `stack:` and `blocks:`. |
 | `other:` (under `subagents:`) | The default stack: the key for agents matching no specific key. |
 
@@ -224,20 +224,19 @@ Every hook reads an agent's stack alone, through `config.py --json`, and ignores
 
 ### SessionStart
 
-Read the config through `config.py --json`, render `you:` elements as natural language prose, one sentence per element: `"<name>" governs your <purpose>` or `"<name>" is part of your constitution`, then `— <where>`. The where depends on the element's source:
+Reads the config through `config.py --json` and injects a frame, which holds one line for each `you:` element in the config's order, and after it the body of `skills/manifesto-oath/SKILL.md` without its frontmatter. Compaction has a frame of its own; startup, resume, and `/clear` share one. In the injected text, `${CLAUDE_PLUGIN_ROOT}` is replaced by the manifesto folder: the one `manifesto_dir` sets, else the plugin's own.
 
-| Source | Where |
-|--------|-------|
-| `file <path>` | `read it from <absolute path>`, the path resolved against the project folder, the folder that holds `.manifestos/` |
-| `manifesto <name>` | `read it from <manifesto_dir>/manifestos/<name>.md` |
-| `skill <plugin>:<skill>` or `skill <skill>` | `read it from skill <plugin>:<skill>`, or `skill <skill>`, as written |
-| none | `resolve its location via the tiered protocol before binding` |
+| Element | Line |
+|---------|------|
+| with a purpose | `` - `<name>` governs <purpose>: <absolute path> `` |
+| without a purpose | `` - `<name>`: <absolute path> `` |
+| whose file does not exist | the same line, ending in `no file found; look for it by this name` in place of the path; for a `skill` source, the name is its reference, such as `agent-conduct:write-well` |
 
-Compose output from three parts: hook-specific preamble + shared binding core + inline footer. NEVER inject raw YAML.
+The path is the file under [Source types](#source-types), and `locate` in `unharness/src/unharness/resolve.py` finds it for the hooks and for `unharness` alike. Without a `manifesto_dir`, the hooks take a registry manifesto from the plugin's own folder. A missing file stops no hook.
 
-The footer tells the session how to take the elements a user adds. For the launching of subagents, the Propagation Duty of the injected oath skill names the skill `require-binding`, which maps the ways to require a subagent's binding.
+The frame tells the session how to take an element the user adds. For the launching of subagents, the oath names the skill `require-binding`, which maps the ways to require a subagent's binding.
 
-The orchestrator is NOT responsible for supplying base subagent bindings — SubagentStart handles that automatically. The orchestrator MAY augment subagent bindings via dispatch prompts.
+The orchestrator is NOT responsible for supplying base subagent bindings — SubagentStart handles that automatically. The orchestrator MAY augment subagent bindings in the launch text.
 
 ### SubagentStart
 
@@ -247,19 +246,17 @@ Reads `agent_type` from stdin JSON. Matches against `subagents:` keys in `.manif
 2. Prefix-strip match (the part after the last `:`)
 3. Suffix match (the first key in config order, `other` excepted, that `agent_type` ends with)
 4. `other:`, the default stack; an empty `agent_type` goes straight here
-5. Static fallback (no key matches and the config has no `other:`)
+5. No key: the type matches none and the config has no `other:`
 
-Injects the FULL binding ceremony — same resolution protocol, transitive reading, interplay analysis, and manifesto-oath mandate as the orchestrator hooks. This is a real binding injection, not a reminder.
+For a key that holds elements, injects the subagent's frame with one line per element, and the oath after it, as SessionStart does. The text carries each element's name, purpose, and path, never its content: the subagent reads each element itself. The launch text may add an element, leave one out, or say where the binding report goes; it carries the source of each element the config omits.
 
-The ceremony carries element names, purposes, and configured sources — never element content. Subagents read or fetch each element themselves; dispatch prompts carry sources for elements the config omits.
-
-Tier 2 resolution injects the plugin cache path so subagents can resolve skills from the installed plugin location without knowing the absolute path at authoring time.
+For a type that matches no key, and for a key that holds no elements, injects a frame alone, which points to the launch text for elements and gives the absolute path of the oath's `SKILL.md` in place of the oath.
 
 ### UserPromptSubmit
 
 Fires on every user message. Looks up the file `<manifesto_dir>/manifestos/<reference>.md` for each `you:` element with no source or a `manifesto` source, the reference being the element's name when no source is given, and prints that file's frontmatter tagline; any other element, and a file with no tagline, prints bare. Injects the taglines as a brief drift-prevention reminder into the hook output.
 
-Output accumulates in conversation history (platform behavior) — this is intentional. Each injection reinforces the active constitution without re-running the full binding ceremony.
+Output accumulates in conversation history (platform behavior) — this is intentional. Each injection reinforces the active constitution without a new binding.
 
 ### Standing down under unharness
 
@@ -271,16 +268,16 @@ When `UNHARNESS` is set and not `0`, both SessionStart hooks and UserPromptSubmi
 
 ### Template architecture
 
-Composable parts live in `hooks/templates/parts/`:
+The frames live in `hooks/templates/parts/`:
 
 | File | Used by |
 |------|---------|
-| `preamble-session.txt` | SessionStart |
-| `preamble-compact.txt` | SessionStart after compaction |
-| `preamble-subagent.txt` | SubagentStart |
-| `binding-core.txt` | All three hooks (shared) |
+| `frame-session.txt` | SessionStart at startup, at resume, and after `/clear` |
+| `frame-compact.txt` | SessionStart after compaction |
+| `frame-subagent.txt` | SubagentStart, for a key that holds elements |
+| `frame-unmatched.txt` | SubagentStart, for a type that matches no key or whose key holds no elements |
 
-Footers are inlined in the shell scripts, not extracted to files. The element sentences come from `hooks/describe_elements.py`, which all three binding hooks call.
+`hooks/binding_text.py`, which all three binding hooks call, writes the element lines into the frame and puts the oath after it.
 
 ---
 
