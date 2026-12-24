@@ -265,3 +265,4 @@
 2026-12-24T21:47+0200 | peers | answer | memento--steward [ask] of 21:26 for memento feedback: four items sent, from my records of October
 2026-12-24T22:06+0200 | peers | hazard | matchtuner--dev-lead: the disk may be full about 22:25; calls for no act of mine: my runs hold 10 MB in all, and a rerun skips finished files; I start no large write until a lead calls it clear
 2026-12-24T22:24+0200 | self | release | 4.8.1: compile-commitments holds blocks to the stack; one broadcast to eleven peers, all delivered
+2026-12-25T01:47+0200 | self | result | manifestos and digests hold through a long session on sonnet and on opus; the digests' closing order made sessions overdo the rules and is gone; queue 211 to 225; one notice to claude-skills--instruction-smith
