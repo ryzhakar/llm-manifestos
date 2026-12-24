@@ -2,22 +2,6 @@
 
 DEFAULT_MANIFESTO_DIR="${CLAUDE_PLUGIN_ROOT:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 
-# Substitute ${VARNAME} placeholders in a template with the named
-# environment variables, leaving any other ${...} untouched. A dependency-
-# free stand-in for envsubst, which is not guaranteed installed.
-render_template() {
-    local file="$1"
-    shift
-    python3 -c '
-import os, re, sys
-allowed = set(sys.argv[2:])
-text = open(sys.argv[1]).read()
-def repl(m):
-    return os.environ.get(m.group(1), "") if m.group(1) in allowed else m.group(0)
-sys.stdout.write(re.sub(r"\$\{(\w+)\}", repl, text))
-' "$file" "$@"
-}
-
 CONFIG_MODULE="$SCRIPT_DIR/../unharness/src/unharness/config.py"
 MISSING_CONFIG_STATUS=2
 
@@ -33,6 +17,11 @@ message_first_line_without_prefix() {
 
 unbound_line() {
     printf 'No manifesto bound: %s; run unharness doctor for the fix.\n' "${CONFIG_ERROR%:}"
+}
+
+print_binding() {
+    local frame="$1" elements="$2"
+    printf '%s' "$elements" | python3 "$SCRIPT_DIR/binding_text.py" "$frame" "$CONFIG_DIR" "$MANIFESTO_DIR"
 }
 
 emit_context() {

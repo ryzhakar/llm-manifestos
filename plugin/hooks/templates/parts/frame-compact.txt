@@ -1,0 +1,7 @@
+# Your constitution
+
+Compaction took your binding with it. Bind again before any other work: read each element below from its source, by the oath that follows them.
+
+${ELEMENTS}
+
+An element the user added earlier is gone as well: ask the user to name it again, and never rebuild it from the summary.

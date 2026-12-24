@@ -1,5 +1,7 @@
 """Resolve each config element to the text it contributes, by its explicit source type."""
 
+from __future__ import annotations
+
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass

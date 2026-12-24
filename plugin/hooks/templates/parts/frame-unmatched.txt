@@ -1,0 +1,1 @@
+No role-specific elements matched for this agent type. Your orchestrator provides bindings in the dispatch prompt. Where it names any, bind to them before your task, by the oath in ${OATH}.

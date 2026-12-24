@@ -1,0 +1,5 @@
+# Your constitution
+
+Bind to the elements below before your task, by the oath that follows them. Your launch text may add an element, leave one out, or say where the binding report goes; follow it, and name each change in the report.
+
+${ELEMENTS}

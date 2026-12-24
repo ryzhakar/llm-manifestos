@@ -1,4 +1,4 @@
-"""Tests for the four hook scripts: a happy path and a missing-manifesto-file case each."""
+"""Tests for the four hook scripts, each run as Claude Code runs it."""
 
 import json
 import os
@@ -58,6 +58,15 @@ def injected_context(script, stdout):
     return json.loads(stdout)["hookSpecificOutput"]["additionalContext"].rstrip("\n")
 
 
+OATH_HEADING = "\n# Manifesto Oath\n"
+ELEMENT_LINE_OPENING = "- `"
+
+
+def element_lines(context):
+    """Return the lines of the binding frame that each name one element."""
+    return [line for line in context.split(OATH_HEADING)[0].splitlines() if line.startswith(ELEMENT_LINE_OPENING)]
+
+
 HAPPY = "you:\n  - first-principles\n"
 COMPACTION_MATCHER = "compact"
 COMPACTION_HOOK_EVENT_NAME = "SessionStart"
@@ -67,7 +76,6 @@ ALL_HOOKS = ("session-start.sh", "post-compact.sh", "subagent-start.sh", "drift-
 BINDING_HOOKS = ("session-start.sh", "post-compact.sh", "subagent-start.sh")
 SUBAGENTS = "subagents:\n  other:\n    - {name}\n"
 MAIN_SESSION_HOOKS = ("session-start.sh", "post-compact.sh", "drift-reminder.sh")
-MAIN_SESSION_BINDING_HOOKS = ("session-start.sh", "post-compact.sh")
 SUBAGENT_BINDING_CASES = (
     ("a matched key", "subagents:\n  worker:\n    - first-principles\n  other:\n    - no-such-manifesto\n"),
     ("a fall to other", SUBAGENTS.format(name="first-principles")),
@@ -76,35 +84,93 @@ SUBAGENT_BINDING_CASES = (
 )
 
 
-class SessionStart(unittest.TestCase):
-    def test_happy_path_points_at_bundled_manifestos(self):
-        r = run_hook("session-start.sh", HAPPY)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('"first-principles"', r.stdout)
-        self.assertIn("Manifestos: " + PLUGIN_ROOT + "/manifestos/", r.stdout)
-
-    def test_missing_manifesto_file_still_binds_without_cloning(self):
-        r = run_hook("session-start.sh", MISSING)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('"no-such-manifesto"', r.stdout)
-        self.assertFalse(os.path.exists(os.path.join(PLUGIN_ROOT, "manifestos", "no-such-manifesto.md")))
+FRAME_OPENINGS = (
+    ("session-start.sh", "Bind to the elements below before any other work"),
+    ("post-compact.sh", "Compaction took your binding with it."),
+    ("subagent-start.sh", "Bind to the elements below before your task"),
+)
+LAST_LINE_OF_THE_OATH = "When the user revokes the binding, confirm it in a line and work without it."
 
 
-class SessionStartSources(unittest.TestCase):
-    def test_a_file_source_is_read_from_its_absolute_path_beside_the_config(self):
-        r = run_hook("session-start.sh", "you:\n  - name: notes\n    purpose: house rules\n    source: file notes/rules.md\n")
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('"notes" governs your house rules \u2014 read it from ' + r.project + "/notes/rules.md.", r.stdout)
+class BindingText(unittest.TestCase):
+    def test_every_binding_hook_hands_over_its_own_frame_with_the_elements_in_it_and_the_oath_after_it(self):
+        for script, opening in FRAME_OPENINGS:
+            with self.subTest(script):
+                r = run_hook(script, HAPPY + SUBAGENTS.format(name="first-principles"), stdin=json.dumps({"agent_type": "worker"}))
+                self.assertEqual((r.returncode, r.stderr), (0, ""))
+                context = injected_context(script, r.stdout)
+                self.assertTrue(context.startswith(f"# Your constitution\n\n{opening}"), context)
+                self.assertEqual(element_lines(context), [f"- `first-principles`: {FIRST_PRINCIPLES}"])
+                self.assertTrue(context.split(OATH_HEADING)[1].endswith(LAST_LINE_OF_THE_OATH), context)
+                self.assertNotIn("name: manifesto-oath", context)
 
-    def test_a_manifesto_source_is_read_from_the_registry_file_of_that_name(self):
-        r = run_hook("session-start.sh", "you:\n  - name: again\n    source: manifesto first-principles\n")
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('"again" is part of your constitution \u2014 read it from ' + FIRST_PRINCIPLES + ".", r.stdout)
 
-    def test_a_skill_source_is_read_from_the_skill_as_written(self):
-        r = run_hook("session-start.sh", "you:\n  - name: write-well\n    source: skill agent-conduct:write-well\n")
+FIXED_TEXT_LIMIT = 4_000
+HOOK_TEXT_LIMIT = 10_000
+TWELVE_MANIFESTOS = (
+    "cargo-cult-science", "correct-by-construction", "dry", "first-principles", "intervention", "kiss",
+    "lines-spent", "only-what-it-needs", "postgres", "raise-the-bar", "self-documenting-code", "simple-made-easy",
+)
+PURPOSE = "how this project weighs, names, and orders the parts of its work before any of them is written"
+
+
+class TextSize(unittest.TestCase):
+    def test_every_frame_with_the_oath_and_twelve_elements_with_purposes_stays_within_the_limits(self):
+        elements = "".join(f"    - name: {name}\n      purpose: {PURPOSE}\n" for name in TWELVE_MANIFESTOS)
+        config = f"you:\n{elements}subagents:\n  worker:\n{elements}"
+        for script in BINDING_HOOKS:
+            with self.subTest(script):
+                r = run_hook(script, config, stdin=json.dumps({"agent_type": "worker"}))
+                context = injected_context(script, r.stdout)
+                lines = element_lines(context)
+                self.assertEqual(len(lines), len(TWELVE_MANIFESTOS), r.stderr)
+                self.assertLess(len(context), HOOK_TEXT_LIMIT)
+                self.assertLess(len(context) - len("\n".join(lines)), FIXED_TEXT_LIMIT)
+
+    def test_the_frame_for_a_type_without_elements_stays_within_the_limit_of_the_fixed_text(self):
+        r = run_hook("subagent-start.sh", HAPPY, stdin=json.dumps({"agent_type": "worker"}))
+        self.assertLess(len(injected_context("subagent-start.sh", r.stdout)), FIXED_TEXT_LIMIT)
+
+
+class ElementLines(unittest.TestCase):
+    def test_a_purpose_stands_between_the_name_and_the_absolute_path(self):
+        r = run_hook("session-start.sh", "you:\n  - name: notes\n    purpose: house rules\n    source: file notes/rules.md\n",
+                     files={"notes/rules.md": "Be kind.\n"}, setup_dirs=("notes",))
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('"write-well" is part of your constitution \u2014 read it from skill agent-conduct:write-well.', r.stdout)
+        self.assertEqual(element_lines(r.stdout), [f"- `notes` governs house rules: {r.project}/notes/rules.md"])
+
+    def test_an_element_without_a_file_is_named_to_look_for_and_a_skill_by_its_reference(self):
+        with tempfile.TemporaryDirectory() as login:
+            r = run_hook("session-start.sh",
+                         "you:\n  - agent-conduct:write-well\n  - name: prose\n    purpose: every sentence\n    source: skill agent-conduct:write-well\n"
+                         "  - name: mine\n    source: skill my-skill\n  - name: notes\n    source: file notes.md\n",
+                         CLAUDE_CONFIG_DIR=login)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(element_lines(r.stdout), [
+            "- `agent-conduct:write-well`: no file found; look for it by this name",
+            "- `agent-conduct:write-well` governs every sentence: no file found; look for it by this name",
+            "- `my-skill`: no file found; look for it by this name",
+            "- `notes`: no file found; look for it by this name",
+        ])
+
+    def test_a_plugin_skill_is_the_file_of_its_highest_cached_version(self):
+        with tempfile.TemporaryDirectory() as login:
+            versions = os.path.join(login, "plugins", "cache", "market", "agent-conduct")
+            for version in ("1.9.0", "1.10.0"):
+                skill = os.path.join(versions, version, "skills", "write-well")
+                os.makedirs(skill)
+                with open(os.path.join(skill, "SKILL.md"), "w") as f:
+                    f.write("Omit needless words.\n")
+            r = run_hook("session-start.sh", "you:\n  - name: prose\n    source: skill agent-conduct:write-well\n", CLAUDE_CONFIG_DIR=login)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(element_lines(r.stdout), [f"- `prose`: {versions}/1.10.0/skills/write-well/SKILL.md"])
+
+    def test_elements_keep_the_order_of_the_config(self):
+        r = run_hook("session-start.sh", "you:\n  - yagni\n  - name: again\n    source: manifesto first-principles\n  - dry\n")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        manifestos = os.path.join(PLUGIN_ROOT, "manifestos")
+        self.assertEqual(element_lines(r.stdout),
+                         [f"- `yagni`: {manifestos}/yagni.md", f"- `again`: {FIRST_PRINCIPLES}", f"- `dry`: {manifestos}/dry.md"])
 
     def test_a_bare_item_with_a_colon_is_a_name_and_crashes_nothing(self):
         for script in MAIN_SESSION_HOOKS:
@@ -113,13 +179,35 @@ class SessionStartSources(unittest.TestCase):
             self.assertIn("agent-conduct:write-well", r.stdout, script)
 
 
-class SessionStartRegistry(unittest.TestCase):
-    def test_a_relative_manifesto_dir_resolves_against_the_config_folder(self):
-        r = run_hook("session-start.sh", "manifesto_dir: reg\nyou:\n  - name: again\n    source: manifesto first-principles\n")
+PLUGIN_ROOT_PLACEHOLDER = "${CLAUDE_PLUGIN_ROOT}"
+
+
+class ManifestoFolder(unittest.TestCase):
+    def test_the_elements_and_the_oath_name_the_folder_that_a_relative_manifesto_dir_sets(self):
+        r = run_hook("session-start.sh", "manifesto_dir: reg\nyou:\n  - own\n",
+                     files={"reg/manifestos/own.md": "Be kind.\n"}, setup_dirs=("reg/manifestos",))
         self.assertEqual(r.returncode, 0, r.stderr)
-        registry = os.path.join(os.path.realpath(r.project), "reg")
-        self.assertIn("read it from " + registry + "/manifestos/first-principles.md.", r.stdout)
-        self.assertIn("Manifestos: " + registry + "/manifestos/", r.stdout)
+        manifestos = os.path.join(os.path.realpath(r.project), "reg", "manifestos")
+        self.assertEqual(element_lines(r.stdout), [f"- `own`: {manifestos}/own.md"])
+        self.assertIn(f"look in `{manifestos}/`", r.stdout)
+        self.assertNotIn(PLUGIN_ROOT_PLACEHOLDER, r.stdout)
+
+    def test_the_oath_names_the_folder_of_the_plugin_without_a_manifesto_dir(self):
+        r = run_hook("session-start.sh", HAPPY)
+        self.assertIn(f"look in `{PLUGIN_ROOT}/manifestos/`", r.stdout)
+        self.assertNotIn(PLUGIN_ROOT_PLACEHOLDER, r.stdout)
+
+
+SYSTEM_PATH = "/usr/bin:/bin"
+
+
+class SystemPython(unittest.TestCase):
+    def test_every_binding_hook_names_its_element_under_the_python3_of_the_system(self):
+        for script in BINDING_HOOKS:
+            with self.subTest(script):
+                r = run_hook(script, HAPPY + SUBAGENTS.format(name="first-principles"), stdin=json.dumps({"agent_type": "worker"}), PATH=SYSTEM_PATH)
+                self.assertEqual((r.returncode, r.stderr), (0, ""))
+                self.assertEqual(element_lines(injected_context(script, r.stdout)), [f"- `first-principles`: {FIRST_PRINCIPLES}"])
 
 
 class ConfigProblems(unittest.TestCase):
@@ -292,6 +380,14 @@ class RequireBindingSkill(unittest.TestCase):
         self.assertRegex(frontmatter, FOLDED_DESCRIPTION)
 
 
+NO_ROLE_MATCH = "No role-specific elements matched"
+CONFIGS_WITHOUT_ELEMENTS_FOR_A_WORKER = (
+    ("no key matches", HAPPY + "subagents:\n  reviewer:\n    - first-principles\n"),
+    ("no subagents section", HAPPY),
+    ("a key without elements", HAPPY + "subagents:\n  worker:\n  other:\n    - first-principles\n"),
+)
+
+
 class SubagentStart(unittest.TestCase):
     def test_happy_path_emits_subagent_json(self):
         r = run_hook("subagent-start.sh", SUBAGENTS.format(name="first-principles"),
@@ -308,6 +404,16 @@ class SubagentStart(unittest.TestCase):
         out = json.loads(r.stdout)["hookSpecificOutput"]
         self.assertIn("no-such-manifesto", out["additionalContext"])
 
+    def test_a_type_without_elements_is_pointed_to_its_launch_text_and_the_file_of_the_oath(self):
+        for label, config in CONFIGS_WITHOUT_ELEMENTS_FOR_A_WORKER:
+            with self.subTest(label):
+                r = run_hook("subagent-start.sh", config, stdin=json.dumps({"agent_type": "worker"}))
+                self.assertEqual((r.returncode, r.stderr), (0, ""))
+                self.assertEqual(
+                    injected_context("subagent-start.sh", r.stdout),
+                    f"{NO_ROLE_MATCH} for this agent type. Your orchestrator provides bindings in the dispatch prompt. Where it names any, "
+                    f"bind to them before your task, by the oath in {PLUGIN_ROOT}/skills/manifesto-oath/SKILL.md.")
+
 
 CASCADE_ROWS = (
     ("exact", "worker", ["worker", "other"], "worker"),
@@ -319,7 +425,6 @@ CASCADE_ROWS = (
     ("fall-through", "stranger", ["worker", "other"], "other"),
     ("no match", "stranger", ["worker"], None),
 )
-NO_ROLE_MATCH = "No role-specific elements matched"
 
 
 class SubagentCascade(unittest.TestCase):
@@ -334,64 +439,8 @@ class SubagentCascade(unittest.TestCase):
                     self.assertIn(NO_ROLE_MATCH, context)
                     continue
                 self.assertNotIn(NO_ROLE_MATCH, context)
-                named = [key for key in keys if f'"element-of-{key}"' in context]
+                named = [key for key in keys if f"`element-of-{key}`" in context]
                 self.assertEqual(named, [expected])
-
-
-ONE_KEY_AGENTS = HAPPY + "subagents:\n  worker:\n    - first-principles\n"
-ELEMENT_BOUND = "is part of your constitution"
-BINDING_RUNS = (
-    ("session-start.sh", "worker", ELEMENT_BOUND),
-    ("post-compact.sh", "worker", ELEMENT_BOUND),
-    ("subagent-start.sh", "worker", ELEMENT_BOUND),
-    ("subagent-start.sh", "stranger", NO_ROLE_MATCH),
-)
-
-
-DUTY = "Every dispatched agent binds before working."
-HANDOVER = "Before you launch a subagent, use the skill `manifesto:require-binding` to choose how to require its binding."
-RETIRED_ORDERS = ("That injection is the enforcement mechanism", "Write the command form")
-
-
-class PropagationDuty(unittest.TestCase):
-    def test_every_printed_binding_orders_the_binding_of_subagents_by_the_duty_section_alone(self):
-        for script, agent_type, binding in BINDING_RUNS:
-            with self.subTest(script=script, agent_type=agent_type):
-                r = run_hook(script, ONE_KEY_AGENTS, stdin=json.dumps({"agent_type": agent_type}))
-                self.assertEqual(r.returncode, 0, r.stderr)
-                self.assertIn(binding, r.stdout)
-                _, from_the_duty_on = injected_context(script, r.stdout).split("\n## Propagation Duty\n")
-                section_body = from_the_duty_on.partition("\n## ")[0]
-                self.assertEqual(section_body.strip("\n"), f"{DUTY} {HANDOVER}")
-                for retired_order in RETIRED_ORDERS:
-                    self.assertNotIn(retired_order, r.stdout)
-
-
-USER_ELEMENTS_HEADING = "## User-Provided Constitution Elements"
-LAST_FOOTER_SENTENCES = (
-    ("session-start.sh", "If it conflicts with configured elements, flag the tension explicitly and ask the user for disambiguation priority."),
-    ("post-compact.sh", "Once re-specified, load and bind them using the same full protocol and layer them on top of the base stack."),
-)
-
-
-class MainSessionFooter(unittest.TestCase):
-    def test_the_context_ends_with_the_last_sentence_on_the_elements_a_user_adds(self):
-        for script, last_sentence in LAST_FOOTER_SENTENCES:
-            with self.subTest(script):
-                r = run_hook(script, HAPPY)
-                self.assertEqual(r.returncode, 0, r.stderr)
-                _, user_elements_block = injected_context(script, r.stdout).split(f"\n{USER_ELEMENTS_HEADING}\n")
-                self.assertEqual(user_elements_block[-len(last_sentence):], last_sentence)
-
-    def test_the_main_session_footer_holds_only_the_block_on_user_elements(self):
-        for script in MAIN_SESSION_BINDING_HOOKS:
-            with self.subTest(script):
-                r = run_hook(script, HAPPY)
-                self.assertEqual(r.returncode, 0, r.stderr)
-                headings = [line for line in injected_context(script, r.stdout).splitlines() if line.startswith("## ")]
-                self.assertEqual(headings[-1], USER_ELEMENTS_HEADING)
-                self.assertNotIn("## Subagent Constitution Dispatch", r.stdout)
-                self.assertNotIn("## Subagent Binding Reinforcement", r.stdout)
 
 
 class BrokenCascadeImport(unittest.TestCase):
