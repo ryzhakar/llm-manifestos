@@ -156,7 +156,7 @@ WARN .manifestos/interplay.md: .manifestos/interplay.md is missing; run /compile
 WARN .manifestos/interplay.min.md: .manifestos/interplay.min.md is missing; run /compile-commitments
 WARN stack subagents.implementer: .manifestos/agents/implementer/commitments.md is stale (changed: dry); run /compile-commitments implementer
 WARN claude: /usr/local/bin/claude 2.1.312, not in the switch registry; launch uses switches verified at 2.1.309
-OK switch registry: newest 2.1.355; 17 switches
+OK switch registry: newest 2.1.358; 17 switches
 OK prompt size: full 3541 words; shortest 818 words
 ```
 

@@ -13,7 +13,7 @@ from unharness.resolve import resolve_stack
 from unharness.switches import parse_switches, shipped_switches
 
 TESTED_CLAUDE = "2.1.309"
-NEWEST_VERIFIED_CLAUDE = "2.1.355"
+NEWEST_VERIFIED_CLAUDE = "2.1.358"
 STUB_VERSION = '#!/bin/sh\necho "{version} (Claude Code)"\n'
 STUB_SILENT = "#!/bin/sh\nexit 0\n"
 CACHE = Path("plugins") / "cache" / "marketplace"
