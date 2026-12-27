@@ -532,3 +532,14 @@ def test_plugins_names_manifesto_for_its_hooks_when_no_element_comes_from_it(log
     run = unharness(login, "plugins", cwd=tmp_path)
 
     assert (run.returncode, run.stdout) == (0, "manifesto\npeers\n")
+
+
+def test_plugins_leaves_out_files_plain_skills_and_blocks(login, tmp_path):
+    write(tmp_path / ".manifestos/config.yaml", (
+        "you:\n  stack:\n    - name: mine\n      source: skill my-skill\n    - source: file notes/rules.md\n    - dry\n"
+        "  blocks:\n    reading:\n      file: notes/reading.md\n    tone: skill peers:ask\n"
+    ))
+
+    run = unharness(login, "plugins", cwd=tmp_path)
+
+    assert (run.returncode, run.stdout) == (0, "manifesto\n")
