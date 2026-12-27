@@ -107,7 +107,7 @@ def _resolve_element(element: Element, directory: Path, registry: Path | None, l
 
 
 def _login_plugin(element: Element, registry: Path | None) -> str | None:
-    """Return the plugin whose folder in the login holds the element's text, None when no plugin folder there does."""
+    """Return the plugin the element takes its text from in the login, None when it takes its text from elsewhere."""
     if manifesto_slug(element):
         return None if registry else MANIFESTO_PLUGIN
     return skill_plugin(element)
