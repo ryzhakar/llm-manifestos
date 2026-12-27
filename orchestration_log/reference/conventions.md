@@ -6,6 +6,12 @@
 
 ---
 
+## What this public repository never names
+
+Everything git tracks here is public. Never write in it the owner's employer, or the name, folder path, or figures of the project whose three leads share one codebase; call them "the dev lead", "the ML lead", and "the lab chief". Their dev lead asked for it on 2026-12-27; the lines pushed before stay until the owner rules on them.
+
+---
+
 ## Model tiers
 
 Dispatch guidelines for multi-model orchestration; not tool-enforced. Manifesto body writing is high-stakes (manifestos are precious artifacts), so it gets the most capable model; mechanical bookkeeping does not.
