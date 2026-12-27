@@ -32,7 +32,7 @@ Fold each boundary, the place where a demand stops applying, into the sentence i
 </fold-the-boundaries>
 
 <close-with-the-last-demand>
-End the digest with the manifesto's last demand; never add an order to apply the rules to every reply, unless the manifesto itself demands it, since a session then overdoes them where they hardly apply.
+End the digest with the manifesto's last demand; never add an order to apply the rules to every reply, unless the manifesto itself demands it, since our tests found no gain from such an order, in long sessions either.
 </close-with-the-last-demand>
 
 <apply-strunk>

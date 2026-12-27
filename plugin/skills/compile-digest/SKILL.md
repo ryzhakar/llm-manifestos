@@ -46,7 +46,7 @@ Hold a stack digest to at most 849 words, as `wc -w` counts them; never exceed t
 </compose-a-stack-digest>
 
 <close-with-the-last-demand>
-End the digest with the manifesto's last demand; never add an order to apply the rules to every reply, unless the manifesto itself demands it, since a session then overdoes them where they hardly apply.
+End the digest with the manifesto's last demand; never add an order to apply the rules to every reply, unless the manifesto itself demands it, since our tests found no gain from such an order, in long sessions either.
 </close-with-the-last-demand>
 
 <check-against-the-source>
