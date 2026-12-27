@@ -313,6 +313,16 @@ README.md (derived navigation artifact)
 - **PyPI tag:** Add `pypi-<version>` only when the release changes unharness source under `plugin/unharness/`. That tag alone triggers `.github/workflows/publish.yml`, which checks it against the version in `plugin/unharness/pyproject.toml`.
 - **Versions:** Bump the plugin and package versions together in `plugin/.claude-plugin/plugin.json`, the `manifesto` entry of `.claude-plugin/marketplace.json`, `plugin/unharness/pyproject.toml`, and the `unharness` entry of `plugin/unharness/uv.lock`. Move with them every `v<version>` tag in the `Documentation` URL of `pyproject.toml`, in `plugin/README.md`, and in `plugin/unharness/README.md`. `plugin/unharness/tests/test_release_version.py` fails when one of these places is missed.
 
+**Steps, in order:**
+
+1. Rebase the session branch on `origin/main`, bump the versions, and run `uv lock --check` in `plugin/unharness/`.
+2. Run the gates: `uv run pytest -q` in `plugin/unharness/` (some 730 tests, two minutes); `python3 -I plugin/tests/test_hooks.py` when a hook changed; `just readme` when a manifesto changed; `claude plugin validate plugin` and `claude plugin validate .`.
+3. Commit `chore(release): <version>` and push the session branch.
+4. Fast-forward main: `git push origin <branch>:main`; never with force.
+5. Push the tags: `v<version>`, and `pypi-<version>` by the rule above. Watch the publish run with `gh run watch`.
+6. Fetch the package once: `uvx --refresh unharness@<version> doctor`.
+7. Update your own installs and send the news; which ones and to whom, `orchestration_log/today.md` says.
+
 ---
 
 ## Troubleshooting
