@@ -1,4 +1,4 @@
-"""The unharness command: print the compiled prompt, the stack a session binds to, or the strip table, or launch a session."""
+"""The unharness command: print the compiled prompt, the stack a session binds to, the plugins a project needs, or the strip table, or launch a session."""
 
 import argparse
 import os
@@ -40,13 +40,14 @@ from unharness.launch import (
     terminal_device,
     version_output,
 )
-from unharness.resolve import login_dir, manifesto_elements, manifesto_plugin_dir, resolve_block, resolve_stack
+from unharness.resolve import login_dir, manifesto_elements, manifesto_plugin_dir, resolve_block, resolve_stack, stack_plugins
 from unharness.session import load_preamble, read_if_present
 from unharness.switches import VALUED_OPTION, shipped_switches, strip_table
 
 PROMPT_VERB = "prompt"
 STACK_VERB = "stack"
 STAMP_VERB = "stamp"
+PLUGINS_VERB = "plugins"
 LAUNCH_VERB = "launch"
 DOCTOR_VERB = "doctor"
 SWITCHES_VERB = "switches"
@@ -93,6 +94,8 @@ def _run(argv: list[str]) -> int:
     stamp_parser = verbs.add_parser(STAMP_VERB)
     stamp_parser.add_argument("digest", type=Path)
     stamp_parser.add_argument("--config", type=Path, default=CONFIG_PATH)
+    plugins_parser = verbs.add_parser(PLUGINS_VERB)
+    plugins_parser.add_argument("--config", type=Path, default=CONFIG_PATH)
     launch_parser = verbs.add_parser(LAUNCH_VERB)
     launch_parser.add_argument("prompt", nargs="?")
     for flag in ("--keep-claude-md", "--keep-web-search", "--no-hooks"):
@@ -114,6 +117,9 @@ def _run(argv: list[str]) -> int:
             return _doctor(arguments)
         if arguments.verb == SWITCHES_VERB:
             print(strip_table(shipped_switches()))
+            return 0
+        if arguments.verb == PLUGINS_VERB:
+            print(_plugins(arguments))
             return 0
         login = login_dir(os.environ, Path.home())
         if arguments.verb == STACK_VERB and arguments.diff:
@@ -175,6 +181,13 @@ def _doctor(arguments: argparse.Namespace) -> int:
     findings = doctor(arguments.config, modes, login_dir(os.environ, Path.home()), os.environ, claude_version, shipped_switches(), arguments.claude_version)
     print("\n".join(finding.line for finding in findings))
     return 1 if has_failed(findings) else 0
+
+
+def _plugins(arguments: argparse.Namespace) -> str:
+    """Return the plugins that the stacks of every agent in the config need, one name a line."""
+    config = load(arguments.config)
+    agents = [config.you, *config.subagents.values()]
+    return "\n".join(stack_plugins([element for agent in agents for element in agent.stack]))
 
 
 def _diff(arguments: argparse.Namespace, login: Path) -> int:

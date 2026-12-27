@@ -52,6 +52,11 @@ def resolve_stack(elements: list[Element], directory: Path, registry: Path | Non
     return [_resolve_element(element, directory, registry, login) for element in elements]
 
 
+def stack_plugins(elements: list[Element]) -> list[str]:
+    """Return the plugins the elements take their text from, sorted, each once."""
+    return sorted({element.reference.partition(PLUGIN_SKILL_SEPARATOR)[0] for element in elements if element.source_type == SKILL_SOURCE})
+
+
 def resolve_block(block: Block, agent_label: str, directory: Path) -> Document:
     """Return the agent's block as a Document without a purpose, its line or its file's text read as a file element's, stripped."""
     if block.file is None:

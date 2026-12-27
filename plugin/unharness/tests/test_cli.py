@@ -512,3 +512,15 @@ def test_a_file_that_is_not_utf_8_ends_prompt_with_a_traceback(login, project, f
 
     assert (run.returncode, run.stdout) == (1, "")
     assert run.stderr.startswith("Traceback ") and "UnicodeDecodeError" in run.stderr
+
+
+def test_plugins_names_each_plugin_of_every_agent_once_in_order(login, tmp_path):
+    write(tmp_path / ".manifestos/config.yaml", (
+        "you:\n  - name: ask\n    source: skill peers:ask\n  - name: write-well\n    source: skill agent-conduct:write-well\n"
+        "subagents:\n  worker:\n    - name: tell\n      source: skill peers:tell\n"
+        "    - name: writing\n      source: skill manifesto:manifesto-writing\n"
+    ))
+
+    run = unharness(login, "plugins", cwd=tmp_path)
+
+    assert (run.returncode, run.stdout, run.stderr) == (0, "agent-conduct\nmanifesto\npeers\n", "")
