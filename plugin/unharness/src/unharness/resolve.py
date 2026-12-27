@@ -151,9 +151,10 @@ def locate(element: Element, directory: Path, registry: Path | None, login: Path
     if kind == MANIFESTO_SOURCE:
         plugin_root = manifesto_plugin_dir(registry, login)
         return plugin_root / "manifestos" / f"{manifesto_slug(element)}.md", plugin_root
-    if kind == SKILL_SOURCE and PLUGIN_SKILL_SEPARATOR in reference:
-        plugin, _, skill = reference.partition(PLUGIN_SKILL_SEPARATOR)
+    plugin = skill_plugin(element)
+    if plugin is not None:
         plugin_root = _highest_version_dir(login, plugin)
+        skill = reference.removeprefix(f"{plugin}{PLUGIN_SKILL_SEPARATOR}")
         return plugin_root / "skills" / skill / "SKILL.md", plugin_root
     if kind == SKILL_SOURCE:
         return login / "skills" / reference / "SKILL.md", None

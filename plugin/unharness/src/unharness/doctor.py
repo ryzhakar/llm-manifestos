@@ -20,7 +20,6 @@ from unharness.compile import (
 from unharness.config import (
     EMPTY_STACK_MESSAGE,
     PROJECT_FOLDER,
-    SKILL_SOURCE,
     TEXT_ENCODING,
     Block,
     Config,
@@ -55,13 +54,13 @@ from unharness.digests import (
 )
 from unharness.resolve import (
     MANIFESTO_PLUGIN,
-    PLUGIN_SKILL_SEPARATOR,
     Document,
     locate,
     locate_block,
     manifesto_plugin_dir,
     resolve_block,
     resolve_stack,
+    skill_plugin,
     version_key,
 )
 from unharness.session import load_preamble, read_if_present
@@ -150,7 +149,7 @@ def doctor(
     skills = [
         _skill_finding(element, config, login)
         for element, document in zip(config.you.stack, documents)
-        if document and _is_plugin_skill(element)
+        if document and skill_plugin(element) is not None
     ]
     mode, flag_error = _flagged_mode(modes)
     loads_you = modes.agent is None
@@ -295,7 +294,7 @@ def _block_outcome(block: Block, agent_label: str, directory: Path, loaded: bool
 
 def _skill_finding(element: Element, config: Config, login: Path) -> Finding:
     """Compare the cached version a plugin skill resolves to with the version installed_plugins.json records."""
-    plugin = element.reference.partition(PLUGIN_SKILL_SEPARATOR)[0]
+    plugin = skill_plugin(element)
     cached = locate(element, config.directory, config.registry, login)[1].name
     recorded = _installed_versions(login, plugin)
     name = f"skill {element.reference}"
@@ -521,10 +520,6 @@ def _session_finding(name: str, fix_command: str, directory: Path, documents: li
     if problem is None:
         return Finding(Status.OK, name, "current")
     return Finding(Status.FAIL if loaded and text is not None else Status.WARN, name, problem)
-
-
-def _is_plugin_skill(element: Element) -> bool:
-    return element.source_type == SKILL_SOURCE and PLUGIN_SKILL_SEPARATOR in element.reference
 
 
 def _on_path(binary: str, environ: Mapping[str, str]) -> Path | None:
