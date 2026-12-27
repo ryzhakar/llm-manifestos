@@ -554,3 +554,11 @@ def test_plugins_refuses_a_config_with_the_line_and_status_of_stack(login, tmp_p
 
     assert stack.returncode != 0
     assert (plugins.returncode, plugins.stdout, plugins.stderr) == (stack.returncode, "", stack.stderr)
+
+
+def test_plugins_reads_the_config_alone(tmp_path):
+    write(tmp_path / ".manifestos/config.yaml", f"manifesto_dir: nowhere\n{CONFIG}")
+
+    run = unharness(tmp_path / "no-login", "plugins", cwd=tmp_path)
+
+    assert (run.returncode, run.stdout, run.stderr) == (0, "agent-conduct\nmanifesto\n", "")
