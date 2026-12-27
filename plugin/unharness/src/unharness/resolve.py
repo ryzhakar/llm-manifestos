@@ -16,6 +16,7 @@ FRONTMATTER = re.compile(r"\A---\n(?=[A-Za-z_][\w-]*:).*?\n---\n", re.S)
 LOGIN_VARIABLE = "CLAUDE_CONFIG_DIR"
 MANIFESTO_PLUGIN = "manifesto"
 PLUGIN_SKILL_SEPARATOR = ":"
+PLUGINS_VERB = "plugins"
 NOT_UTF_8_TEXT = "not UTF-8 text"
 
 
@@ -89,6 +90,12 @@ def _resolve_element(element: Element, directory: Path, registry: Path | None, l
     path, plugin_root = locate(element, directory, registry, login)
     place = f"element {element.name}"
     if not _is_file(path, place):
+        plugin = skill_plugin(element)
+        if plugin and not plugin_root.is_dir():
+            raise UnharnessError(
+                f"{place} did not resolve; the plugin {plugin} is not installed in {login}; "
+                f"run unharness {PLUGINS_VERB} for every plugin this project needs"
+            )
         raise UnharnessError(f"{place} did not resolve; tried {path}")
     body = _body(path, place)
     return Document(

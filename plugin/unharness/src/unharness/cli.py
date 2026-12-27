@@ -40,14 +40,21 @@ from unharness.launch import (
     terminal_device,
     version_output,
 )
-from unharness.resolve import login_dir, manifesto_elements, manifesto_plugin_dir, resolve_block, resolve_stack, stack_plugins
+from unharness.resolve import (
+    PLUGINS_VERB,
+    login_dir,
+    manifesto_elements,
+    manifesto_plugin_dir,
+    resolve_block,
+    resolve_stack,
+    stack_plugins,
+)
 from unharness.session import load_preamble, read_if_present
 from unharness.switches import VALUED_OPTION, shipped_switches, strip_table
 
 PROMPT_VERB = "prompt"
 STACK_VERB = "stack"
 STAMP_VERB = "stamp"
-PLUGINS_VERB = "plugins"
 LAUNCH_VERB = "launch"
 DOCTOR_VERB = "doctor"
 SWITCHES_VERB = "switches"

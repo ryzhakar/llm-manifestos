@@ -62,9 +62,23 @@ def test_an_element_that_does_not_resolve_names_itself_and_the_path_it_tried(log
     assert failure_of(Element("gone", None, "file", "missing/gone.md"), tmp_path, login) == (
         f"element gone did not resolve; tried {tmp_path / 'missing' / 'gone.md'}"
     )
-    assert failure_of(Element("none", None, "skill", "absent:skill"), tmp_path, login) == (
-        f"element none did not resolve; tried {login / 'plugins' / 'cache' / '*' / 'absent' / '*' / 'skills' / 'skill' / 'SKILL.md'}"
+    conduct_folder = login / "plugins" / "cache" / "marketplace" / "agent-conduct" / "1.10.0"
+    assert failure_of(Element("none", None, "skill", "agent-conduct:absent"), tmp_path, login) == (
+        f"element none did not resolve; tried {conduct_folder / 'skills' / 'absent' / 'SKILL.md'}"
     )
+
+
+def not_installed_line(element_name, plugin, login):
+    return (
+        f"element {element_name} did not resolve; the plugin {plugin} is not installed in {login}; "
+        "run unharness plugins for every plugin this project needs"
+    )
+
+
+def test_an_element_whose_plugin_is_not_installed_names_the_plugin_and_the_verb_that_lists_them(login, tmp_path):
+    element = Element("none", None, "skill", "absent:skill")
+
+    assert failure_of(element, tmp_path, login) == not_installed_line("none", "absent", login)
 
 
 def test_the_login_is_claude_config_dir_else_dot_claude_in_home(tmp_path):
