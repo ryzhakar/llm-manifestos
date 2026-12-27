@@ -524,3 +524,11 @@ def test_plugins_names_each_plugin_of_every_agent_once_in_order(login, tmp_path)
     run = unharness(login, "plugins", cwd=tmp_path)
 
     assert (run.returncode, run.stdout, run.stderr) == (0, "agent-conduct\nmanifesto\npeers\n", "")
+
+
+def test_plugins_names_manifesto_for_its_hooks_when_no_element_comes_from_it(login, tmp_path):
+    write(tmp_path / ".manifestos/config.yaml", "you:\n  - name: ask\n    source: skill peers:ask\n")
+
+    run = unharness(login, "plugins", cwd=tmp_path)
+
+    assert (run.returncode, run.stdout) == (0, "manifesto\npeers\n")

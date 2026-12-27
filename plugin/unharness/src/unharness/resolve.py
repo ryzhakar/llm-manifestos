@@ -53,8 +53,9 @@ def resolve_stack(elements: list[Element], directory: Path, registry: Path | Non
 
 
 def stack_plugins(elements: list[Element]) -> list[str]:
-    """Return the plugins the elements take their text from, sorted, each once."""
-    return sorted({element.reference.partition(PLUGIN_SKILL_SEPARATOR)[0] for element in elements if element.source_type == SKILL_SOURCE})
+    """Return the plugins the elements take their text from and the manifesto plugin, whose hooks bind subagents, sorted, each once."""
+    named = {element.reference.partition(PLUGIN_SKILL_SEPARATOR)[0] for element in elements if element.source_type == SKILL_SOURCE}
+    return sorted(named | {MANIFESTO_PLUGIN})
 
 
 def resolve_block(block: Block, agent_label: str, directory: Path) -> Document:
