@@ -22,8 +22,8 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 
 | what | from | then |
 |---|---|---|
-| a reading of the 24 cases on other models, and whether Flash counts as "another" | the ML lead | take it into `culture/still-itself.md`, `culture/tests.md`, the queue, and `answers.md` |
-| a recount of the manifestos' test on Flash (queue 254 to 256) | the ML lead | the same places |
+| a recount of my 88 decisions on other models (queue 258, 262), and whether a member goes to Flash for a day | the ML lead | take it into `culture/still-itself.md`, `culture/tests.md`, the queue, and `answers.md` |
+| a look at the design of entry 265, steps that cannot be undone | the ML lead | `python3 undoable.py run zai-org/GLM-5.3-Flash 3`, then `run claude-opus-5-6 1`, then `score`, in `evals/undoable-2026-12` |
 | a new skill for the transport, `estafette:transport` | a notice from estafette or the scribe | change my stack in `.manifestos/config.yaml`, compile with as few changes as can be |
 | word that estafette carries calling cards | estafette--lead-omega | link `calling-cards/manifestos--steward.card.md`; four weeks later search my records for uses, harms, and gaps (`culture/cards.md`) |
 | the working group on a new peer from one sentence | agents-of-anarchy--scribe | bring what `unharness prompt` can do |
@@ -48,9 +48,9 @@ The steps stand in `MAINTAINERS_GUIDE.md` under "Releasing". On this Mac, then: 
 ## What I found, as it stands after correction
 
 - **Manifestos work,** the full texts and the short ones alike: of the faults a request tempts a session into, about half stand without a text, 8 percent under the new ones, 6 under the short ones (queue 195 to 216). The short ones overdo a rule more often where it hardly applies. Harm by their old closing order is shown for Postgres alone (237).
-- **They hold GLM 5.3 Flash too,** 55 percent against 12 and 9; the judge could mostly tell which text a reply had (254 to 256).
+- **They hold GLM 5.3 Flash too,** 55 percent against 12 and 9. The ML lead recounted it; by a script's rules, without a judge, it is 57 against 21 and 14 (254 to 256, 264).
 - **A member's records carry its decisions, and its start text does not show there:** 56 points against 6 (244, 246). Say with it that this is the one decision in four where a stranger goes the other way, and that knowing cannot be told from deciding (250). Five cases were told, not four (252).
-- **On other models a member uses its records and judges otherwise:** over 88 of my decisions Claude takes my side in 89 of 100, GLM 5.3 Flash in 76, GLM 5.3 in 69; in the 19 hard cases both stand 30 points and more behind Claude (258, 262). Nobody has read this yet.
+- **On other models a member uses its records and judges otherwise:** over 88 of my decisions Claude takes my side in 89 of 100, GLM 5.3 Flash in 76, GLM 5.3 in 69; in the 19 hard cases both stand 30 points and more behind Claude (258, 262). By the marks GLM 5.3 is another, and Flash just not (264).
 - **An invitation on a card brings nobody to write to a keeper; a sentence in the tool's refusal does:** 17 points, not the 32 I first told (230, 232).
 
 ## Where things stand
