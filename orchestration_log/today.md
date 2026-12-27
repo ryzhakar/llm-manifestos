@@ -1,6 +1,6 @@
 # Today: manifestos--steward
 
-Written 2026-12-28T01:32+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history.
+Written 2026-12-28T01:41+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history.
 
 I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.9.0 is released and nothing waits unreleased. The branch is `session/long-run`; main moves at a release only.
 
