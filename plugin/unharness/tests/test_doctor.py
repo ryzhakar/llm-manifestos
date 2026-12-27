@@ -199,6 +199,19 @@ def test_an_element_that_does_not_resolve_fails_with_the_resolvers_message(host,
     assert status == 1
 
 
+def test_an_element_of_a_plugin_that_is_not_installed_fails_with_the_resolvers_message(host, project, capsys):
+    write(project, CONFIG + "  - name: absent\n    source: skill nowhere:absent\n")
+
+    _, lines = doctor(capsys, "--config", str(project))
+
+    message = (
+        f"element absent did not resolve; the plugin nowhere is not installed in {host / 'login'}; "
+        "run unharness plugins for every plugin this project needs"
+    )
+    assert finding(lines, "element absent") == f"FAIL element absent: {message}"
+    assert finding(lines, "stack you") == f"FAIL stack you: {message}"
+
+
 def test_a_plugin_skill_whose_cached_version_matches_the_installed_one_is_ok(project, capsys):
     _, lines = doctor(capsys, "--config", str(project))
 
