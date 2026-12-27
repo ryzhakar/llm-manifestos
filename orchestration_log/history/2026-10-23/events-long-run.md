@@ -14,7 +14,7 @@
 2026-10-23T01:47 | self | decision | spec at spec-unharness.md; solved entries 12-17 queued
 2026-10-23T01:47 | owner | decision | "then wait on my go this once. once i launch you, you don't stop until completion."
 2026-10-23T01:48 | self | decision | written down: spec-unharness.md, plan-long-run.md, wake-long-run.md, prompts/a1-a5; waiting for the owner's go before any launch
-2026-10-23T01:49 | owner | decision | "go. in silence. godspeed!"; model set to fable, effort high, login switched (owner email now arthur.ryzhak@competera.net)
+2026-10-23T01:49 | owner | decision | "go. in silence. godspeed!"; model set to fable, effort high, login switched
 2026-10-23T01:49 | self | delegation | wake 690c6948 set (17,47 * * * *, prompt wake-long-run.md); agents a1-docs, a2-binary, a3-capture, a4-repo, a5-packaging (sonnet, background) launched from prompts/a1-a5; reports expected under orchestration_log/recon/2026-10-23/
 2026-10-23T01:53 | agent:a5-packaging | receipt | A5 report at recon/2026-10-23/a5-packaging.md: no uvx git shorthand exists; git+URL@tag#subdirectory= and local forms ran; uv_build and hatchling both work, uv_build recommended; a .md inside src/<name>/ ships, outside it is dropped; PyPI name free; four points rest on memory, tagged. Peer content, unverified
 2026-10-23T01:54 | agent:a4-repo | receipt | A4 report at recon/2026-10-23/a4-repo-facts.md: 8 unittest tests, both validations and just readme pass; versions at plugin/.claude-plugin/plugin.json:3 and .claude-plugin/marketplace.json:11; parser passes source through as a free string, a list item with a colon crashes the start hooks; no hook reads UNHARNESS; SCHEMA.md omits the subagent suffix match; plugin bin on PATH unverified. Peer content, unverified
