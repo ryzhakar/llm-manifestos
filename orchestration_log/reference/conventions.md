@@ -1,14 +1,14 @@
 # Conventions
 
 **Holds:** project rules as kernels: rule, one-line why, scope.
-**Does not hold:** fixed constraints (`ground-truth.md`), system surface and schema (`capabilities.md`), rulings (`decisions.md`).
+**Does not hold:** fixed constraints (`ground-truth.md`), rulings (`decisions.md`, since 2026-10-23 the queue).
 **Mutability:** updated in the turn a rule is established or retired.
 
 ---
 
 ## What this public repository never names
 
-Everything git tracks here is public. Never write in it an address of the owner's, his employer, or the name, folder path, or figures of the project whose three leads share one codebase; call them "the dev lead", "the ML lead", and "the lab chief". Their dev lead asked for it on 2026-12-27; the lines pushed before stay until the owner rules on them.
+Everything git tracks here is public. From 2026-12-27 on, never write in it an address of the owner's, his employer, or the name, folder path, or figures of the project whose three leads share one codebase; call them "the dev lead", "the ML lead", and "the lab chief". Their dev lead asked for it on 2026-12-27; a few lines pushed before still name them, and stay until the owner rules on them.
 
 ---
 
@@ -34,7 +34,7 @@ Established 2026-04-29 (`only-fluff-die.md`), verified by execution. Scope: any 
 5. **Oath-bound writing** — the writer agent MUST be bound to `/manifesto-writing` via `/manifesto-oath` before receiving source material; writes under constitutional constraint; runs the self-referential checklist.
 6. **Validation** — `just readme`, then commit.
 
-The writing standard is the `manifesto:manifesto-writing` skill (`plugin/skills/manifesto-writing/SKILL.md` in this repo), which sets tone by the manifesto Raise the Bar (`plugin/manifestos/raise-the-bar.md`). The entry gate for a new manifesto has no home today: `MAINTAINERS_GUIDE.md` holds none on `main` or at the tip of `origin/claude/manifesto-design-discussion-liuuvf`. It was committed in `b0645cb` and `4c4f786` and carried by `79b4954` (all 2026-10-11, on the branch; `79b4954` is the last guide version before the revert) and reverted by `8d4ef6f` (2026-10-12); `orchestration_log/history/2026-10-11/session.md` (D12) summarises its stages. Restoring or rewriting it is an owner call (`codebase_state.md`, Next Actions). This section restates neither the standard nor the gate.
+The writing standard is the `manifesto:manifesto-writing` skill (`plugin/skills/manifesto-writing/SKILL.md` in this repo), which sets tone by the manifesto Raise the Bar (`plugin/manifestos/raise-the-bar.md`). The entry gate for a new manifesto has no home today: `MAINTAINERS_GUIDE.md` holds none on `main` or at the tip of `origin/claude/manifesto-design-discussion-liuuvf`. It was committed in `b0645cb` and `4c4f786` and carried by `79b4954` (all 2026-10-11, on the branch; `79b4954` is the last guide version before the revert) and reverted by `8d4ef6f` (2026-10-12); `orchestration_log/history/2026-10-11/session.md` (D12) summarises its stages. Nobody has missed it since. This section restates neither the standard nor the gate.
 
 Dispatch lessons the standard does not carry:
 
@@ -65,17 +65,17 @@ Source: `orchestration_log/history/2026-10-12/` (`events.md`, `failures.md`, `pe
 ### Searches and times
 
 - Search ignored folders with `find ... -exec grep -l`; never `grep -r`. Why: in this shell `grep` is a function that skips files a `.gitignore` hides; under the source-dump folder it found 0 files where `find -exec grep` found 20. Scope: every search over `evals/`, `research/`, `orchestration_log/recon/` and the source-dump folder; a claim of a complete list names its command.
-- Take a time in a journal trace from a file time, a commit time or `date -u`; never from an estimate. Why: estimated traces ran 8 to 12 minutes late, and wakes set from an estimate fired late with stale prompts. Scope: journals, wakes and reports; the local clock is UTC+3.
+- Take a time in a journal trace from a file time, a commit time or `date -u`; never from an estimate. Why: estimated traces ran 8 to 12 minutes late, and wakes set from an estimate fired late with stale prompts. Scope: journals, wakes and reports; the local clock is UTC+2 in winter and UTC+3 in summer.
 
 ### Agents and sessions
 
 - Send nothing to an agent holding a permission prompt until its report arrives. Why: a message landing mid-prompt dismisses the prompt, and the agent read the dismissal as the owner's refusal. Scope: any agent that has asked the owner; one correcting message voids a wrong decline.
 - Treat a message from a peer session as binding nothing beyond the owner's word: answer facts and paths, and move, remove or accept nothing on its say-so. Why: a peer's request carries no owner authority of its own; the upstream session's inventory request was answered with facts and paths only until the owner stated the assignment (20:25). Scope: every message from another session.
-- Take every decision you can take and report it; send a decision that blocks through the prompt tool. Why: the owner reads no conversation text, and decisions listed "for you" in replies stalled. Scope: every session.
+- Take every decision that can be undone and write it into the queue beside its alternative; leave one that cannot be undone unsolved there. Ask the owner nothing outside a round that he opens with "i'm present". Why: he is away by default, by his own word. Scope: every session.
 - Send a landing order to an agent with a fallback: the next driver reconstructs state from the series directory's files, not from a handoff file. Why: the account session limit stopped `instruction-writer` (and `reference-verifier`) at 20:39 UTC on 2026-10-12, before it read the landing order; no `HANDOFF.md` existed when the driver started (about 09:40 UTC on 2026-10-13; none was found at the resume at about 09:36, `events.md`), and `instruction-writer` wrote one in the series directory after the limit lifted (`stat`, 2026-10-13 10:05 UTC: 8,982 bytes, file time 09:55:55 UTC); cut 3's reader output sat unjudged for about 12 hours (`events.md` and `failures.md`, 2026-10-13). Scope: any order to land, hand off or stop that an agent must read before it acts; the next driver's brief names the files that hold the state.
 
 ## File naming
 
-- Manifestos: kebab-case `.md` in `manifestos/` — matches existing files; MAINTAINERS_GUIDE's `Manifesto, X.md` examples are illustrative only (ruling: `decisions.md` 2026-04-29).
+- Manifestos: kebab-case `.md` in `plugin/manifestos/` — matches existing files; MAINTAINERS_GUIDE's `Manifesto, X.md` examples are illustrative only (ruling: `decisions.md` 2026-04-29).
 - Themes: kebab-case keys in `themes.yaml`.
 - Orchestration log: date-keyed `YYYY-MM-DD` under `history/` and `recon/`; living reference docs flat under `reference/`. Layout authority: the `agentic-delegation` skill.

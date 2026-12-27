@@ -1,3 +1,5 @@
+A newcomer starts at `orchestration_log/today.md`. Since 2026-12-24 decisions and results go into `history/2026-10-23/queue-long-run.md`; this journal has releases and little else.
+
 2026-10-26T19:09+0200 | self | span-event | open; span steward: owner's "initialize." — memento:init chain read, pat-down run, peers rejoin as LLM_MANIFESTOS/manifesto-discovery
 2026-10-26T19:09+0200 | owner | decision | "initialize." with the SessionStart hook's order to join the peer society
 2026-10-26T19:09+0200 | self | discovery | pat-down: no CLAUDE.md, no .claude/memento.yaml, no map, as on 2026-10-23; `memento patdown` refuses; MAINTAINERS_GUIDE.md stands as charter per ground-truth.md; memento setup stays the owner's (queue unsolved 1)

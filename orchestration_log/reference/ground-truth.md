@@ -1,7 +1,7 @@
 # Ground Truth
 
 **Holds:** task, success criterion, data, protocol, fixed constraints.
-**Does not hold:** working rules (`conventions.md`), inventory and surface (`capabilities.md`), rulings (`decisions.md`), open owner items (`user_deferred_items.md`).
+**Does not hold:** working rules (`conventions.md`), rulings (`decisions.md`, since 2026-10-23 the queue).
 **Mutability:** changes only on owner override.
 
 ---
@@ -12,11 +12,11 @@ Curate LLM_MANIFESTOS: a collection of behavioral constitutions — timeless, ac
 
 ## Success criterion
 
-`just readme` exits green: every file in `manifestos/` passes frontmatter validation and `README.md` is regenerated. A manifesto ships only when schema-valid, theme-assigned, and README-synced.
+`just readme` exits green: every file in `plugin/manifestos/` passes frontmatter validation and `README.md` is regenerated. A manifesto ships only when schema-valid, theme-assigned, and README-synced.
 
 ## Data
 
-- `manifestos/*.md` — the collection; frontmatter is the metadata source of truth
+- `plugin/manifestos/*.md` — the collection; frontmatter is the metadata source of truth
 - `themes.yaml`, `config.yaml`, `README.template.md` — display configuration and template
 - `archive/` — pre-collection source materials; never scanned by the pipeline
 - `instructions/` — writing methodology loaded as technique guidance for writer agents
@@ -24,7 +24,7 @@ Curate LLM_MANIFESTOS: a collection of behavioral constitutions — timeless, ac
 
 ## Protocol
 
-- Session memory: ARRIVE / WORK / LEAVE per the `agentic-delegation` skill; close via `session-close`.
+- A session starts at `orchestration_log/today.md`.
 - Manifesto lifecycle (add, update, version, archive): workflows in `MAINTAINERS_GUIDE.md`.
 
 ## Fixed constraints

@@ -1,7 +1,7 @@
 # Decisions
 
 **Holds:** append-only rulings: decision, one-line why, license tag, evidence.
-**Does not hold:** open questions (`user_deferred_items.md`), standing rules (`conventions.md`).
+**Does not hold:** standing rules (`conventions.md`), and decisions since 2026-10-23, which stand in `history/2026-10-23/queue-long-run.md`.
 **Mutability:** appended in the turn a decision lands; entries are never edited or deleted.
 
 ---
