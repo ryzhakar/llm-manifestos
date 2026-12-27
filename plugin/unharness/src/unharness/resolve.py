@@ -90,7 +90,7 @@ def _resolve_element(element: Element, directory: Path, registry: Path | None, l
     path, plugin_root = locate(element, directory, registry, login)
     place = f"element {element.name}"
     if not _is_file(path, place):
-        plugin = skill_plugin(element)
+        plugin = _login_plugin(element, registry)
         if plugin and not plugin_root.is_dir():
             raise UnharnessError(
                 f"{place} did not resolve; the plugin {plugin} is not installed in {login}; "
@@ -104,6 +104,13 @@ def _resolve_element(element: Element, directory: Path, registry: Path | None, l
         body.replace(PLUGIN_ROOT_PLACEHOLDER, str(plugin_root)) if plugin_root else body,
         sha256(body.encode()).hexdigest(),
     )
+
+
+def _login_plugin(element: Element, registry: Path | None) -> str | None:
+    """Return the plugin whose folder in the login holds the element's text, None when no plugin folder there does."""
+    if manifesto_slug(element):
+        return None if registry else MANIFESTO_PLUGIN
+    return skill_plugin(element)
 
 
 def _is_file(path: Path, place: str) -> bool:

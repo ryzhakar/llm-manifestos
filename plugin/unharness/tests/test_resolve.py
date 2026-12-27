@@ -93,3 +93,9 @@ def test_a_block_between_two_rules_is_prose_unless_it_opens_with_a_key(login, tm
     elements = [Element("prose", None, "file", "prose.md"), Element("keyed", None, "file", "keyed.md")]
 
     assert texts(elements, tmp_path, login) == ["---\n\nprose between rules\n---\nrest", "rest"]
+
+
+def test_a_manifesto_element_without_the_manifesto_plugin_names_that_plugin(tmp_path):
+    login = tmp_path / "empty"
+
+    assert failure_of(Element("dry", None, None, None), tmp_path, login) == not_installed_line("dry", "manifesto", login)
