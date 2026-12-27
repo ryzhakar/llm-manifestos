@@ -186,7 +186,8 @@ def _doctor(arguments: argparse.Namespace) -> int:
 def _plugins(arguments: argparse.Namespace) -> str:
     """Return the plugins that the stacks of every agent in the config need, one name a line."""
     config = load(arguments.config)
-    agents = [config.you, *config.subagents.values()]
+    you, _ = _agent_to_bind(config, None)
+    agents = [you, *config.subagents.values()]
     return "\n".join(stack_plugins([element for agent in agents for element in agent.stack]))
 
 

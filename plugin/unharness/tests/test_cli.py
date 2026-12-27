@@ -543,3 +543,14 @@ def test_plugins_leaves_out_files_plain_skills_and_blocks(login, tmp_path):
     run = unharness(login, "plugins", cwd=tmp_path)
 
     assert (run.returncode, run.stdout) == (0, "manifesto\n")
+
+
+@pytest.mark.parametrize("config", [None, "you:\n", "you:\n  - source: skill peers:ask\n"], ids=["absent", "empty stack", "bad element"])
+def test_plugins_refuses_a_config_with_the_line_and_status_of_stack(login, tmp_path, config):
+    if config is not None:
+        write(tmp_path / ".manifestos/config.yaml", config)
+
+    plugins, stack = (unharness(login, verb, cwd=tmp_path) for verb in ("plugins", "stack"))
+
+    assert stack.returncode != 0
+    assert (plugins.returncode, plugins.stdout, plugins.stderr) == (stack.returncode, "", stack.stderr)
