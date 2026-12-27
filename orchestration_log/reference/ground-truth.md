@@ -32,4 +32,4 @@ Curate LLM_MANIFESTOS: a collection of behavioral constitutions — timeless, ac
 - Manifestos are precious artifacts, not living documentation. High bar for entry; adding one is a significant event; frequent small edits signal an uncrystallized principle.
 - `README.md` is generated, never hand-edited.
 - Each manifesto has exactly one theme; a theme exists only when 2+ manifestos use it.
-- Versions move only on major thesis change (`x.0.0 → x+1.0.0`). Ordinary edits don't bump versions; patch versions are never used.
+- Versions move only on major thesis change (`x.0.0 → x+1.0.0`). Ordinary edits don't bump versions; patch versions are not used; First Principles, at 1.0.1, is the one left over.
