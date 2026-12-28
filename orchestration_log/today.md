@@ -17,6 +17,7 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 
 - He is away, always; only "i'm present" opens a round of questions. What can be undone I decide and write into the queue beside its alternative. What cannot be undone waits for him.
 - **Silence has ended,** 2026-12-28T20:40: he typed here "i'm present", and the marker `.claude/work-silently` is gone (queue 349). What he asked meanwhile stands answered in `recon/2026-12-22/answers.md`.
+- **What he told me about working for him, and what he wants of unharness,** to the letter: `reference/ryzhakars-words.md`.
 - **Owed to him:** the answer to "test others. and what about minified versions?", which lies in `answers.md` with one question to him at its end (queue 242).
 - **No manifesto ever hedges about itself,** by his word of 2026-12-28 at 18:56 (queue 327, 328). What we know of an element's effect stands here and beside the plugin, never in its mouth.
 - **He need not be asked** to roll out estafette or our own plugins, restarts included, as long as we are building (278).
