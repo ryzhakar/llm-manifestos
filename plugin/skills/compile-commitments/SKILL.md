@@ -32,15 +32,21 @@ Read whole each block, a text such as an identity that the config names under `b
 
 Read the standing words, what the person has ruled for the member as the member's records hold it, and the rules in the project's governing file, such as `CLAUDE.md`; never compile from the elements alone.
 
-Keep all of these in one context from the first line you write to the last; after a compaction or a failed read, discard the draft and read everything again.
+Keep all of these in one context from the first line you write to the last, and write each draft into a file, never into the conversation; after a compaction or a failed read, read everything again, and hold each sentence of the draft against the texts before you keep it.
+
+Take a source that changes while you compile in as `mend-the-pair` says, by its changed sentences; never start anew for it.
 </read-for-a-whole-compile>
 
 <deconstruct-each-element>
 Reduce each element to its axioms, the demands on behavior that remain once you strip its prose; never carry the prose forward as a demand.
 
+Count as one demand what a single act can keep or break; never split it finer, and never join two that one act can keep and break at once.
+
+Take an element's examples for its text, as they show what its rule allows; never write a demand that an example breaks.
+
 Keep each condition that an element puts on a demand; never turn `an agent that forms an opinion` into every agent.
 
-Write no demand that no element, block, standing word, or project rule states, save the word to stop that opens the interplay; never invent one to settle a tension.
+Write no demand that no element, block, standing word, or project rule states, save the word to stop that opens the interplay and the rules that resolve tensions, which say what governs and when; never let such a rule ask for an act that neither side asks for.
 </deconstruct-each-element>
 
 <map-convergence-and-tension>
@@ -48,9 +54,11 @@ Mark each convergence, a demand two or more elements share, as a constraint that
 
 List each tension, a point where two elements pull in opposing directions, and each sentence of a block, a standing word, or a project rule that opposes an element; never leave one out because one side of it is no element.
 
-Quote both sides of each tension letter for letter, each as `<quote from="<element>">…</quote>`, in the fewest words that carry the demand; never quote a sentence where a clause will do, since each further word can go stale.
+Quote both sides of each tension letter for letter, each as `<quote from="<source>">…</quote>`, the source being an element or a block by its name, a file by its path in the project, or a person by name, in the fewest words that carry the demand; never quote a sentence where a clause will do, since each further word can go stale.
 
 Resolve each tension with a rule that says which demand governs and when, and that keeps the most of both; never give up more of an element than the clash takes.
+
+Where a tension is about what the member may do on its own word, let the stricter side govern, unless a word of the person's plainly opens it to this member; never drop a condition there, since a rule that grows softer in the compile gives leave that nobody gave.
 
 Where no rule resolves a tension, set a priority order among the elements in conflict; never leave two elements level.
 </map-convergence-and-tension>
@@ -60,9 +68,13 @@ Open each file with the `<stack>` block copied verbatim from the temporary file;
 
 Open the interplay, in a pair compiled whole and in a mended one, with the sentence that a person's word to stop comes before everything in it; never leave that sentence to an axiom or to the priority order.
 
-Write into `interplay.md`, inside `<interplay>` ... `</interplay>`, the axioms, the convergences, the tensions with their rules, the priority order, and the moments, what the member does as it wakes, as it launches work, as a result lands, as a message comes, and as a turn ends; never invent a moment for a rule that has none.
+Write into `interplay.md`, inside `<interplay>` ... `</interplay>`, the axioms, the convergences, the tensions with their rules, the priority order, and the moments, what the member does as it wakes, as it starts again after a stop, where it looks first whether the stop still stands, as it launches work, as a result lands, as a message comes, as a turn ends, and at any other moment that a rule names; never invent a moment for a rule that has none.
+
+Finish the interplay, and walk the member's day through it by `try-the-files`, before you write a commitment; never write the commitments from rules that the walk may still overturn.
 
 Write into `commitments.md`, inside `<commitments>` ... `</commitments>`, for each element in the stack's order, `I must ..., and I will ...` and `I must not ..., and I will not ...`, one line of each at the least and as many as its demands take; never squeeze two demands into one line to save a line.
+
+Hold the pair to half the words of its stack, two fifths being usual, and where it runs over, join the rules that say one thing; never cut a demand to reach the measure.
 
 Write both in the first person, as the member would say it of itself; never as a report on the member.
 
@@ -72,7 +84,7 @@ Keep out every seam, a sentence that names the config, the file, the tool, or th
 <mend-the-pair>
 Run `unharness stack --diff`, and compare the old text of each element with the text in force, both of which it names by their paths; when no cached version holds the old text, look for it in git, and read the element as wholly new when it is gone. Beside these, read the pair, the blocks, the standing words, and the project's rules; never read the elements that stand unchanged.
 
-Put each quotation that stands in another form into `<quote from="<element>">…</quote>` before you run `unharness doctor`, which reads no other; never take its silence on a pair without that form for a pass.
+Put each quotation that stands in another form into `<quote from="<source>">…</quote>` before you run `unharness doctor`, which reads no other; never take its silence on a pair without that form for a pass.
 
 Change each sentence that the difference has made false, each quotation that `unharness doctor` names as lost, and each sentence that the trial below finds wrong, however old; never touch another sentence.
 
@@ -88,7 +100,9 @@ Copy the new `<stack>` block into each file last, and at once where the differen
 <try-the-files>
 Walk one ordinary day of the member, out of its records, through the finished rules, and name each act that a rule forbids and each that the member does otherwise than its rules say; mend a rule that forbids what its element, the person, or the project allows, such as a ban on product files that keeps the member from its own records.
 
-After a whole compile, a new element, or a new demand, have an agent or a peer who did not write the files look in the pair for each demand that is new to it; never take a passed check of quotations for this look, since it shows nothing of what is missing. Have the same reader look once more at each sentence that you write on its findings; never ship one that nobody but you has read.
+After a whole compile, a new element, or a new demand, have an agent or a peer who did not write the files hold the pair against the sources, for each demand that is missing, invented, or softer than its source, the leave that the member gives itself first; never take your own reading or a passed check of quotations for this look.
+
+Hold each finding against its source before you mend by it, and have the same reader look again at each sentence that you wrote on its findings, until a look names nothing that would make the member act wrongly; never ship a sentence that nobody but you has read, and never go on for wording alone.
 
 Have whoever binds to the files read them, or the word diff of a mend, before the first start: the member, or, for the stack of an agent type, whoever launches the type; never bind anyone to rules that nobody but their writer has read.
 </try-the-files>
