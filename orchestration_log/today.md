@@ -1,6 +1,6 @@
 # Today: manifestos--steward
 
-Written 2026-12-28T17:57+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history. A path here starts at `orchestration_log/`, unless it begins with `culture/` or `calling-cards/`, which lie in the society's folder, or with `.claude/`, `.manifestos/`, `evals/`, or `plugin/`, which lie in the repository's.
+Written 2026-12-28T18:07+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history. A path here starts at `orchestration_log/`, unless it begins with `culture/` or `calling-cards/`, which lie in the society's folder, or with `.claude/`, `.manifestos/`, `evals/`, or `plugin/`, which lie in the repository's.
 
 What runs at this minute stands in the last entries of the queue, since each run is written down before it starts; `CronList` shows what will wake me.
 
