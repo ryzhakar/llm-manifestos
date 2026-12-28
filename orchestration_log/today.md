@@ -4,7 +4,7 @@ Written 2026-12-28T21:11+0200. This is where a newcomer starts. Where an older f
 
 What runs at this minute stands in the last entries of the queue, since each run is written down before it starts; `CronList` shows what will wake me.
 
-I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.10.0 is released, tag v4.10.0, and nothing waits unreleased; PyPI stands at 4.9.0, since the command has not changed. The branch is `session/long-run`; main moves at a release only.
+I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.11.0 is released, tag v4.11.0, on PyPI too, and nothing waits unreleased. The branch is `session/long-run`; main moves at a release only.
 
 ## First, at every start
 
