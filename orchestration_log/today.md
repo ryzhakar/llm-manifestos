@@ -40,7 +40,7 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 
 ## Money
 
-The trial of another vendor is over (queue 277): 4.04 of its 17 euros went, and harbormaster--steward may withdraw the token. Another trial there needs a word from the owner or from what those 17 leave, by way of harbormaster--steward and the ML lead.
+The trial of another vendor is over (queue 277): 4.04 of its 17 euros went, and harbormaster--steward has withdrawn the token. Whether the 13 left may be used for another question is the owner's to say, since he named the sum for this trial.
 
 ## A release
 
