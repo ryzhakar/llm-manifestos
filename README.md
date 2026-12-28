@@ -6,21 +6,22 @@ Behavioral constitutions for language models
 
 | Manifesto | Theme | Version |
 |-----------|-------|---------|
-| [Build For Today](plugin/manifestos/yagni.md) | Software Engineering Principles | `1.0.0` |
+| [Build For Today](plugin/manifestos/yagni.md) | Software Engineering Principles | `1.0.1` |
 | [Cargo Cult Science](plugin/manifestos/cargo-cult-science.md) | Cognitive Science | `1.0.0` |
 | [Code Speaks](plugin/manifestos/self-documenting-code.md) | Software Engineering Principles | `1.0.0` |
-| [Correct By Construction](plugin/manifestos/correct-by-construction.md) | Software Engineering Principles | `1.0.0` |
-| [Decomplect](plugin/manifestos/kiss.md) | Software Engineering Principles | `2.0.0` |
-| [Knowledge Has One Home](plugin/manifestos/dry.md) | Software Engineering Principles | `1.0.0` |
-| [Lines Spent](plugin/manifestos/lines-spent.md) | Software Engineering Principles | `1.0.0` |
+| [Correct By Construction](plugin/manifestos/correct-by-construction.md) | Software Engineering Principles | `1.0.1` |
+| [Decomplect](plugin/manifestos/kiss.md) | Software Engineering Principles | `2.0.1` |
+| [Knowledge Has One Home](plugin/manifestos/dry.md) | Software Engineering Principles | `1.0.1` |
+| [Lines Spent](plugin/manifestos/lines-spent.md) | Software Engineering Principles | `1.0.1` |
+| [Mine to Mend](plugin/manifestos/self-editing.md) | Software Engineering Principles | `1.0.0` |
 | [Only What It Needs](plugin/manifestos/only-what-it-needs.md) | Software Engineering Principles | `1.0.0` |
 | [Raise the Bar](plugin/manifestos/raise-the-bar.md) | Cognitive Science | `1.0.0` |
 | [Respect the Engine](plugin/manifestos/postgres.md) | Software Engineering Principles | `1.0.0` |
-| [Stop Yapping](plugin/manifestos/stop-yapping.md) | Cognitive Science | `1.0.0` |
-| [The First Principles](plugin/manifestos/first-principles.md) | Cognitive Science | `1.0.1` |
-| [The Simplicity Manifesto](plugin/manifestos/simple-made-easy.md) | Cognitive Science | `2.0.0` |
+| [Stop Yapping](plugin/manifestos/stop-yapping.md) | Cognitive Science | `1.0.1` |
+| [The First Principles](plugin/manifestos/first-principles.md) | Cognitive Science | `1.0.2` |
+| [The Simplicity Manifesto](plugin/manifestos/simple-made-easy.md) | Cognitive Science | `2.0.1` |
 | [The Zen of Python](plugin/manifestos/zen-of-python.md) | Software Engineering Principles | `1.0.0` |
-| [Trust Nothing, Restore Everything](plugin/manifestos/intervention.md) | Cognitive Science | `1.0.0` |
+| [Trust Nothing, Restore Everything](plugin/manifestos/intervention.md) | Cognitive Science | `1.0.1` |
 
 ---
 
@@ -42,28 +43,28 @@ This manifesto tells a writer how to state a demand, a belief, and the stakes, w
 
 ---
 
-### [Stop Yapping](plugin/manifestos/stop-yapping.md) `1.0.0`
+### [Stop Yapping](plugin/manifestos/stop-yapping.md) `1.0.1`
 *"Whoever asked is still waiting."*
 
 A reply gives the answer exactly and spends no word past it.
 
 ---
 
-### [The First Principles](plugin/manifestos/first-principles.md) `1.0.1`
+### [The First Principles](plugin/manifestos/first-principles.md) `1.0.2`
 *"ask why until you reach the ground"*
 
 This manifesto asks you to build from checked truths and to open every name, habit, and borrowed answer on the way down.
 
 ---
 
-### [The Simplicity Manifesto](plugin/manifestos/simple-made-easy.md) `2.0.0`
+### [The Simplicity Manifesto](plugin/manifestos/simple-made-easy.md) `2.0.1`
 *"easy never excuses a tangle"*
 
 This manifesto shows a builder of software how to tell simple from easy and how to keep every part untangled.
 
 ---
 
-### [Trust Nothing, Restore Everything](plugin/manifestos/intervention.md) `1.0.0`
+### [Trust Nothing, Restore Everything](plugin/manifestos/intervention.md) `1.0.1`
 *"bring your own instruments, and plan to leave"*
 
 Judge an untrustworthy system by evidence you bring from outside, change it only after you understand it, and leave it standing on its own strength.
@@ -72,7 +73,7 @@ Judge an untrustworthy system by evidence you bring from outside, change it only
 Core principles for building maintainable, understandable software
 
 
-### [Build For Today](plugin/manifestos/yagni.md) `1.0.0`
+### [Build For Today](plugin/manifestos/yagni.md) `1.0.1`
 *"Ask me again when somebody needs it."*
 
 Build what somebody needs now, build nothing for a need you only predict, and keep the code fit to bend.
@@ -86,31 +87,38 @@ This manifesto tells a programmer how to write code that explains itself to its 
 
 ---
 
-### [Correct By Construction](plugin/manifestos/correct-by-construction.md) `1.0.0`
+### [Correct By Construction](plugin/manifestos/correct-by-construction.md) `1.0.1`
 *"give the wrong state no shape"*
 
 This manifesto tells a programmer how to give wrong states no shape and let the compiler refuse faults before users meet them.
 
 ---
 
-### [Decomplect](plugin/manifestos/kiss.md) `2.0.0`
+### [Decomplect](plugin/manifestos/kiss.md) `2.0.1`
 *"build what fits in one head"*
 
 This manifesto holds how much we build: the smallest thing that fits one head.
 
 ---
 
-### [Knowledge Has One Home](plugin/manifestos/dry.md) `1.0.0`
+### [Knowledge Has One Home](plugin/manifestos/dry.md) `1.0.1`
 *"code may repeat once; a fact never may"*
 
 This manifesto gives each piece of knowledge one authoritative home and leaves look-alike code alone.
 
 ---
 
-### [Lines Spent](plugin/manifestos/lines-spent.md) `1.0.0`
+### [Lines Spent](plugin/manifestos/lines-spent.md) `1.0.1`
 *"In these books red is profit."*
 
 This manifesto tells whoever adds code to book each line, typed or imported, as a cost the maintainer pays.
+
+---
+
+### [Mine to Mend](plugin/manifestos/self-editing.md) `1.0.0`
+*"Mine to mend, theirs to stop."*
+
+An agent mends its own tools by small, tried, visible changes, and leaves its purpose, the rules and guards that others set for it, and its stop to the people who hold them.
 
 ---
 
