@@ -188,8 +188,8 @@ In a line, `<agent>` stands for `you` or `subagents.<key>`, and `<list>` for an 
 | `<type> matches no subagents key; using other:, the default stack` | not an error: the one line `--agent` prints on stderr when the type lands on `other:` by the last step |
 | `--agent takes no slugs`, `--diff takes no slugs` | `stack --agent` or `stack --diff` with slugs |
 | `pass --settings once after --` | two or more `--settings` after `--` in `launch` |
-| `--settings file <path> cannot be read: <reason>`, `--settings <value> is not a JSON object` | the owner's `--settings` names an unreadable file, or holds text that is no JSON object |
-| `your --settings sets <key>; the strip's value is left out` | not an error: the note `launch` prints on stderr for each key the owner's `--settings` shares with the strip |
+| `--settings file <path> cannot be read: <reason>`, `--settings <value> is not a JSON object` | the `--settings` you passed names an unreadable file, or holds text that is no JSON object |
+| `your --settings sets <key>; the strip's value is left out` | not an error: the note `launch` prints on stderr for each key the `--settings` you passed shares with the strip |
 | `--overlap requires --stack-digests` | `--overlap` without `--stack-digests` |
 | `manifesto <slug> appears twice in the stack; digest modes need each once` | a digest flag on a stack that lists one manifesto twice |
 | `no digest for <slug>: tried <local path> and <plugin path>; run /compile-digest <slug>` | a digest flag, and no single or stack digest covers the manifesto |
@@ -220,7 +220,7 @@ Block mappings and lists of string scalars, indented with spaces. A list must be
 
 ## Hook behavior
 
-Every hook reads an agent's stack alone, through `config.py --json`, and ignores its blocks: a subagent that SubagentStart binds gets its binding and its stack, never its blocks. Since a malformed block still stops the load, each binding hook prints its `No manifesto bound` line until the owner fixes the block.
+Every hook reads an agent's stack alone, through `config.py --json`, and ignores its blocks: a subagent that SubagentStart binds gets its binding and its stack, never its blocks. Since a malformed block still stops the load, each binding hook prints its `No manifesto bound` line until the block is fixed.
 
 ### SessionStart
 
