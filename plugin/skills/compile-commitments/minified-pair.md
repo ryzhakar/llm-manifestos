@@ -2,11 +2,11 @@
 
 Read this when somebody asks for the minified pair, `interplay.min.md` and `commitments.min.md`, or when one stands in the target folder and its full pair has changed.
 
-Write it after the full pair and from the full pair; never write it from the elements' texts.
+Write it after the full pair and from the full pair; never write it from the elements' texts. Where it stands and the full pair was mended, change in it only what the mend touched; never write it anew for that.
 
 Open each file with the `<stack>` block of its full counterpart, copied verbatim; never alter, drop, or reorder a line of it.
 
-Condense the interplay to the rules that resolve tensions and the priority order, inside `<interplay>` ... `</interplay>`, in the first person; never keep an axiom, a convergence, a moment, or a quotation.
+Condense the interplay to the sentence on a person's word to stop, the rules that resolve tensions, and the priority order, inside `<interplay>` ... `</interplay>`, in the first person; never keep an axiom, a convergence, a moment, or a quotation.
 
 Condense the commitments to one `I must ..., and I will ...` line for each element in the stack's order, inside `<commitments>` ... `</commitments>`, with the prohibition folded into the line; never write a second line for an element.
 

@@ -40,7 +40,7 @@ Reduce each element to its axioms, the demands on behavior that remain once you 
 
 Keep each condition that an element puts on a demand; never turn `an agent that forms an opinion` into every agent.
 
-Write no demand that no element, block, standing word, or project rule states, save the word to stop below; never invent one to settle a tension.
+Write no demand that no element, block, standing word, or project rule states, save the word to stop that opens the interplay; never invent one to settle a tension.
 </deconstruct-each-element>
 
 <map-convergence-and-tension>
@@ -52,13 +52,13 @@ Quote both sides of each tension letter for letter, each as `<quote from="<eleme
 
 Resolve each tension with a rule that says which demand governs and when, and that keeps the most of both; never give up more of an element than the clash takes.
 
-Set the person's word to stop above every element, whether or not an element states it; never rank it among them.
-
 Where no rule resolves a tension, set a priority order among the elements in conflict; never leave two elements level.
 </map-convergence-and-tension>
 
 <write-the-pair>
 Open each file with the `<stack>` block copied verbatim from the temporary file; never alter, drop, or reorder a line of it.
+
+Open the interplay, in a pair compiled whole and in a mended one, with the sentence that a person's word to stop comes before everything in it; never leave that sentence to an axiom or to the priority order.
 
 Write into `interplay.md`, inside `<interplay>` ... `</interplay>`, the axioms, the convergences, the tensions with their rules, the priority order, and the moments, what the member does as it wakes, as it launches work, as a result lands, as a message comes, and as a turn ends; never invent a moment for a rule that has none.
 
@@ -70,7 +70,7 @@ Keep out every seam, a sentence that names the config, the file, the tool, or th
 </write-the-pair>
 
 <mend-the-pair>
-Run `unharness stack --diff`, and compare the old text of each element it names, from the plugin version or the commit that the pair was written under, with the new one; when the old text is gone, read the element as wholly new. Beside these, read the pair and the blocks; never read the elements that stand unchanged.
+Run `unharness stack --diff`, and compare the old text of each element with the text in force, both of which it names by their paths; when no cached version holds the old text, look for it in git, and read the element as wholly new when it is gone. Beside these, read the pair, the blocks, the standing words, and the project's rules; never read the elements that stand unchanged.
 
 Put each quotation that stands in another form into `<quote from="<element>">…</quote>` before you run `unharness doctor`, which reads no other; never take its silence on a pair without that form for a pass.
 
@@ -78,7 +78,9 @@ Change each sentence that the difference has made false, each quotation that `un
 
 Put each new demand into the sentence on the same matter where one stands; else give it an axiom, a tension, or a moment of its own; never tuck it into a sentence on something else.
 
-Take out what an element dropped from the stack had brought in alone; never keep a rule whose element is gone.
+Take out what a dropped element, or a demand that an element has dropped, had brought in alone; never keep a rule whose ground is gone.
+
+Mend the purpose of an element in the config where a change has made it false, since the `<stack>` block and the prompt carry it; never leave a word there that the pair no longer uses.
 
 Copy the new `<stack>` block into each file last, and at once where the difference moved no demand; never copy it over a change that you have not read.
 </mend-the-pair>
@@ -86,7 +88,7 @@ Copy the new `<stack>` block into each file last, and at once where the differen
 <try-the-files>
 Walk one ordinary day of the member, out of its records, through the finished rules, and name each act that a rule forbids and each that the member does otherwise than its rules say; mend a rule that forbids what its element, the person, or the project allows, such as a ban on product files that keeps the member from its own records.
 
-After a whole compile, a new element, or a new demand, have an agent or a peer who did not write the files look in the pair for each demand that is new to it; never take a passed check of quotations for this look, since it shows nothing of what is missing.
+After a whole compile, a new element, or a new demand, have an agent or a peer who did not write the files look in the pair for each demand that is new to it; never take a passed check of quotations for this look, since it shows nothing of what is missing. Have the same reader look once more at each sentence that you write on its findings; never ship one that nobody but you has read.
 
 Have whoever binds to the files read them, or the word diff of a mend, before the first start: the member, or, for the stack of an agent type, whoever launches the type; never bind anyone to rules that nobody but their writer has read.
 </try-the-files>
