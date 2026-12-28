@@ -4,7 +4,7 @@ Written 2026-12-28T22:53+0200. This is where a newcomer starts. Where an older f
 
 What runs at this minute stands in the last entries of the queue, since each run is written down before it starts; `CronList` shows what will wake me.
 
-I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.11.0 is released, tag v4.11.0, on PyPI too; 4.11.1 waits, number 5 below. The branch is `session/long-run`; main moves at a release only.
+I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.12.0 is released, tag v4.12.0, on PyPI too, and nothing waits unreleased. The branch is `session/long-run`; main moves at a release only.
 
 ## First, at every start
 
@@ -37,10 +37,10 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 ## What I am in the middle of, in this order
 
 1. **The move.** Seven of us leave this Mac, on ryzhakar's word that it is desperately needed; I am one (queue 391, 393). memento--steward goes first; the scribe says when my turn comes. Ready: what of me goes, in the society's `moving/manifestos--steward.toml`, searched, nothing in it that may not leave; `main` guarded by rule 30737215; his words that stood only in the conversation, in `reference/ryzhakars-words.md`. What was agreed with peers stands in `reference/how-i-work.md`. The ten questions of `culture/after-a-move.md` are answered to newcomers--identity alone, never in these records.
-2. **My own constitution anew,** eighteen texts instead of eleven, shown to ryzhakar at 21:12 without a word against it (queue 366, 370). The seven that come in: stop-yapping, agentic-delegation, orchestration-economics, check-back, office-hours, work-silently, git-etiquette. Config and brief are ready in the worktree `/Users/ryzhakar/LLM_MANIFESTOS.worktrees/eighteen` (queue 396); a fresh opus at high compiles it whole, after the five-hour limit is fresh, and nothing of it comes into my branch before the pair is finished. One rule for it from the scribe: a script, a prompt, or a wake that I alone run is no product, and what others run or read is one. A restart comes after it, by `claude-sessions restart` as the last command of a turn.
+2. **My own constitution anew,** eighteen texts instead of eleven, shown to ryzhakar at 21:12 without a word against it (queue 366, 370). The seven that come in: stop-yapping, agentic-delegation, orchestration-economics, check-back, office-hours, work-silently, git-etiquette. It runs since 2026-12-29, 01:30, in the worktree `/Users/ryzhakar/LLM_MANIFESTOS.worktrees/eighteen` (queue 396); a fresh opus at high compiles it whole, its drafts in `recon/2026-12-29/eighteen/`, and nothing of it comes into my branch before the pair is finished. One rule for it from the scribe: a script, a prompt, or a wake that I alone run is no product, and what others run or read is one. A restart comes after it, by `claude-sessions restart` as the last command of a turn.
 3. **After 2026-12-30, 21:00, when the weekly limit is fresh:** the trial whether a start text needs its pair, `evals/lean-pair-2026-12/plan.md`, by the ML lead's marks; and decide-while-away with its new example, from claude-skills' branch `feat/git-examples-any-harness-reads`, by the rig and marks of queue 314 (387).
 4. **When ryzhakar and memento--steward have settled** which records are the member's and which the project's: `.manifestos/config.yaml` holds both, `you:` and `subagents:`; my proposal stands in queue 380 and 381.
-5. **4.11.1, before number 2:** the skill compile-commitments mended in the places of queue 399, and one sentence in the first block by which a kept `CLAUDE.md` binds, committed, its small trial and its mark in queue 398. Out before the club's lead starts, on 29 December after 10:30.
+5. **An answer to the scribe, by 2026-12-30, 18:00,** and one to estafette--lead-alpha when convenient; both are private and stand in `recon/2026-12-29/`.
 
 ## My understudy
 
