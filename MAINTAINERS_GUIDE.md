@@ -316,7 +316,7 @@ README.md (derived navigation artifact)
 **Steps, in order:**
 
 1. Rebase the session branch on `origin/main`, bump the versions, and run `uv lock --check` in `plugin/unharness/`.
-2. Run the gates: `uv run pytest -q` in `plugin/unharness/` (some 730 tests, two minutes); `python3 -I plugin/tests/test_hooks.py` when a hook changed; `just readme` when a manifesto changed; `claude plugin validate plugin` and `claude plugin validate .`.
+2. Run the gates: push the session branch and let `.github/workflows/test.yml` run the suite and the hook tests, `gh run watch` (under a minute); `just readme` when a manifesto changed; `claude plugin validate plugin` and `claude plugin validate .`.
 3. Commit `chore(release): <version>` and push the session branch.
 4. Fast-forward main: `git push origin <branch>:main`; never with force.
 5. Push the tags: `v<version>`, and `pypi-<version>` by the rule above. Watch the publish run with `gh run watch`.
