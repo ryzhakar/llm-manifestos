@@ -7,7 +7,7 @@ Manifestos on building and writing, and the tools that bind a session to them or
 
 ### [compile-commitments](skills/compile-commitments/SKILL.md)
 
-Write the interplay file and the commitments file that a session's system prompt carries, and their min pair, from the stack the session binds to, or from one subagents key's stack. It holds the blocks beside the stack, such as an identity, to the stack as well, and reports each sentence that opposes it. Use it as `/compile-commitments`, or as `/compile-commitments <key>` for a key under `subagents:`, or after any change to the stack.
+Write, or mend after a change, the interplay file and the commitments file that a session's system prompt carries, from the stack the session binds to, or from one subagents key's stack. A standing pair it mends, changing only what is no longer true; `--whole` has it written from nothing, and it writes the min pair when somebody asks. It holds the blocks beside the stack, such as an identity, to the stack as well, and reports each sentence that opposes it. Use it as `/compile-commitments`, or as `/compile-commitments <key>` for a key under `subagents:`, or after any change to the stack.
 
 
 ---
@@ -71,7 +71,7 @@ A project keeps every file of ours in `.manifestos/`, and the project folder is 
 
 - `config.yaml`, which lists the stacks and whose schema is in [SCHEMA.md](SCHEMA.md); `--config PATH` names another config file, and its folder's parent becomes the project folder.
 - `interplay.md` and `commitments.md`, optional, written by `/compile-commitments`, each opening with a `<stack>` block that lists every element with its sha256.
-- `interplay.min.md` and `commitments.min.md`, the optional min pair, which `/compile-commitments` writes in the same run, each opening with the same `<stack>` block and holding in its body, the text after that block, at most a third of the words of its full counterpart's body. `--minified` loads them in place of the full pair.
+- `interplay.min.md` and `commitments.min.md`, the optional min pair, which `/compile-commitments` writes when somebody asks, each opening with the same `<stack>` block and holding in its body, the text after that block, at most a third of the words of its full counterpart's body. `--minified` loads them in place of the full pair.
 - `agents/<key>/`, optional, one folder per `subagents:` key, holding the same four files for that key's stack, each optional, written by `/compile-commitments <key>`.
 - `preamble.md`, optional, which replaces the shipped preamble, the `<harness>` text that erases the identity line above it, makes the application's own text inert unless the user's text requires its use, and tells hook output apart by its opening words.
 - `digests/`, optional, which holds the digests `/compile-digest` writes and their `index.json`.
@@ -108,7 +108,7 @@ The launcher's input is reopened on the terminal, so the session reads the keybo
 
 If ARGS hold one `--settings VALUE` or `--settings=VALUE`, `launch` merges it with its own: VALUE is JSON text when its first non-space character is `{`, else a file path relative to the working folder. The result passes as the one `--settings`, your keys first in their order, then each strip key you did not set. The merge is shallow, so a key you set replaces the strip's whole value, and `unharness: your --settings sets <key>; the strip's value is left out` goes on stderr for each. Two `--settings` stop with `pass --settings once after --`. A launcher that adds `--settings` inside itself stays unseen.
 
-`/compile-commitments` reads `unharness stack`, reduces each element to its axioms, and writes the interplay and commitments files and their min pair.
+`/compile-commitments` reads `unharness stack`, reduces each element to its axioms, and writes the interplay and commitments files; where they stand already, it compares the old text of each changed element with the new and mends only what the difference touches. `unharness doctor` names each quotation, written `<quote from="<element>">`, whose words its element no longer holds.
 Compiling is optional; once a project holds session files, run `/compile-commitments` after each change to the stack, since `unharness prompt`, unless given `--force`, stops while a file it loads is stale. `unharness stack --diff` shows which elements changed.
 
 `--agent TYPE` matches a key under `subagents:` by this cascade, the first match winning: a key equal to TYPE; when TYPE holds `:`, a key equal to the part after its last `:`; the first key in config order, `other` excepted, that TYPE ends with; and `other:`, the default stack. A fall to `other:` prints `unharness: <type> matches no subagents key; using other:, the default stack` on stderr; no match, with no `other:`, stops and names the keys. The subagent-start hook matches by the same cascade.
