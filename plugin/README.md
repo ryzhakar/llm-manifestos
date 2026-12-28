@@ -210,6 +210,14 @@ uvx --from "git+https://github.com/ryzhakar/llm-manifestos@v4.10.0#subdirectory=
 
 Inside a session, `bin/unharness` runs the copy bundled with the plugin; `UNHARNESS_FROM`, a path or a git URL, runs another source.
 
+To get the same prompt on any machine and in any month, with Claude Code or without it, clone this repository into the project as `texts/`, check out one commit, set `manifesto_dir: texts/plugin`, and run the command out of the clone with Python 3.11 or later:
+
+```
+PYTHONPATH=texts/plugin/unharness/src python3 -m unharness.cli prompt
+```
+
+Name a skill by `source: file <path>` in a clone of its own, since `source: skill` takes the highest version installed. Under another harness, say in `.manifestos/preamble.md` what that harness adds to a conversation.
+
 ## Install
 
 ```
