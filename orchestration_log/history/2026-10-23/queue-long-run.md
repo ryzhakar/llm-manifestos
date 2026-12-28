@@ -468,3 +468,9 @@ Round of 2026-11-02 (owner present): 86 answered, "nothing waits on my word. do 
     - An element's own examples count as its text.
     - A measure for length: theirs is 10,333 words out of 17,000, which seems far too long to me; measure the pairs of the members on this Mac against their stacks first, and take the measure from those.
     Alternative: compile mine first and mend after both.
+400. Solved (2026-12-28T23:58+02:00), what a second reader found in the same pair, for the mend of entry 399: 25 faults, then 16, then 5; 24 of the first 25 were right, held against the sources. Nine made a demand softer, and most of these gave the member more leave than it has. 14 of the 16 stood in 41 places just mended. Three looks took 26 minutes and 341,000 tokens. Into the skill, therefore:
+    - on tensions: "Where a tension is about what the member may do on its own word, let the stricter side govern unless a word of the person's plainly opens it to this member; never drop a condition there." Nobody has tried it yet; my eighteen are its trial, and the reader counts the faults of this kind.
+    - an end for the looks: until one names nothing that would make the member act wrongly.
+    - the moment of a session that starts again after a stop: look first whether the stop still stands.
+    - the member's own reading does not stand in for the second reader: it had read both files whole just before and had found none.
+    For my own compile that makes some 700,000 tokens and an hour and a half with the looks. Alternative: one look alone, as the skill of 4.11.0 orders.
