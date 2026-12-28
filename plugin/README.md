@@ -73,7 +73,7 @@ A project keeps every file of ours in `.manifestos/`, and the project folder is 
 - `interplay.md` and `commitments.md`, optional, written by `/compile-commitments`, each opening with a `<stack>` block that lists every element with its sha256.
 - `interplay.min.md` and `commitments.min.md`, the optional min pair, which `/compile-commitments` writes when somebody asks, each opening with the same `<stack>` block and holding in its body, the text after that block, at most a third of the words of its full counterpart's body. `--minified` loads them in place of the full pair.
 - `agents/<key>/`, optional, one folder per `subagents:` key, holding the same four files for that key's stack, each optional, written by `/compile-commitments <key>`.
-- `preamble.md`, optional, which replaces the shipped preamble, the `<harness>` text that erases the identity line above it, makes the application's own text inert unless the user's text requires its use, and tells hook output apart by its opening words.
+- `preamble.md`, optional, which replaces the shipped preamble, the `<harness>` text that erases the identity line above it, makes the application's own text inert unless the user's text requires its use, lets a kept `CLAUDE.md` bind, and tells hook output apart by its opening words.
 - `digests/`, optional, which holds the digests `/compile-digest` writes and their `index.json`.
 - `blocks/`, optional, holding the text files that blocks name with `file:`.
 
