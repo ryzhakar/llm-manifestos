@@ -72,6 +72,8 @@ Keep out every seam, a sentence that names the config, the file, the tool, or th
 <mend-the-pair>
 Run `unharness stack --diff`, and compare the old text of each element it names, from the plugin version or the commit that the pair was written under, with the new one; when the old text is gone, read the element as wholly new. Beside these, read the pair and the blocks; never read the elements that stand unchanged.
 
+Put each quotation that stands in another form into `<quote from="<element>">…</quote>` before you run `unharness doctor`, which reads no other; never take its silence on a pair without that form for a pass.
+
 Change each sentence that the difference has made false, each quotation that `unharness doctor` names as lost, and each sentence that the trial below finds wrong, however old; never touch another sentence.
 
 Put each new demand into the sentence on the same matter where one stands; else give it an axiom, a tension, or a moment of its own; never tuck it into a sentence on something else.
