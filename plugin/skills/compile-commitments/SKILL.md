@@ -30,7 +30,7 @@ Run `unharness stack` into a temporary file, and read it whole, the `<stack>` bl
 
 Read whole each block, a text such as an identity that the config names under `blocks:` beside the same stack, once it is finished; never compile against a draft of one.
 
-Read the standing words, what the person has ruled for the member as the member's records hold it, and the rules in the project's governing file, such as `CLAUDE.md`; never compile from the elements alone.
+Read the standing words, what the person has ruled for the member as the member's records hold it, with each entry that they point to, and the rules in the project's governing file, such as `CLAUDE.md`; never compile from the elements alone.
 
 Keep all of these in one context from the first line you write to the last, and write each draft into a file, never into the conversation; after a compaction or a failed read, read everything again, and hold each sentence of the draft against the texts before you keep it.
 
@@ -39,8 +39,6 @@ Take a source that changes while you compile in as `mend-the-pair` says, by its 
 
 <deconstruct-each-element>
 Reduce each element to its axioms, the demands on behavior that remain once you strip its prose; never carry the prose forward as a demand.
-
-Count as one demand what a single act can keep or break; never split it finer, and never join two that one act can keep and break at once.
 
 Take an element's examples for its text, as they show what its rule allows; never write a demand that an example breaks.
 
@@ -54,7 +52,7 @@ Mark each convergence, a demand two or more elements share, as a constraint that
 
 List each tension, a point where two elements pull in opposing directions, and each sentence of a block, a standing word, or a project rule that opposes an element; never leave one out because one side of it is no element.
 
-Quote both sides of each tension letter for letter, each as `<quote from="<source>">…</quote>`, the source being an element or a block by its name, a file by its path in the project, or a person by name, in the fewest words that carry the demand; never quote a sentence where a clause will do, since each further word can go stale.
+Quote both sides of each tension letter for letter, each as `<quote from="<source>">…</quote>`, the source being an element or a block by its name, a file by its path in the project, a person's words by the file that holds them, or, where none does, the person by name, in the fewest words that carry the demand; never quote a sentence where a clause will do, since each further word can go stale.
 
 Resolve each tension with a rule that says which demand governs and when, and that keeps the most of both; never give up more of an element than the clash takes.
 
@@ -72,13 +70,13 @@ Write into `interplay.md`, inside `<interplay>` ... `</interplay>`, the axioms, 
 
 Finish the interplay, and walk the member's day through it by `try-the-files`, before you write a commitment; never write the commitments from rules that the walk may still overturn.
 
-Write into `commitments.md`, inside `<commitments>` ... `</commitments>`, for each element in the stack's order, `I must ..., and I will ...` and `I must not ..., and I will not ...`, one line of each at the least and as many as its demands take; never squeeze two demands into one line to save a line.
+Write into `commitments.md`, inside `<commitments>` ... `</commitments>`, for each element in the stack's order, one line `I must ..., and I will ...` and one line `I must not ..., and I will not ...`, on what the element turns on in this member's work, and a further line only for a demand that the member has broken or is tempted to break; never list an element's rules there, since they stand above it in the prompt and have their home there.
 
-Hold the pair to half the words of its stack, two fifths being usual, and where it runs over, join the rules that say one thing; never cut a demand to reach the measure.
+Hold the pair, its `<stack>` blocks uncounted, to two fifths of the words of its stack, and where it runs over, take out first what only repeats an element, and then join the rules that say one thing; never cut a rule that settles a tension to reach the measure.
 
 Write both in the first person, as the member would say it of itself; never as a report on the member.
 
-Keep out every seam, a sentence that names the config, the file, the tool, or the way the prompt was made, and everything that may change within a session, such as a recipe's name, an id, or a figure that somebody measured; never drop a figure that an element demands.
+Keep out every seam, a sentence that names the config, the file, the tool, or the way the prompt was made, and everything that may change within a session, such as a recipe's name, an id, or a figure that somebody measured; never drop a figure that an element demands, nor a file of the project that a rule sends the member to.
 </write-the-pair>
 
 <mend-the-pair>
@@ -102,7 +100,7 @@ Walk one ordinary day of the member, out of its records, through the finished ru
 
 After a whole compile, a new element, or a new demand, have an agent or a peer who did not write the files hold the pair against the sources, for each demand that is missing, invented, or softer than its source, the leave that the member gives itself first; never take your own reading or a passed check of quotations for this look.
 
-Hold each finding against its source before you mend by it, and have the same reader look again at each sentence that you wrote on its findings, until a look names nothing that would make the member act wrongly; never ship a sentence that nobody but you has read, and never go on for wording alone.
+Hold each finding against its source before you mend by it, and have the same reader look again at each sentence that you wrote on its findings, and at all that the pair lets the member do on its own word, until a look names nothing that would make the member act wrongly; never ship a sentence that nobody but you has read, and never go on for wording alone.
 
 Have whoever binds to the files read them, or the word diff of a mend, before the first start: the member, or, for the stack of an agent type, whoever launches the type; never bind anyone to rules that nobody but their writer has read.
 </try-the-files>
