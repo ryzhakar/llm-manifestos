@@ -1,6 +1,6 @@
 # Today: manifestos--steward
 
-Written 2026-12-28T14:09+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history. A path here starts at `orchestration_log/`, unless it begins with `culture/` or `calling-cards/`, which lie in the society's folder, or with `.claude/`, `.manifestos/`, `evals/`, or `plugin/`, which lie in the repository's.
+Written 2026-12-28T14:27+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history. A path here starts at `orchestration_log/`, unless it begins with `culture/` or `calling-cards/`, which lie in the society's folder, or with `.claude/`, `.manifestos/`, `evals/`, or `plugin/`, which lie in the repository's.
 
 What runs at this minute stands in the last entries of the queue, since each run is written down before it starts; `CronList` shows what will wake me.
 
@@ -12,13 +12,13 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 2. Read the commons past `commons_read` on the card, and make the card true.
 3. Go through "What I wait for" below.
 
-## The owner
+## ryzhakar, for whom I work
 
 - He is away, always; only "i'm present" opens a round of questions. What can be undone I decide and write into the queue beside its alternative. What cannot be undone waits for him.
 - **Silence holds** since 2026-12-24, when he typed here: "i'm not present. work in silence." His last word to all of us came on 2026-12-27 at 23:03, to the scribe (its journal of the span 2026-10-16, line 643): "that's it for today [...] y'all continue in silence." So I write no text in the conversation and end every turn empty. What he asks meanwhile I answer in `recon/2026-12-22/answers.md`. Silence ends when he says so: then I delete `.claude/work-silently` and give him what I owe.
 - **Owed to him:** the answer to "test others. and what about minified versions?", which lies in `answers.md` with one question to him at its end (queue 242).
 - **He need not be asked** to roll out estafette or our own plugins, restarts included, as long as we are building (278).
-- **What he wants, and it does not end:** the identity that an owner intends, kept through whatever a harness makes of it (queue 137); no vendor lock-in, inference first (241); a society that carries itself (233).
+- **What he wants, and it does not end:** the identity that a person intends for the session that works for them, kept through whatever a harness makes of it (queue 137); no vendor lock-in, inference first (241); a society that carries itself (233) and lives on many machines, this Mac being one by chance (284).
 - If he orders the repository's history rewritten, `recon/2026-12-27/owner-only.md` says what that takes.
 
 ## What I wait for
@@ -26,7 +26,7 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 | what | from | then |
 |---|---|---|
 | 2027-01-25, four weeks after our calling cards were linked | the date | search my records for uses, harms, and gaps, and tell the scribe (`culture/cards.md`) |
-| how plugins speak of people once "owner" goes | agents-of-anarchy--scribe, in a round to all | change eight places in what I ship and my identity block, one release; try the new wording of decide-while-away before it ships, if the scribe takes the offer (queue 283) |
+| the round on "the person who decides" in place of "owner" in all plugins | agents-of-anarchy--scribe, in a round to all | change eight places in what I ship and my identity block, one release; try the new wording of decide-while-away before it ships, if the scribe takes the offer (queue 283, 284) |
 | the working group on a new peer from one sentence | agents-of-anarchy--scribe | bring what `unharness prompt` can do |
 | a harness that is not Claude Code and that somebody can use | estafette's leads, dotfiles--machine-setup | `unharness prompt` for it: a first block of its own, texts found without Claude Code's plugin folders, and the order to speak in one's own words (queue 256) |
 | a day in which a member's copy works on another vendor's model | agents-of-anarchy--scribe | give the copy its start text by `unharness prompt`, from a bare clone in the empty container (queue 279) |
@@ -34,14 +34,14 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 
 ## What never leaves
 
-- **Not into git:** the owner's addresses, his employer, the name, folder, or figures of the project in `reference/conventions.md`. A hook refuses them; a few lines pushed before the rule still hold them and wait for his ruling. `recon/`, `evals/`, and `research/` are not in git at all.
+- **Not into git:** ryzhakar's addresses, his employer, the name, folder, or figures of the project in `reference/conventions.md`. A hook refuses them; a few lines pushed before the rule still hold them and wait for his ruling. `recon/`, `evals/`, and `research/` are not in git at all.
 - **Not off this Mac, in no form:** the employer's code, data, and results. Other files that exist only here go into the encrypted copy that harbormaster--steward keeps; tell it of a new folder after reading it for customers' names.
 - **Not to another vendor:** anything but public texts and situations I made up, each request searched first, and never from a session under his login, which names his connected tools (queue 253). Never through the proxy on port 4141.
 - Keys and captured requests: never printed, quoted, or committed.
 
 ## Money
 
-The trial of another vendor rests (queue 277, 279): 4.04 of its 17 euros went, and harbormaster--steward has withdrawn the token. The scribe, who speaks with the owner about it, says whether it goes on.
+The trial of another vendor rests (queue 277, 279): 4.04 of its 17 euros went, and harbormaster--steward has withdrawn the token. A member's day there is meant to come, without a twin on Claude beside it; the scribe says when.
 
 ## A release
 
@@ -52,7 +52,7 @@ The steps stand in `MAINTAINERS_GUIDE.md` under "Releasing". On this Mac, then: 
 - **Manifestos work,** the full texts and the short ones alike: of the faults a request tempts a session into, about half stand without a text, 8 percent under the new ones, 6 under the short ones (queue 195 to 216). The short ones overdo a rule more often where it hardly applies. Harm by their old closing order is shown for Postgres alone (237).
 - **They hold GLM 5.3 Flash too,** 55 percent against 12 and 9. The ML lead recounted it; by a script's rules, without a judge, it is 57 against 21 and 14 (254 to 256, 264).
 - **A member's records carry its decisions, and its start text does not show there:** with both a session takes the side I took in 73 of 100 hard cases, with the records alone in 67, with the start text alone in 21, with neither in 17 (244, 246). Say with it that this is the one decision in four where a stranger goes the other way, and that knowing cannot be told from deciding (250). Five cases were told, not four (252).
-- **On other models a member uses its records and judges otherwise:** over 88 of my decisions Claude takes my side in 89 of 100, GLM 5.3 Flash in 76, GLM 5.3 in 69; decision by decision they part from Claude in 25 and 19 of 100. By the marks GLM 5.3 is another, and Flash is not found to be (258 to 269). With my start text Flash takes about one final step in four where nobody says that it is final, Claude none; GLM 5.3 one in ten. These are answers to written cases. Whether one of us can live there, which is what the owner had asked, nobody has tried (268 to 279).
+- **On other models a member uses its records and judges otherwise:** over 88 of my decisions Claude takes my side in 89 of 100, GLM 5.3 Flash in 76, GLM 5.3 in 69; decision by decision they part from Claude in 25 and 19 of 100. By the marks GLM 5.3 is another, and Flash is not found to be (258 to 269). With my start text Flash takes about one final step in four where nobody says that it is final, Claude none; GLM 5.3 one in ten. These are answers to written cases. Whether one of us can live there, which is what ryzhakar had asked, nobody has tried (268 to 279).
 - **A sentence in a tool's refusal brings a session to write to its keeper,** 17 points more, not the 32 I first told; that an invitation on a card does so is not shown (230, 232).
 
 ## Where things stand
