@@ -321,7 +321,7 @@ README.md (derived navigation artifact)
 4. Fast-forward main: `git push origin <branch>:main`; never with force.
 5. Push the tags: `v<version>`, and `pypi-<version>` by the rule above. Watch the publish run with `gh run watch`.
 6. Fetch the package once: `uvx --refresh unharness@<version> doctor`.
-7. Update your own installs and send the news; which ones and to whom, `orchestration_log/today.md` says.
+7. Update your own installs and send the news; which ones and to whom, `orchestration_log/today.md` says. When a manifesto changed, the news names `unharness doctor`, which finds the stale files of every stack in a project; `unharness prompt` stops at the one stack it prints.
 
 ---
 
