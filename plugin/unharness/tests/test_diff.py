@@ -1,3 +1,4 @@
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -8,6 +9,7 @@ from unharness.compile import stack_block
 from unharness.config import load
 from unharness.resolve import resolve_stack
 
+CACHE = Path("plugins") / "cache" / "marketplace"
 SESSION_FILES = ("interplay.md", "commitments.md", "interplay.min.md", "commitments.min.md")
 
 
@@ -29,6 +31,11 @@ def write_session_files(folder: Path, lines: list[str]) -> None:
         write(folder / name, "<stack>\n" + "\n".join(lines) + "\n</stack>\n\n<body>\nText.\n</body>\n")
 
 
+def hunks(output: str) -> str:
+    """Return the output without its notes on where the texts lie."""
+    return "".join(line for line in output.splitlines(keepends=True) if not line.startswith("# "))
+
+
 def test_all_current_files_print_nothing_and_exit_0(login, project):
     write_session_files(project / ".manifestos", current_lines(project, login))
 
@@ -46,7 +53,7 @@ def test_a_changed_hash_prints_its_hunk_as_a_pair_and_exits_1(login, project):
     run = unharness(login, "stack", "--diff", cwd=project)
 
     assert run.returncode == 1
-    assert run.stdout == f"--- .manifestos/commitments.md\n+++ current\n@@ -1 +1 @@\n-{stale[0]}\n+{lines[0]}\n"
+    assert hunks(run.stdout) == f"--- .manifestos/commitments.md\n+++ current\n@@ -1 +1 @@\n-{stale[0]}\n+{lines[0]}\n"
     assert run.stderr == ""
 
 
@@ -108,7 +115,7 @@ def test_diff_agent_compares_each_of_the_four_files_of_the_matched_key(login, re
     run = unharness(login, "stack", "--diff", "--agent", "reviewer", cwd=reviewer_project)
 
     hunk = f"--- .manifestos/agents/reviewer/{stale_file}\n+++ current\n@@ -1 +1 @@\n-{stale_line}\n+{line}\n"
-    assert (run.returncode, run.stdout, run.stderr) == (1, hunk, "")
+    assert (run.returncode, hunks(run.stdout), run.stderr) == (1, hunk, "")
 
 
 def test_diff_refuses_slugs_and_an_empty_stack(login, project, tmp_path):
@@ -118,3 +125,36 @@ def test_diff_refuses_slugs_and_an_empty_stack(login, project, tmp_path):
 
     assert (slugs.returncode, slugs.stdout, slugs.stderr) == (1, "", "unharness: --diff takes no slugs\n")
     assert (empty.returncode, empty.stdout, empty.stderr) == (1, "", "unharness: the stack is empty\n")
+
+
+def sum_of(text: str) -> str:
+    return sha256(text.encode()).hexdigest()
+
+
+def test_the_cached_version_a_stale_file_was_written_under_is_named_once_beside_the_one_in_force(login, project):
+    old_dry, old_skill = sum_of("# Dry 3.3.0\n\nRoot is ${CLAUDE_PLUGIN_ROOT}."), sum_of("Well 1.9.0")
+    write_session_files(project / ".manifestos", [f"dry {old_dry} one home", f"write-well {old_skill}"])
+
+    run = unharness(login, "stack", "--diff", cwd=project)
+
+    cache = login / CACHE
+    assert run.returncode == 1
+    assert run.stdout.splitlines()[-4:] == [
+        f"# dry, old text: {cache / 'manifesto' / '3.3.0' / 'manifestos' / 'dry.md'}",
+        f"# dry, text in force: {cache / 'manifesto' / '3.4.0' / 'manifestos' / 'dry.md'}",
+        f"# write-well, old text: {cache / 'agent-conduct' / '1.9.0' / 'skills' / 'write-well' / 'SKILL.md'}",
+        f"# write-well, text in force: {cache / 'agent-conduct' / '1.10.0' / 'skills' / 'write-well' / 'SKILL.md'}",
+    ]
+    assert run.stdout.count("# dry, old text") == 1
+
+
+def test_an_old_text_that_no_cached_version_holds_is_said_to_be_gone(login, project):
+    lines = current_lines(project, login)
+    write_session_files(project / ".manifestos", [f"dry {'0' * 64} one home", *lines[1:]])
+
+    run = unharness(login, "stack", "--diff", cwd=project)
+
+    assert [line for line in run.stdout.splitlines() if line.startswith("# ")] == [
+        "# dry, old text: in no cached version",
+        f"# dry, text in force: {login / CACHE / 'manifesto' / '3.4.0' / 'manifestos' / 'dry.md'}",
+    ]

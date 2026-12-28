@@ -102,7 +102,7 @@ def _resolve_element(element: Element, directory: Path, registry: Path | None, l
         element.name,
         element.purpose,
         body.replace(PLUGIN_ROOT_PLACEHOLDER, str(plugin_root)) if plugin_root else body,
-        sha256(body.encode()).hexdigest(),
+        _text_hash(body),
     )
 
 
@@ -146,25 +146,53 @@ def _unreadable(place: str | None, path: Path, reason: str) -> UnharnessError:
 
 def locate(element: Element, directory: Path, registry: Path | None, login: Path) -> tuple[Path, Path | None]:
     """Return the file the element names, and the plugin folder that ${CLAUDE_PLUGIN_ROOT} stands for, if any."""
-    kind = element.source_type or MANIFESTO_SOURCE
-    reference = element.reference or element.name
-    if kind == MANIFESTO_SOURCE:
-        plugin_root = manifesto_plugin_dir(registry, login)
-        return plugin_root / "manifestos" / f"{manifesto_slug(element)}.md", plugin_root
+    place = _place_in_plugin(element)
+    if place is not None:
+        plugin, inner = place
+        plugin_root = manifesto_plugin_dir(registry, login) if plugin == MANIFESTO_PLUGIN and manifesto_slug(element) else _highest_version_dir(login, plugin)
+        return plugin_root / inner, plugin_root
+    if element.source_type == SKILL_SOURCE:
+        return login / "skills" / element.reference / "SKILL.md", None
+    return directory / element.reference, None
+
+
+def cached_path(element: Element, text_hash: str, login: Path) -> Path | None:
+    """Return the file in the login's plugin cache whose text has the hash, in the highest version that holds it, None when none does or no plugin holds the element."""
+    place = _place_in_plugin(element)
+    if place is None:
+        return None
+    plugin, inner = place
+    paths = [version_dir / inner for version_dir in _version_dirs(login, plugin)]
+    return next((path for path in paths if path.is_file() and _text_hash(_body(path, f"element {element.name}")) == text_hash), None)
+
+
+def _place_in_plugin(element: Element) -> tuple[str, Path] | None:
+    """Return the plugin that holds the element and the file's place in it, None for a user skill or a file."""
+    slug = manifesto_slug(element)
+    if slug is not None:
+        return MANIFESTO_PLUGIN, Path("manifestos") / f"{slug}.md"
     plugin = skill_plugin(element)
-    if plugin is not None:
-        plugin_root = _highest_version_dir(login, plugin)
-        skill = reference.removeprefix(f"{plugin}{PLUGIN_SKILL_SEPARATOR}")
-        return plugin_root / "skills" / skill / "SKILL.md", plugin_root
-    if kind == SKILL_SOURCE:
-        return login / "skills" / reference / "SKILL.md", None
-    return directory / reference, None
+    if plugin is None:
+        return None
+    return plugin, Path("skills") / element.reference.removeprefix(f"{plugin}{PLUGIN_SKILL_SEPARATOR}") / "SKILL.md"
+
+
+def _text_hash(body: str) -> str:
+    return sha256(body.encode()).hexdigest()
+
+
+def _version_dirs(login: Path, plugin: str) -> list[Path]:
+    """Return the plugin's cached version folders, the highest first."""
+    return sorted(login.glob(_versions_pattern(plugin)), key=lambda version_dir: version_key(version_dir.name), reverse=True)
+
+
+def _versions_pattern(plugin: str) -> str:
+    return f"plugins/cache/*/{plugin}/*"
 
 
 def _highest_version_dir(login: Path, plugin: str) -> Path:
     """Return the plugin's highest cached version folder, or the pattern that matched none."""
-    pattern = f"plugins/cache/*/{plugin}/*"
-    return max(login.glob(pattern), key=lambda version_dir: version_key(version_dir.name), default=login / pattern)
+    return next(iter(_version_dirs(login, plugin)), login / _versions_pattern(plugin))
 
 
 def version_key(version: str) -> tuple[int, ...]:

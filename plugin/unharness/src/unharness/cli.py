@@ -11,6 +11,7 @@ from unharness.compile import (
     SessionFiles,
     agent_files,
     compile_prompt,
+    recorded_hashes,
     session_file_diff,
     stack_view,
 )
@@ -19,6 +20,7 @@ from unharness.config import (
     EMPTY_STACK_MESSAGE,
     Agent,
     Config,
+    Element,
     UnharnessError,
     agent_path,
     empty_key_message,
@@ -42,6 +44,9 @@ from unharness.launch import (
 )
 from unharness.resolve import (
     PLUGINS_VERB,
+    Document,
+    cached_path,
+    locate,
     login_dir,
     manifesto_elements,
     manifesto_plugin_dir,
@@ -205,10 +210,23 @@ def _diff(arguments: argparse.Namespace, login: Path) -> int:
     agent, key = _agent_to_bind(config, arguments.agent)
     documents = resolve_stack(agent.stack, config.directory, config.registry, login)
     names = [name for minified in (False, True) for name in _session_files(key, minified).paths]
-    differences = [line for name in names for line in session_file_diff(name, read_if_present(config.directory / name), documents)]
+    texts = {name: read_if_present(config.directory / name) for name in names}
+    differences = [line for name, text in texts.items() for line in session_file_diff(name, text, documents)]
     if differences:
-        print("\n".join(differences))
+        recorded = [recorded_hashes(text) for text in texts.values()]
+        print("\n".join([*differences, *_text_notes(agent.stack, documents, recorded, config, login)]))
     return 1 if differences else 0
+
+
+def _text_notes(elements: list[Element], documents: list[Document], recorded: list[dict[str, str]], config: Config, login: Path) -> list[str]:
+    """Return, for each element whose text a session file records under another hash, where that old text lies and where the one in force does."""
+    notes = []
+    for element, document in zip(elements, documents):
+        old_hashes = dict.fromkeys(hashes[element.name] for hashes in recorded if hashes.get(element.name, document.sha256) != document.sha256)
+        notes += [f"# {element.name}, old text: {cached_path(element, old, login) or 'in no cached version'}" for old in old_hashes]
+        if old_hashes:
+            notes.append(f"# {element.name}, text in force: {locate(element, config.directory, config.registry, login)[0]}")
+    return notes
 
 
 def _output(arguments: argparse.Namespace, login: Path) -> str:

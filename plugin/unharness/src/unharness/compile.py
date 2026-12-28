@@ -106,6 +106,12 @@ def session_file_diff(file_name: str, text: str | None, documents: list[Document
     ))
 
 
+def recorded_hashes(text: str | None) -> dict[str, str]:
+    """Return the hash recorded for each element in the session file's stack block, none when the file is absent or has no block."""
+    recorded = STACK_BLOCK.match(text or "")
+    return dict(line.split(" ")[:2] for line in recorded.group(1).split("\n") if " " in line) if recorded else {}
+
+
 def element_quotes(text: str, documents: list[Document]) -> list[tuple[str, str, bool]]:
     """Return the element, the words, and whether the element still holds them, for each quote the text takes from a document, its line breaks left aside."""
     texts = {document.name: _on_one_line(document.text) for document in documents}
