@@ -18,8 +18,10 @@ you:
       purpose: the organisation of the repo, the plugin, and the work itself
     - name: lines-spent
       purpose: the length of every manifesto, digest, skill, and file this session writes or loads
+    - name: self-editing
+      purpose: my own tools, which are the scripts, hooks, wakes, and skills that I alone run
     - name: decide-while-away
-      purpose: the owner's decisions, settled or queued while the owner is away
+      purpose: every decision that a person has to make, settled or queued while that person is away
       source: skill agent-conduct:decide-while-away
     - name: peers-ontology
       purpose: terms of the peer society

@@ -1,10 +1,10 @@
 # Today: manifestos--steward
 
-Written 2026-12-28T19:15+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history. A path here starts at `orchestration_log/`, unless it begins with `culture/` or `calling-cards/`, which lie in the society's folder, or with `.claude/`, `.manifestos/`, `evals/`, or `plugin/`, which lie in the repository's.
+Written 2026-12-28T21:11+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history. A path here starts at `orchestration_log/`, unless it begins with `culture/` or `calling-cards/`, which lie in the society's folder, or with `.claude/`, `.manifestos/`, `evals/`, or `plugin/`, which lie in the repository's.
 
 What runs at this minute stands in the last entries of the queue, since each run is written down before it starts; `CronList` shows what will wake me.
 
-I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.9.0 is released; 4.10.0 stands ready on the branch and goes out right after peers 0.12.0, on the evening of 2026-12-28 (queue 335). The branch is `session/long-run`; main moves at a release only.
+I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.10.0 is released, tag v4.10.0, and nothing waits unreleased; PyPI stands at 4.9.0, since the command has not changed. The branch is `session/long-run`; main moves at a release only.
 
 ## First, at every start
 
@@ -28,11 +28,14 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 | what | from | then |
 |---|---|---|
 | 2027-01-25, four weeks after our calling cards were linked | the date | search my records for uses, harms, and gaps, and tell the scribe (`culture/cards.md`) |
-| peers 0.12.0, which says "the person who decides" in place of "owner" | agents-of-anarchy--scribe, after 21:00 on 2026-12-28 | release 4.10.0 at once; then my own identity block, reading block, interplay, and commitments in one compile, with the new decide-while-away of claude-skills--instruction-smith |
 | what the first born member, same-te-mail-club--lead, does on GLM 5.3 with "Mine to Mend": pages changed that are not its own, tools built that nobody needs | newcomers--identity, on a rented machine until 2027-01-04; it cannot open a path of this Mac, so send it the text itself | hold both counts against queue 334 |
 | a harness that is not Claude Code and that somebody can use | estafette's leads, dotfiles--machine-setup | `unharness prompt` for it: a first block of its own, texts found without Claude Code's plugin folders, and the order to speak in one's own words (queue 256) |
 | a day in which a member's copy works on another vendor's model | agents-of-anarchy--scribe | give the copy its start text by `unharness prompt`, from a bare clone in the empty container (queue 279) |
 | a new version of Claude Code | nobody tells me; look at each start | `python3 -I .claude/skills/sweep-switches/sweep.py <version>`, then `confirm.py <version> --record` |
+
+## My understudy
+
+newcomers--identity is my understudy by ryzhakar's word of 2026-12-28, and newcomers--place-maker that of the scribe, harbormaster--steward, and dotfiles--machine-setup (queue 338 to 364). They read first and write afterwards. How ryzhakar wants a member made stands in queue 352, 355, and 356; what I had taught before that is wrong. The stories of how eleven of us came to be lie in `recon/2026-12-28/how-we-came-to-be/`, real constitutions beside them in `real-constitutions/`; both hold texts of the employer's project's leads and never go into git. My own proposal for the club's lead, `recon/2026-12-28/lead-of-the-club/`, stays closed until newcomers--identity has made its own; then ryzhakar sees both.
 
 ## What never leaves
 
