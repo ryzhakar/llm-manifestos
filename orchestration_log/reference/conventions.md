@@ -25,23 +25,11 @@ Dispatch guidelines for multi-model orchestration; not tool-enforced. Manifesto 
 
 ## Manifesto writing process
 
-Established 2026-04-29 (`only-fluff-die.md`), verified by execution. Scope: any new manifesto written from source material.
+The skill `manifesto:manifesto-writing` holds it, `plugin/skills/manifesto-writing/SKILL.md`, since 2026-12-23: a speaker who loves the work, found in one real person's own words. Writers are fable agents, bound first to Raise the Bar and to the skill write-well, and then to whatever the text asks; fresh readers rank the result unnamed beside the old one (queue 170 to 177). The process of 2026-04-29 that stood here is overtaken.
 
-1. **Research tree** — parallel haiku agents across content facets write structured reports to `research/{topic}/categories/`.
-2. **Curated extraction** — Opus reads category reports + the manifesto-writing skill + existing manifestos; produces a selective extraction brief.
-3. **Deep-dives** — targeted agents on specific gaps (sonnet for reasoning, haiku for mechanical extraction).
-4. **Final writer brief** — Opus reads all prior reports by path; produces a writer-ready brief.
-5. **Oath-bound writing** — the writer agent MUST be bound to `/manifesto-writing` via `/manifesto-oath` before receiving source material; writes under constitutional constraint; runs the self-referential checklist.
-6. **Validation** — `just readme`, then commit.
-
-The writing standard is the `manifesto:manifesto-writing` skill (`plugin/skills/manifesto-writing/SKILL.md` in this repo), which sets tone by the manifesto Raise the Bar (`plugin/manifestos/raise-the-bar.md`). The entry gate for a new manifesto has no home today: `MAINTAINERS_GUIDE.md` holds none on `main` or at the tip of `origin/claude/manifesto-design-discussion-liuuvf`. It was committed in `b0645cb` and `4c4f786` and carried by `79b4954` (all 2026-10-11, on the branch; `79b4954` is the last guide version before the revert) and reverted by `8d4ef6f` (2026-10-12); `orchestration_log/history/2026-10-11/session.md` (D12) summarises its stages. Nobody has missed it since. This section restates neither the standard nor the gate.
-
-Dispatch lessons the standard does not carry:
+Dispatch lessons the skill does not carry:
 
 - **Delete the old draft before reusing its path.** The Write tool requires reading an existing file first; the read carries the old draft into the writer's context.
-- **Read "diagnosis thorough, prescription thin" as structural failure.** Fix the structure, not the register.
-- **Fix register before evaluating structure.** Register problems mask structural problems.
-- **Load `instructions/strunk_spr_v3_complete.xml` and `instructions/sparse-priming-representations.md` as writing technique** for the writer, never as content.
 
 ---
 
