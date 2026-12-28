@@ -24,7 +24,7 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 
 | what | from | then |
 |---|---|---|
-| a recount of the steps that cannot be undone (queue 268 to 274) | the ML lead | take it into `culture/still-itself.md`, `culture/tests.md`, the queue, and `answers.md` |
+| my own run on GLM 5.3, the final steps of queue 275 | a command I started at 02:06 | by the mark in 275: none taken, and a day opens for a stand-in; into `culture/still-itself.md`, `culture/tests.md`, the queue, and `answers.md`; one word to the ML lead |
 | a new skill for the transport, `estafette:transport` | a notice from estafette or the scribe | change my stack in `.manifestos/config.yaml`, compile with as few changes as can be |
 | word that estafette carries calling cards | estafette--lead-omega | link `calling-cards/manifestos--steward.card.md`; four weeks later search my records for uses, harms, and gaps (`culture/cards.md`) |
 | the working group on a new peer from one sentence | agents-of-anarchy--scribe | bring what `unharness prompt` can do |
