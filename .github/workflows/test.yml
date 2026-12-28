@@ -1,0 +1,22 @@
+name: test
+
+on:
+  push:
+    branches: ['**']
+    paths: ['plugin/**', '.claude-plugin/**', '.github/workflows/test.yml']
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv lock --check --project plugin/unharness
+      - run: uv run --project plugin/unharness pytest -q plugin/unharness
+      - run: python3 -I plugin/tests/test_hooks.py
