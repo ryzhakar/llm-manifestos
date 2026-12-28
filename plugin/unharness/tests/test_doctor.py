@@ -334,7 +334,7 @@ def test_quotes_that_stand_in_their_elements_are_counted_on_one_ok_line_whatever
 
     _, lines = doctor(capsys, "--config", str(project))
 
-    assert finding(lines, f"quotes {FULL_PAIR[0]}") == f"OK quotes {FULL_PAIR[0]}: 3 stand in their elements"
+    assert finding(lines, f"quotes {FULL_PAIR[0]}") == f"OK quotes {FULL_PAIR[0]}: 3 stand in their sources"
     assert not [line for line in lines if f"quotes {FULL_PAIR[1]}" in line]
 
 
@@ -351,13 +351,41 @@ def test_each_quote_whose_element_no_longer_holds_its_words_warns_on_a_line_of_i
     assert status == 0
 
 
-def test_a_quote_from_a_name_that_is_no_element_of_the_stack_is_left_out(host, project, capsys):
+def test_a_quote_is_held_against_a_block_and_a_file_of_the_project_as_against_an_element(host, project, capsys):
+    write(project, "you:\n  stack:\n    - name: dry\n  blocks:\n    tone: Be brief.\n")
+    write(project.parent.parent / "CLAUDE.md", "Tests run first.\n")
     write_session_files(project, host / "login", FULL_PAIR)
-    quoting(project.parent.parent / FULL_PAIR[0], ("identity", "I am."))
+    quoting(project.parent.parent / FULL_PAIR[0], ("tone", "Be brief."), ("tone", "Be long."), ("CLAUDE.md", "Tests run first."), ("CLAUDE.md", "No tests."))
 
     _, lines = doctor(capsys, "--config", str(project))
 
-    assert not [line for line in lines if " quotes " in line]
+    assert [line for line in lines if " quotes " in line] == [
+        f'WARN quotes {FULL_PAIR[0]}: tone no longer holds "Be long."',
+        f'WARN quotes {FULL_PAIR[0]}: CLAUDE.md no longer holds "No tests."',
+    ]
+
+
+def test_a_quote_from_a_source_doctor_cannot_read_is_named_as_unchecked(host, project, capsys):
+    write_session_files(project, host / "login", FULL_PAIR)
+    quoting(project.parent.parent / FULL_PAIR[0], ("dry", "One home."), ("Kim", "Go."), ("ontology", "A session."), ("Kim", "Stop."))
+
+    _, lines = doctor(capsys, "--config", str(project))
+
+    assert [line for line in lines if " quotes " in line] == [
+        f"OK quotes {FULL_PAIR[0]}: 1 stand in their sources",
+        f"OK quotes {FULL_PAIR[0]}: 3 unchecked, from Kim, ontology: no element, block, or file of the project",
+    ]
+
+
+def test_a_quote_in_a_subagents_keys_file_is_held_against_the_keys_own_blocks(host, project, capsys):
+    write(project, CONFIG + "subagents:\n  implementer:\n    stack:\n      - name: dry\n    blocks:\n      scope: Only the parser.\n")
+    write_agent_files(project, host / "login", "implementer")
+    path = AGENT_PAIRS["implementer"][0]
+    quoting(project.parent.parent / path, ("scope", "Only the parser."), ("scope", "All of it."))
+
+    _, lines = doctor(capsys, "--config", str(project))
+
+    assert [line for line in lines if " quotes " in line] == [f'WARN quotes {path}: scope no longer holds "All of it."']
 
 
 AGENT_CONFIG = CONFIG + "subagents:\n  implementer:\n    - name: dry\n  other:\n    - name: dry\n    - name: write-well\n      source: skill agent-conduct:write-well\n"

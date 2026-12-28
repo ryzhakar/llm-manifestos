@@ -15,7 +15,8 @@ from unharness.compile import (
     SessionFiles,
     agent_files,
     compile_prompt,
-    element_quotes,
+    on_one_line,
+    quotes,
     session_file_problem,
 )
 from unharness.config import (
@@ -160,7 +161,7 @@ def doctor(
         *_digest_findings(config.you.stack, stack, config.directory, plugin, mode, loads_you),
         _cover_finding(config.you.stack, stack, config.directory, plugin, mode, flag_error, loads_you),
         *_session_findings(stack, config.directory, MAIN_PAIRS, loaded_pair if loads_you else None),
-        *_quote_findings(stack, config.directory, MAIN_PAIRS),
+        *_quote_findings([*stack, *[document for _, document in you_block_outcomes if document]], config.directory, MAIN_PAIRS),
     ]
     size = [] if stack is None else [
         _prompt_size_finding(config.you.stack, stack, config.directory, plugin, [document for _, document in you_block_outcomes if document]),
@@ -240,12 +241,12 @@ def _subagent_findings(
     return [
         finding
         for key, agent in config.subagents.items()
-        for finding in _key_findings(key, agent.stack, config, login, loaded_pair, mode, key == matched)
+        for finding in _key_findings(key, agent.stack, _loading_blocks(agent.blocks, key, config.directory), config, login, loaded_pair, mode, key == matched)
     ]
 
 
 def _key_findings(
-    key: str, elements: list[Element], config: Config, login: Path, loaded_pair: SessionFiles, mode: DigestMode | None, is_matched: bool,
+    key: str, elements: list[Element], blocks: list[Document], config: Config, login: Path, loaded_pair: SessionFiles, mode: DigestMode | None, is_matched: bool,
 ) -> list[Finding]:
     """Report the first problem in the key's elements or their empty list, else the matched key's cover refusal under a mode, else the first FAIL among its four files, else their first WARN, else that all is current; then the quotes of its files."""
     name = f"stack subagents.{key}"
@@ -260,13 +261,13 @@ def _key_findings(
             return [Finding(Status.FAIL, name, refusal)]
     full, minified = MAIN_PAIRS
     key_pairs = agent_files(full, key), agent_files(minified, key)
-    quotes = _quote_findings(documents, config.directory, key_pairs)
+    quoted = _quote_findings([*documents, *blocks], config.directory, key_pairs)
     findings = _session_findings(documents, config.directory, key_pairs, agent_files(loaded_pair, key) if is_matched else None)
     for status in (Status.FAIL, Status.WARN):
         for finding in findings:
             if finding.status is status:
-                return [Finding(status, name, finding.detail), *quotes]
-    return [Finding(Status.OK, name, f"{len(documents)} elements resolved; session files current"), *quotes]
+                return [Finding(status, name, finding.detail), *quoted]
+    return [Finding(Status.OK, name, f"{len(documents)} elements resolved; session files current"), *quoted]
 
 
 def _cover_refusal(elements: list[Element], documents: list[Document], directory: Path, plugin: Path, mode: DigestMode) -> str | None:
@@ -285,6 +286,12 @@ def _subagent_block_findings(config: Config, matched: str | None) -> list[Findin
         for key, agent in config.subagents.items()
         for block in agent.blocks
     ]
+
+
+def _loading_blocks(blocks: Sequence[Block], key: str, directory: Path) -> list[Document]:
+    """Return the Document of each of the key's blocks that loads."""
+    outcomes = [_block_outcome(block, agent_path(key), directory, loaded=False) for block in blocks]
+    return [document for _, document in outcomes if document]
 
 
 def _block_outcome(block: Block, agent_label: str, directory: Path, loaded: bool) -> tuple[Finding, Document | None]:
@@ -384,16 +391,30 @@ def _session_findings(
 
 
 def _quote_findings(documents: list[Document], directory: Path, pairs: tuple[SessionFiles, SessionFiles]) -> list[Finding]:
-    """Report, for each session file that quotes the stack's elements, each quote whose element no longer holds its words, else how many stand."""
+    """Report, for each session file, each quote whose source no longer holds its words, else how many stand; then the quotes whose source is none of the documents and no file of the project."""
     findings = []
     for path in [path for pair in pairs for path in pair.paths]:
-        quotes = element_quotes(read_if_present(directory / path) or "", documents)
-        lost = [f'{element} no longer holds "{words}"' for element, words, stands in quotes if not stands]
+        found = quotes(read_if_present(directory / path) or "")
+        texts = {source: _source_text(source, documents, directory) for source, _ in found}
+        readable = [(source, words) for source, words in found if texts[source] is not None]
+        lost = [f'{source} no longer holds "{words}"' for source, words in readable if words not in texts[source]]
         name = f"quotes {path}"
         findings += [Finding(Status.WARN, name, detail) for detail in lost]
-        if quotes and not lost:
-            findings.append(Finding(Status.OK, name, f"{len(quotes)} stand in their elements"))
+        if readable and not lost:
+            findings.append(Finding(Status.OK, name, f"{len(readable)} stand in their sources"))
+        unread = [source for source, text in texts.items() if text is None]
+        if unread:
+            count = len(found) - len(readable)
+            findings.append(Finding(Status.OK, name, f"{count} unchecked, from {', '.join(unread)}: no element, block, or file of the project"))
     return findings
+
+
+def _source_text(source: str, documents: list[Document], directory: Path) -> str | None:
+    """Return on one line the text a quote names as its source, an element or a block by its name or a file by its path in the project, None for any other."""
+    text = next((document.text for document in documents if document.name == source), None)
+    if text is None and (directory / source).is_file():
+        text = (directory / source).read_text(encoding="utf-8", errors="replace")
+    return None if text is None else on_one_line(text)
 
 
 def _preamble_finding(directory: Path) -> Finding:

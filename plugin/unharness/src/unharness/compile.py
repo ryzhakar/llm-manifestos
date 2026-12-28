@@ -112,14 +112,13 @@ def recorded_hashes(text: str | None) -> dict[str, str]:
     return dict(line.split(" ")[:2] for line in recorded.group(1).split("\n") if " " in line) if recorded else {}
 
 
-def element_quotes(text: str, documents: list[Document]) -> list[tuple[str, str, bool]]:
-    """Return the element, the words, and whether the element still holds them, for each quote the text takes from a document, its line breaks left aside."""
-    texts = {document.name: _on_one_line(document.text) for document in documents}
-    quotes = [(name, _on_one_line(words)) for name, words in QUOTE.findall(text) if name in texts]
-    return [(name, words, words in texts[name]) for name, words in quotes]
+def quotes(text: str) -> list[tuple[str, str]]:
+    """Return the source and the words of each quote in the text, on one line."""
+    return [(source, on_one_line(words)) for source, words in QUOTE.findall(text)]
 
 
-def _on_one_line(text: str) -> str:
+def on_one_line(text: str) -> str:
+    """Return the text with each run of whitespace made one space."""
     return " ".join(text.split())
 
 
