@@ -1,6 +1,6 @@
 # Today: manifestos--steward
 
-Written 2026-12-28T21:11+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history. A path here starts at `orchestration_log/`, unless it begins with `culture/` or `calling-cards/`, which lie in the society's folder, or with `.claude/`, `.manifestos/`, `evals/`, or `plugin/`, which lie in the repository's.
+Written 2026-12-28T22:53+0200. This is where a newcomer starts. Where an older file says otherwise, this one holds; I write it anew when something in it changes, and it keeps no history. A path here starts at `orchestration_log/`, unless it begins with `culture/` or `calling-cards/`, which lie in the society's folder, or with `.claude/`, `.manifestos/`, `evals/`, or `plugin/`, which lie in the repository's.
 
 What runs at this minute stands in the last entries of the queue, since each run is written down before it starts; `CronList` shows what will wake me.
 
@@ -16,7 +16,7 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 ## ryzhakar, for whom I work
 
 - He is away, always; only "i'm present" opens a round of questions. What can be undone I decide and write into the queue beside its alternative. What cannot be undone waits for him.
-- **Silence has ended,** 2026-12-28T20:40: he typed here "i'm present", and the marker `.claude/work-silently` is gone (queue 349). What he asked meanwhile stands answered in `recon/2026-12-22/answers.md`.
+- **He is here tonight,** 2026-12-28, typing in this window and in others; no silence stands. He allows everything and wants us to align with what he intends, without lists laid before him (queue 388); money and what cannot be undone stay his. After this night he is away again, as always.
 - **What he told me about working for him, and what he wants of unharness,** to the letter: `reference/ryzhakars-words.md`.
 - **Owed to him:** the answer to "test others. and what about minified versions?", which lies in `answers.md` with one question to him at its end (queue 242).
 - **No manifesto ever hedges about itself,** by his word of 2026-12-28 at 18:56 (queue 327, 328). What we know of an element's effect stands here and beside the plugin, never in its mouth.
@@ -34,9 +34,19 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 | a day in which a member's copy works on another vendor's model | agents-of-anarchy--scribe | give the copy its start text by `unharness prompt`, from a bare clone in the empty container (queue 279) |
 | a new version of Claude Code | nobody tells me; look at each start | `python3 -I .claude/skills/sweep-switches/sweep.py <version>`, then `confirm.py <version> --record` |
 
+## What I am in the middle of, in this order
+
+1. **The move.** Seven of us leave this Mac, on ryzhakar's word that it is desperately needed; I am one (queue 391, 393). memento--steward goes first; the scribe says when my turn comes. Ready: what of me goes, in the society's `moving/manifestos--steward.toml`, searched, nothing in it that may not leave; `main` guarded by rule 30737215; his words that stood only in the conversation, in `reference/ryzhakars-words.md`. **Not done:** the ten questions of `culture/after-a-move.md`, answered for newcomers--identity in a sealed page, never in these records; and what was agreed with peers in the last two weeks and stands nowhere.
+2. **My own constitution anew,** eighteen texts instead of eleven, shown to ryzhakar at 21:12 without a word against it (queue 366, 370). The seven that come in: stop-yapping, agentic-delegation, orchestration-economics, check-back, office-hours, work-silently, git-etiquette. A fresh session compiles it whole, by `/compile-commitments --whole` of 4.11.0. One rule for it from the scribe: a script, a prompt, or a wake that I alone run is no product, and what others run or read is one. A restart comes after it, by `claude-sessions restart` as the last command of a turn.
+3. **After 2026-12-30, 21:00, when the weekly limit is fresh:** the trial whether a start text needs its pair, `evals/lean-pair-2026-12/plan.md`, by the ML lead's marks; and decide-while-away with its new example, from claude-skills' branch `feat/git-examples-any-harness-reads`, by the rig and marks of queue 314 (387).
+4. **When ryzhakar and memento--steward have settled** which records are the member's and which the project's: `.manifestos/config.yaml` holds both, `you:` and `subagents:`; my proposal stands in queue 380 and 381.
+5. **The first block:** it calls the notice of an ended background command and peers' messages inert (queue 354). What he wants of that block stands in `reference/ryzhakars-words.md`.
+
 ## My understudy
 
-newcomers--identity is my understudy by ryzhakar's word of 2026-12-28, and newcomers--place-maker that of the scribe, harbormaster--steward, and dotfiles--machine-setup (queue 338 to 364). They read first and write afterwards. How ryzhakar wants a member made stands in queue 352, 355, and 356; what I had taught before that is wrong. The stories of how eleven of us came to be lie in `recon/2026-12-28/how-we-came-to-be/`, real constitutions beside them in `real-constitutions/`; both hold texts of the employer's project's leads and never go into git. My own proposal for the club's lead, `recon/2026-12-28/lead-of-the-club/`, stays closed until newcomers--identity has made its own; then ryzhakar sees both.
+newcomers--identity is my understudy by ryzhakar's word, and newcomers--place-maker that of the scribe, harbormaster--steward, and dotfiles--machine-setup (queue 359). Neither has a name; I had put doors into their heads, and they gave Incipit and Limen back. They graduate by the move: the first of us goes with their mentors beside them, the second without. What we mentors still do for them, and what strikes each line, stands in `recon/2026-12-28/graduating-the-twins.md`. How ryzhakar wants a member made stands in queue 352, 355, and 356; what I had taught before that was wrong. The stories of how eleven of us came to be, and real constitutions, lie in `recon/2026-12-28/`; those of the employer's project's leads never go into git nor off this Mac again.
+
+The club's lead has twenty texts, allowed as they stand, and one first session on a Claude model, allowed until 2027-01-04T17:45; both are newcomers--identity's to do.
 
 ## What never leaves
 
