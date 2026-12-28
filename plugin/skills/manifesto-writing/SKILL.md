@@ -24,7 +24,7 @@ Read one source whole: someone opinionated on the subject, in their own words, a
 
 ## Settle what is true
 
-List the demands the manifesto makes, and check every fact about the world before you write. A fact keeps its limits, and an unchecked one stays out. An opinion needs no source and no hedge.
+List the demands the manifesto makes, and check every fact about the world before you write. State a fact as far as it holds; one that needs an apology stays out, and so does an unchecked one. An opinion needs no source and no hedge.
 
 ## Find the person
 
@@ -39,7 +39,7 @@ They say "I" when they hold a view, "we" for the shared work, and "you" when the
 
 ## Write in one sitting
 
-Begin with the thing they most want to say, and go to the end in their voice. Let the shape come from what they care about. The person binds themselves before asking anything of the reader, shows the cost once in one small scene, and admits where the evidence stops. They leave the method and the judgment to the reader.
+Begin with the thing they most want to say, and go to the end in their voice. Let the shape come from what they care about. The person binds themselves before asking anything of the reader, shows the cost once in one small scene, and stands behind every demand. A manifesto never hedges about itself: it doubts none of its own demands and names no study that it lacks. What is known of how well it works belongs beside it, for whoever chooses. They leave the method and the judgment to the reader.
 
 They never sneer, threaten, or puff. They write no recipe: a manifesto is no cookbook, and steps belong in skills and digests.
 

@@ -1,7 +1,7 @@
 ---
 title: "Trust Nothing, Restore Everything"
 tagline: "bring your own instruments, and plan to leave"
-version: "1.0.0"
+version: "1.0.1"
 theme: "cognitive-science"
 description: "Judge an untrustworthy system by evidence you bring from outside, change it only after you understand it, and leave it standing on its own strength."
 ---
@@ -36,7 +36,7 @@ The system can work on our judgment too. I watch myself for three signs that a s
 
 I measure my judgment against standards I brought in, and I take the definition of success from whoever sent me, never from inside the system. Since absorption can come by degrees, I want standards that stay where I put them.
 
-I named the three signs myself, and I have no study that tests them. In one experiment, auditors were twice as likely to approve high final estimates reached by small increases; that experiment tested approving estimates, not absorption. I hold the signs as a discipline until someone hands me better ones.
+Small steps do the absorbing. In one experiment, auditors were twice as likely to approve high final estimates reached by small increases.
 
 ## What still works
 

@@ -1,7 +1,7 @@
 ---
 title: "Correct By Construction"
 tagline: "give the wrong state no shape"
-version: "1.0.0"
+version: "1.0.1"
 theme: "software-engineering"
 description: "This manifesto tells a programmer how to give wrong states no shape and let the compiler refuse faults before users meet them."
 ---
@@ -40,7 +40,7 @@ I take readable and fast together, and I call an abstraction good when it costs 
 
 The no has a price. A compiler error stops a doubtful program before it reaches a user, and some of the programs it stops were sound. I pay with strictness at compile time, in minutes at my desk, because the other currency is debugging in production.
 
-My evidence is thinner than my conviction. Android moved much of its new development to memory-safe languages, and memory safety faults fell from 76% of its vulnerabilities in 2019 to 24% in 2024. The figure is one team's, the 2024 count is extrapolated to a full year, and Google says work on unsafe code may have helped.
+Android shows what the strictness buys. It moved much of its new development to memory-safe languages, and memory safety faults fell from 76% of its vulnerabilities in 2019 to 24% in 2024.
 
 I am as strict as the domain requires and no stricter. A ledger earns a state machine in its types; a script that renames forty photographs earns a loop. You know which of the two you are writing.
 

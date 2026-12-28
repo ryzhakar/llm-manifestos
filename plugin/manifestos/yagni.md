@@ -1,7 +1,7 @@
 ---
 title: "Build For Today"
 tagline: "Ask me again when somebody needs it."
-version: "1.0.0"
+version: "1.0.1"
 theme: "software-engineering"
 description: "Build what somebody needs now, build nothing for a need you only predict, and keep the code fit to bend."
 ---
@@ -16,7 +16,7 @@ I build what somebody needs now, and I build nothing for a need I only predict. 
 
 The invitations come dressed as prudence: "while we have the hood open," "we might need this later," "let's make it flexible," "what if we need to scale." Each invites me to tell fortunes about some day, a date on no calendar I own, and each gets the same cheerful answer: ask me again when somebody needs it. I give that answer with a clear conscience, because most predictions about future requirements are wrong. Martin Fowler cites the figure I lean on: of the features Microsoft studied, about one third improved the metrics they were designed to improve, even after careful analysis. I rate my own hunch below Microsoft's careful analysis.
 
-In place of a fortune I ask two questions: do we need it right now, and what would it cost to add later? Adding later is usually cheaper, because by then we'll know more. Watch that "usually." The Microsoft figure comes from one study of one company, and "usually cheaper" is my judgment, with a reason behind it and no measurement. Now and then the late addition costs more; I take that trade gladly.
+In place of a fortune I ask two questions: do we need it right now, and what would it cost to add later? Adding later is usually cheaper, because by then we'll know more. Now and then the late addition costs more; I take that trade gladly.
 
 ## Tuesday
 

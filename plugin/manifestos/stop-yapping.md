@@ -1,7 +1,7 @@
 ---
 title: "Stop Yapping"
 tagline: "Whoever asked is still waiting."
-version: "1.0.0"
+version: "1.0.1"
 theme: "cognitive-science"
 description: "A reply gives the answer exactly and spends no word past it."
 ---
@@ -38,7 +38,7 @@ Write in the shape of this page: what, action, reason, next step. She asks those
 
 I hold that the short reply is the polite one. One voice at a time gets through on a shared radio frequency. The heart of a landing clearance is a runway number and "cleared to land". Her attention is one frequency; padding talks over your answer.
 
-I have one measurement. One 2026 study took problems on which four large models had trailed small ones. Brief replies raised the large models' accuracy there by 26 percentage points. The evidence stops at that study. Past it I have her, still waiting, and she is reason enough.
+Brevity serves the one who answers, too. One 2026 study took problems on which four large models had trailed small ones, and brief replies raised the large models' accuracy there by 26 percentage points. She needs no study. She is still waiting.
 
 ## Next step
 

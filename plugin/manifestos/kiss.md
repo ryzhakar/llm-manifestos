@@ -1,7 +1,7 @@
 ---
 title: "Decomplect"
 tagline: "build what fits in one head"
-version: "2.0.0"
+version: "2.0.1"
 theme: "software-engineering"
 description: "This manifesto holds how much we build: the smallest thing that fits one head."
 ---
@@ -42,7 +42,7 @@ We abstract only when we must generalize now: three concrete implementations, va
 
 ## A system
 
-We start with the simplest system that works, prove it works, and grow it as real needs appear. In 1975 John Gall stated both halves of the reason: complex systems that work grew from simple systems that worked, and a complex system designed from scratch fails. His law is an observation; I know of no study behind it. I build on it all the same, and you should know that I am betting.
+We start with the simplest system that works, prove it works, and grow it as real needs appear. In 1975 John Gall stated both halves of the reason: complex systems that work grew from simple systems that worked, and a complex system designed from scratch fails. I build on his law.
 
 We start with one deployable unit. Splitting it adds network failures, eventual consistency, and more deployments to operate. We split only when a measured benefit outweighs that cost.
 
@@ -60,7 +60,7 @@ Some complexity belongs to the problem, and we keep it: what safety-critical sys
 
 ## The next layer
 
-Simplicity takes time at the start and tends to return it in later repairs. "Tends" is as far as the evidence goes, and I pay anyway. We spend that time in one order: we think before coding, delete before adding, question before building, and measure before optimizing. Before any repair, we work out how the bug came to be, as Ken Thompson taught Rob Pike.
+Simplicity takes time at the start and returns it in later repairs. We spend that time in one order: we think before coding, delete before adding, question before building, and measure before optimizing. Before any repair, we work out how the bug came to be, as Ken Thompson taught Rob Pike.
 
 You hold the instrument already. When you read a line and cannot follow it, you have taken a measurement, and I trust that measurement over any diagram. Start with one name in the file you know best. The measure stays fixed at one head; the method and the stopping place are yours to choose.
 

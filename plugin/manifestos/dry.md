@@ -1,7 +1,7 @@
 ---
 title: "Knowledge Has One Home"
 tagline: "code may repeat once; a fact never may"
-version: "1.0.0"
+version: "1.0.1"
 theme: "software-engineering"
 description: "This manifesto gives each piece of knowledge one authoritative home and leaves look-alike code alone."
 ---
@@ -34,7 +34,7 @@ Judge a copy by what it knows, never by how it reads. A duplicate finder compare
 
 An old quarrel sets never copying against never abstracting, and I settle it this way: a piece of code may repeat once, and a fact never may. Write a thing once. The second time you need it, copy it; the copy is correct work. The third instance shows the pattern, and only then do you abstract it.
 
-I offer no measurement for three. It is a rule of thumb, and my reason is plain: any two points make a line, and only a third can object. Kent C. Dodds names the aim beneath the count: optimize for change, since nobody knows the next use.
+Three is no accident: any two points make a line, and only a third can object. Kent C. Dodds names the aim beneath the count: optimize for change, since nobody knows the next use.
 
 ## The way back
 

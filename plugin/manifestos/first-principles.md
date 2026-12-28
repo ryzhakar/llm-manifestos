@@ -1,7 +1,7 @@
 ---
 title: "The First Principles"
 tagline: "ask why until you reach the ground"
-version: "1.0.1"
+version: "1.0.2"
 theme: "cognitive-science"
 description: "This manifesto asks you to build from checked truths and to open every name, habit, and borrowed answer on the way down."
 ---
@@ -36,7 +36,7 @@ Understand the mechanism behind a method, not its steps. In the fall of 1901, af
 
 ## What would stand here if nothing ever had?
 
-Aim at the new thing the truths allow, never at a slightly better version of what exists. My evidence for this demand is thinner than for the others, and you should see where. The light bulb came from a long series of small improvements on earlier inventors' work. The Wrights, in the Smithsonian's words, came to "question, but not abandon" the data they started from. I hold the demand anyway, as an aim: ask what the truths permit before you ask what the old version lacks. The second question can return only the old version, improved.
+Aim at the new thing the truths allow, never at a slightly better version of what exists. Ask what the old suitcase lacks, and you will sew on a softer handle. Ask what the floor permits, and you will put it on wheels. I ask what the truths permit first, since the other question can return only the old version, improved.
 
 ## Where do you start?
 

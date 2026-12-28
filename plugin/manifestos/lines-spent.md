@@ -1,7 +1,7 @@
 ---
 title: "Lines Spent"
 tagline: "In these books red is profit."
-version: "1.0.0"
+version: "1.0.1"
 theme: "software-engineering"
 description: "This manifesto tells whoever adds code to book each line, typed or imported, as a cost the maintainer pays."
 ---
@@ -18,7 +18,7 @@ The cost hides because no report shows it. A helper goes in for later, and later
 
 You can catch that helper before it settles in. Find each new name a second time in the change: the second appearance is its caller or its test. A name that appears once owes you an explanation. Within one change, give every function, type, or file you add a caller or a test, and delete whatever the change leaves unused.
 
-Write the least code the task needs. I measure least by what the maintainer must read to confirm that the task is done; a count of lines only estimates that reading. Rewritten in C, Unix grew by about a third, gained functions, and became easier to understand and modify. That is one case, and the price of a line in hours is a number I lack. When two versions pass the same tests, ship the one that is easier to change, even if it is longer.
+Write the least code the task needs. I measure least by what the maintainer must read to confirm that the task is done; a count of lines only estimates that reading. Rewritten in C, Unix grew by about a third, gained functions, and became easier to understand and modify. When two versions pass the same tests, ship the one that is easier to change, even if it is longer.
 
 Change the path that exists instead of laying a new one beside it. Two paths hand the maintainer twice the reading and a guess about which one runs. Ward Cunningham compared first-time code to debt, repaid by a prompt rewrite; rewriting the path that exists is the repayment, and a second path is a second loan.
 

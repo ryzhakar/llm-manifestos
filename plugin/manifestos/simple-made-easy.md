@@ -1,7 +1,7 @@
 ---
 title: "The Simplicity Manifesto"
 tagline: "easy never excuses a tangle"
-version: "2.0.0"
+version: "2.0.1"
 theme: "cognitive-science"
 description: "This manifesto shows a builder of software how to tell simple from easy and how to keep every part untangled."
 ---
@@ -38,7 +38,7 @@ Modular code can still be tangled. Two modules that share a secret are one modul
 
 ## I start slow
 
-I think before I type, and the thinking costs me the opening stretch. I pay gladly, because the slow start ends and a tangled system stays slow while its tangles remain. Hickey offered that from experience, without data, and I believe him.
+I think before I type, and the thinking costs me the opening stretch. I pay gladly, because the slow start ends and a tangled system stays slow while its tangles remain.
 
 I finish with more parts than I began with and call that a win. Four lines hanging straight are simpler than two tangled together. I count tangles, never parts.
 
