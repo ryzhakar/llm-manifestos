@@ -17,6 +17,7 @@ from unharness.config import (
 )
 from unharness.resolve import Document
 
+QUOTE = re.compile(r'<quote from="([^"\n]+)">(.*?)</quote>', re.S)
 STACK_BLOCK = re.compile(r"\A<stack>\n(.*?)\n</stack>\n*", re.S)
 DOUBLE_QUOTE = '"'
 SINGLE_QUOTE = "'"
@@ -103,6 +104,17 @@ def session_file_diff(file_name: str, text: str | None, documents: list[Document
     return list(difflib.unified_diff(
         recorded.group(1).split("\n"), _stack_lines(documents), fromfile=file_name, tofile=CURRENT_LABEL, lineterm="", n=0,
     ))
+
+
+def element_quotes(text: str, documents: list[Document]) -> list[tuple[str, str, bool]]:
+    """Return the element, the words, and whether the element still holds them, for each quote the text takes from a document, its line breaks left aside."""
+    texts = {document.name: _on_one_line(document.text) for document in documents}
+    quotes = [(name, _on_one_line(words)) for name, words in QUOTE.findall(text) if name in texts]
+    return [(name, words, words in texts[name]) for name, words in quotes]
+
+
+def _on_one_line(text: str) -> str:
+    return " ".join(text.split())
 
 
 def session_file_problem(file_name: str, text: str | None, documents: list[Document], fix_command: str) -> str | None:

@@ -15,6 +15,7 @@ from unharness.compile import (
     SessionFiles,
     agent_files,
     compile_prompt,
+    element_quotes,
     session_file_problem,
 )
 from unharness.config import (
@@ -159,6 +160,7 @@ def doctor(
         *_digest_findings(config.you.stack, stack, config.directory, plugin, mode, loads_you),
         _cover_finding(config.you.stack, stack, config.directory, plugin, mode, flag_error, loads_you),
         *_session_findings(stack, config.directory, MAIN_PAIRS, loaded_pair if loads_you else None),
+        *_quote_findings(stack, config.directory, MAIN_PAIRS),
     ]
     size = [] if stack is None else [
         _prompt_size_finding(config.you.stack, stack, config.directory, plugin, [document for _, document in you_block_outcomes if document]),
@@ -236,32 +238,35 @@ def _subagent_findings(
 ) -> list[Finding]:
     """Report each subagents key's stack in config order; the matched key's problems fail where the flags load them."""
     return [
-        _subagent_finding(key, agent.stack, config, login, loaded_pair, mode, key == matched)
+        finding
         for key, agent in config.subagents.items()
+        for finding in _key_findings(key, agent.stack, config, login, loaded_pair, mode, key == matched)
     ]
 
 
-def _subagent_finding(
+def _key_findings(
     key: str, elements: list[Element], config: Config, login: Path, loaded_pair: SessionFiles, mode: DigestMode | None, is_matched: bool,
-) -> Finding:
-    """Report the first problem in the key's elements or their empty list, else the matched key's cover refusal under a mode, else the first FAIL among its four files, else their first WARN, else that all is current."""
+) -> list[Finding]:
+    """Report the first problem in the key's elements or their empty list, else the matched key's cover refusal under a mode, else the first FAIL among its four files, else their first WARN, else that all is current; then the quotes of its files."""
     name = f"stack subagents.{key}"
     outcomes = [_resolve_element(element, config, login) for element in elements]
     problem = _elements_problem(outcomes, empty_key_message(key))
     if problem:
-        return Finding(Status.FAIL if is_matched else Status.WARN, name, problem)
+        return [Finding(Status.FAIL if is_matched else Status.WARN, name, problem)]
     documents = [document for _, document in outcomes]
     if is_matched and mode:
         refusal = _cover_refusal(elements, documents, config.directory, manifesto_plugin_dir(config.registry, login), mode)
         if refusal:
-            return Finding(Status.FAIL, name, refusal)
-    key_pairs = [agent_files(pair, key) for pair in MAIN_PAIRS]
+            return [Finding(Status.FAIL, name, refusal)]
+    full, minified = MAIN_PAIRS
+    key_pairs = agent_files(full, key), agent_files(minified, key)
+    quotes = _quote_findings(documents, config.directory, key_pairs)
     findings = _session_findings(documents, config.directory, key_pairs, agent_files(loaded_pair, key) if is_matched else None)
     for status in (Status.FAIL, Status.WARN):
         for finding in findings:
             if finding.status is status:
-                return Finding(status, name, finding.detail)
-    return Finding(Status.OK, name, f"{len(documents)} elements resolved; session files current")
+                return [Finding(status, name, finding.detail), *quotes]
+    return [Finding(Status.OK, name, f"{len(documents)} elements resolved; session files current"), *quotes]
 
 
 def _cover_refusal(elements: list[Element], documents: list[Document], directory: Path, plugin: Path, mode: DigestMode) -> str | None:
@@ -366,14 +371,29 @@ def _take_faulty_file(problem: str) -> None:
 
 
 def _session_findings(
-    documents: list[Document], directory: Path, pairs: Sequence[SessionFiles], loaded: SessionFiles | None,
+    documents: list[Document], directory: Path, pairs: tuple[SessionFiles, SessionFiles], loaded: SessionFiles | None,
 ) -> list[Finding]:
-    """Check each session file of the pairs against the stack, in order; loaded is the pair the prompt would load, None when it loads none of them."""
+    """Check each session file of the full pair, then of the minified one, against the stack; loaded is the pair the prompt would load, None when it loads neither, and an absent minified file is left out unless it is loaded, since nothing writes one unasked."""
+    full, _ = pairs
     return [
         _session_finding(path, pair.fix_command, directory, documents, loaded=pair == loaded)
         for pair in pairs
         for path in pair.paths
+        if pair in (full, loaded) or (directory / path).exists()
     ]
+
+
+def _quote_findings(documents: list[Document], directory: Path, pairs: tuple[SessionFiles, SessionFiles]) -> list[Finding]:
+    """Report, for each session file that quotes the stack's elements, each quote whose element no longer holds its words, else how many stand."""
+    findings = []
+    for path in [path for pair in pairs for path in pair.paths]:
+        quotes = element_quotes(read_if_present(directory / path) or "", documents)
+        lost = [f'{element} no longer holds "{words}"' for element, words, stands in quotes if not stands]
+        name = f"quotes {path}"
+        findings += [Finding(Status.WARN, name, detail) for detail in lost]
+        if quotes and not lost:
+            findings.append(Finding(Status.OK, name, f"{len(quotes)} stand in their elements"))
+    return findings
 
 
 def _preamble_finding(directory: Path) -> Finding:

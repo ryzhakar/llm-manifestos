@@ -285,13 +285,21 @@ def test_current_session_files_are_ok(host, project, capsys):
 
 
 @pytest.mark.parametrize("flags", [(), ("--minified",)])
-def test_an_absent_session_file_warns_with_the_command_that_writes_it_whatever_the_flags_and_exits_0(project, capsys, flags):
+def test_an_absent_full_file_warns_with_the_command_that_writes_it_whatever_the_flags_and_exits_0(project, capsys, flags):
     status, lines = doctor(capsys, "--config", str(project), *flags)
 
-    assert [finding(lines, name) for name in FULL_PAIR + MINIFIED_PAIR] == [
-        f"WARN {name}: {name} is missing; run {WRITING_SKILL}" for name in FULL_PAIR + MINIFIED_PAIR
-    ]
+    assert [finding(lines, name) for name in FULL_PAIR] == [f"WARN {name}: {name} is missing; run {WRITING_SKILL}" for name in FULL_PAIR]
     assert status == 0
+
+
+def test_an_absent_minified_file_warns_only_under_the_minified_flag_since_nothing_writes_it_unasked(project, capsys):
+    _, without_flag = doctor(capsys, "--config", str(project))
+    _, with_flag = doctor(capsys, "--config", str(project), "--minified")
+
+    assert not [line for line in without_flag if ".min.md" in line]
+    assert [finding(with_flag, name) for name in MINIFIED_PAIR] == [
+        f"WARN {name}: {name} is missing; run {WRITING_SKILL}" for name in MINIFIED_PAIR
+    ]
 
 
 def test_a_stale_session_file_reports_the_changed_element(host, project, capsys):
@@ -315,6 +323,43 @@ def test_under_the_minified_flag_a_stale_min_file_fails_and_a_stale_full_file_on
     assert finding(lines, full) == f"WARN {full}: {full} is stale (changed: dry, write-well); run {WRITING_SKILL}"
 
 
+def quoting(path: Path, *quotes: tuple[str, str]) -> None:
+    """Append one quote per (element, words) to the session file."""
+    path.write_text(path.read_text() + "".join(f'<quote from="{element}">{words}</quote>\n' for element, words in quotes))
+
+
+def test_quotes_that_stand_in_their_elements_are_counted_on_one_ok_line_whatever_their_line_breaks(host, project, capsys):
+    write_session_files(project, host / "login", FULL_PAIR)
+    quoting(project.parent.parent / FULL_PAIR[0], ("dry", "One home."), ("write-well", "Well."), ("dry", "Dry\n  One\nhome."))
+
+    _, lines = doctor(capsys, "--config", str(project))
+
+    assert finding(lines, f"quotes {FULL_PAIR[0]}") == f"OK quotes {FULL_PAIR[0]}: 3 stand in their elements"
+    assert not [line for line in lines if f"quotes {FULL_PAIR[1]}" in line]
+
+
+def test_each_quote_whose_element_no_longer_holds_its_words_warns_on_a_line_of_its_own_and_exits_0(host, project, capsys):
+    write_session_files(project, host / "login", FULL_PAIR)
+    quoting(project.parent.parent / FULL_PAIR[0], ("dry", "Two homes."), ("write-well", "Well."), ("write-well", "One home."))
+
+    status, lines = doctor(capsys, "--config", str(project))
+
+    assert [line for line in lines if " quotes " in line] == [
+        f'WARN quotes {FULL_PAIR[0]}: dry no longer holds "Two homes."',
+        f'WARN quotes {FULL_PAIR[0]}: write-well no longer holds "One home."',
+    ]
+    assert status == 0
+
+
+def test_a_quote_from_a_name_that_is_no_element_of_the_stack_is_left_out(host, project, capsys):
+    write_session_files(project, host / "login", FULL_PAIR)
+    quoting(project.parent.parent / FULL_PAIR[0], ("identity", "I am."))
+
+    _, lines = doctor(capsys, "--config", str(project))
+
+    assert not [line for line in lines if " quotes " in line]
+
+
 AGENT_CONFIG = CONFIG + "subagents:\n  implementer:\n    - name: dry\n  other:\n    - name: dry\n    - name: write-well\n      source: skill agent-conduct:write-well\n"
 AGENT_PAIRS = {key: tuple(f".manifestos/agents/{key}/{name}" for name in ("interplay.md", "commitments.md", "interplay.min.md", "commitments.min.md")) for key in ("implementer", "other")}
 
@@ -335,6 +380,18 @@ def test_a_subagents_key_with_current_session_files_is_ok_in_config_order_after_
     assert names[names.index("OK .manifestos/commitments.min.md") + 1:][:2] == ["OK stack subagents.implementer", "OK stack subagents.other"]
     assert finding(lines, "stack subagents.implementer") == "OK stack subagents.implementer: 1 elements resolved; session files current"
     assert finding(lines, "stack subagents.other") == "OK stack subagents.other: 2 elements resolved; session files current"
+
+
+def test_a_lost_quote_in_a_subagents_keys_file_warns_after_the_keys_line(host, project, capsys):
+    write(project, AGENT_CONFIG)
+    write_agent_files(project, host / "login", "implementer")
+    path = AGENT_PAIRS["implementer"][0]
+    quoting(project.parent.parent / path, ("dry", "Two homes."))
+
+    _, lines = doctor(capsys, "--config", str(project))
+
+    names = [line.split(": ")[0] for line in lines]
+    assert names[names.index("OK stack subagents.implementer") + 1] == f"WARN quotes {path}"
 
 
 def test_a_subagents_key_without_session_files_warns_with_the_path_and_the_keys_command(project, capsys):
@@ -541,8 +598,10 @@ def test_the_you_stack_only_warns_when_agent_names_another_stack(project, capsys
     assert finding(lines, "stack you").startswith("WARN stack you: element kiss did not resolve")
 
 
-@pytest.mark.parametrize("files_without_a_block", [(), FULL_PAIR + MINIFIED_PAIR], ids=["absent", "without-a-block"])
-def test_the_main_stacks_session_files_only_warn_when_agent_names_another_stack(host, project, capsys, files_without_a_block):
+@pytest.mark.parametrize(
+    ("files_without_a_block", "warned"), [((), FULL_PAIR), (FULL_PAIR + MINIFIED_PAIR, FULL_PAIR + MINIFIED_PAIR)], ids=["absent", "without-a-block"],
+)
+def test_the_main_stacks_session_files_only_warn_when_agent_names_another_stack(host, project, capsys, files_without_a_block, warned):
     write(project, AGENT_CONFIG)
     for name in files_without_a_block:
         write(project.parent.parent / name, FILE_WITHOUT_A_BLOCK)
@@ -551,7 +610,7 @@ def test_the_main_stacks_session_files_only_warn_when_agent_names_another_stack(
 
     status, lines = doctor(capsys, "--config", str(project), "--agent", "implementer")
 
-    assert [finding(lines, name).split(":")[0] for name in FULL_PAIR + MINIFIED_PAIR] == [f"WARN {name}" for name in FULL_PAIR + MINIFIED_PAIR]
+    assert [finding(lines, name).split(":")[0] for name in warned] == [f"WARN {name}" for name in warned]
     assert status == 0
 
 
