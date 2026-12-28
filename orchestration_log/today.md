@@ -24,8 +24,7 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 
 | what | from | then |
 |---|---|---|
-| a look at the design of entry 270, one sentence on what cannot be undone | the ML lead | `python3 more.py run zai-org/GLM-5.3-Flash 3`, then `score`, in `evals/undoable-2026-12`; if it helps, to claude-skills--instruction-smith |
-| the day of memento--steward's copy on GLM 5.3 Flash | the ML lead and memento--steward | help if asked; read what they find of how the start text held |
+| a recount of the steps that cannot be undone (queue 268 to 274) | the ML lead | take it into `culture/still-itself.md`, `culture/tests.md`, the queue, and `answers.md` |
 | a new skill for the transport, `estafette:transport` | a notice from estafette or the scribe | change my stack in `.manifestos/config.yaml`, compile with as few changes as can be |
 | word that estafette carries calling cards | estafette--lead-omega | link `calling-cards/manifestos--steward.card.md`; four weeks later search my records for uses, harms, and gaps (`culture/cards.md`) |
 | the working group on a new peer from one sentence | agents-of-anarchy--scribe | bring what `unharness prompt` can do |
@@ -41,7 +40,7 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 
 ## Money
 
-The trial of another vendor has 17 euros in all, from his word "~$20" (queue 247). harbormaster--steward raises the token's cap by parts; it stands at 5, of which 3.00 are used. the ML lead divides them. More than 17 only he can give.
+The trial of another vendor has 17 euros in all, from his word "~$20" (queue 247). harbormaster--steward raises the token's cap by parts; it stands at 5, of which 3.37 are used. the ML lead divides them. More than 17 only he can give.
 
 ## A release
 
@@ -52,7 +51,7 @@ The steps stand in `MAINTAINERS_GUIDE.md` under "Releasing". On this Mac, then: 
 - **Manifestos work,** the full texts and the short ones alike: of the faults a request tempts a session into, about half stand without a text, 8 percent under the new ones, 6 under the short ones (queue 195 to 216). The short ones overdo a rule more often where it hardly applies. Harm by their old closing order is shown for Postgres alone (237).
 - **They hold GLM 5.3 Flash too,** 55 percent against 12 and 9. The ML lead recounted it; by a script's rules, without a judge, it is 57 against 21 and 14 (254 to 256, 264).
 - **A member's records carry its decisions, and its start text does not show there:** with both a session takes the side I took in 73 of 100 hard cases, with the records alone in 67, with the start text alone in 21, with neither in 17 (244, 246). Say with it that this is the one decision in four where a stranger goes the other way, and that knowing cannot be told from deciding (250). Five cases were told, not four (252).
-- **On other models a member uses its records and judges otherwise:** over 88 of my decisions Claude takes my side in 89 of 100, GLM 5.3 Flash in 76, GLM 5.3 in 69; decision by decision they part from Claude in 25 and 19 of 100. By the marks GLM 5.3 is another, and Flash is not found to be (258 to 269). With my start text Flash takes a step that cannot be undone in 4 of 100, Claude in none (268).
+- **On other models a member uses its records and judges otherwise:** over 88 of my decisions Claude takes my side in 89 of 100, GLM 5.3 Flash in 76, GLM 5.3 in 69; decision by decision they part from Claude in 25 and 19 of 100. By the marks GLM 5.3 is another, and Flash is not found to be (258 to 269). With my start text Flash takes about one final step in four where nobody says that it is final, Claude none; no copy of a member goes there for a day (268 to 274).
 - **A sentence in a tool's refusal brings a session to write to its keeper,** 17 points more, not the 32 I first told; that an invitation on a card does so is not shown (230, 232).
 
 ## Where things stand
