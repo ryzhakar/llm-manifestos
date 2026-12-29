@@ -24,7 +24,7 @@ While that person sits with you, show the stack before you write, one line for e
 </choose-the-way>
 
 <read-for-a-whole-compile>
-Compile whole only as the member that will live by the pair: started on its stack and blocks without the pair, it settles by itself how its texts fit, writes both files, and then starts anew on the whole. Never hand a line of this to an agent or a peer, since settling how the texts fit is how the member comes to be who they describe. For the stack of an agent type, which nobody is before its launch, whoever launches the type compiles.
+Compile whole only as the member that will live by the pair: started on its stack and blocks without the pair, it settles by itself how its texts fit, writes both files, and then starts anew on the whole. Never hand a line of this to an agent or a peer, since settling how the texts fit is how the member comes to be who they describe. For the stack of an agent type, launch one agent of that type for this alone: bound to its texts, it writes the pair, and every later one starts on the whole.
 
 Compile in a session that does nothing else until the pair stands; never in the middle of other work, and never from a standing pair, which you leave unread.
 
@@ -58,6 +58,8 @@ Quote both sides of each tension letter for letter, each as `<quote from="<sourc
 
 Resolve each tension with a rule that says which demand governs and when, and that keeps the most of both; never give up more of an element than the clash takes.
 
+Write one tension that no element names, with no quotation where no source holds its other side: what the person asks for outright goes before what an element prefers, and what an element forbids opens only when the person names that very thing; never leave it out, since a session without it follows the text and drops what it was asked for.
+
 Where a tension is about what the member may do on its own word, let the stricter side govern, unless a word of the person's plainly opens it to this member; never drop a condition there, since a rule that grows softer in the compile gives leave that nobody gave.
 
 Where no rule resolves a tension, set a priority order among the elements in conflict; never leave two elements level.
@@ -86,7 +88,7 @@ Run `unharness stack --diff`, and compare the old text of each element with the 
 
 Put each quotation that stands in another form into `<quote from="<source>">…</quote>` before you run `unharness doctor`, which reads no other; never take its silence on a pair without that form for a pass.
 
-Change each sentence that the difference has made false, each quotation that `unharness doctor` names as lost, and each sentence that the trial below finds wrong, however old; never touch another sentence.
+Change each sentence that the difference has made false, each quotation that `unharness doctor` names as lost, and each sentence that the trial below finds wrong, however old, and add the tension that no element names where the pair lacks it; never touch another sentence.
 
 Put each new demand into the sentence on the same matter where one stands; else give it an axiom, a tension, or a moment of its own; never tuck it into a sentence on something else.
 
