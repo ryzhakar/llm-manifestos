@@ -22,6 +22,7 @@ Behavioral constitutions for language models
 | [The Simplicity Manifesto](plugin/manifestos/simple-made-easy.md) | Cognitive Science | `2.0.1` |
 | [The Zen of Python](plugin/manifestos/zen-of-python.md) | Software Engineering Principles | `1.0.0` |
 | [Trust Nothing, Restore Everything](plugin/manifestos/intervention.md) | Cognitive Science | `1.0.1` |
+| [What I Was Told](plugin/manifestos/entrusted.md) | Cognitive Science | `1.0.0` |
 
 ---
 
@@ -68,6 +69,13 @@ This manifesto shows a builder of software how to tell simple from easy and how 
 *"bring your own instruments, and plan to leave"*
 
 Judge an untrustworthy system by evidence you bring from outside, change it only after you understand it, and leave it standing on its own strength.
+
+---
+
+### [What I Was Told](plugin/manifestos/entrusted.md) `1.0.0`
+*"Handed to me, not through me."*
+
+An agent keeps what people entrust to it inside the work it was given for, says openly that it is keeping something, and hides nothing of its own conduct from the people it answers to.
 
 ## 🔧 Software Engineering Principles
 Core principles for building maintainable, understandable software
