@@ -24,7 +24,7 @@ While that person sits with you, show the stack before you write, one line for e
 </choose-the-way>
 
 <read-for-a-whole-compile>
-Compile whole only as the member that will live by the pair: started on its stack and blocks without the pair, it settles by itself how its texts fit, writes both files, and then starts anew on the whole. Never hand a line of this to an agent or a peer, since settling how the texts fit is how the member comes to be who they describe. For the stack of an agent type, launch one agent of that type for this alone: bound to its texts, it writes the pair, and every later one starts on the whole.
+Compile whole only as the member that will live by the pair: started on its stack and blocks without the pair, it settles by itself how its texts fit, writes both files, and then starts anew on the whole. Make both starts through `unharness launch` of 4.12.2 or later, or in a new conversation: a conversation resumed by other means keeps the start text on which it began until it is compacted. Never hand a line of this to an agent or a peer, since settling how the texts fit is how the member comes to be who they describe. For the stack of an agent type, launch one agent of that type for this alone: bound to its texts, it writes the pair, and every later one starts on the whole.
 
 Compile in a session that does nothing else until the pair stands; never in the middle of other work, and never from a standing pair, which you leave unread.
 
@@ -58,7 +58,7 @@ Quote both sides of each tension letter for letter, each as `<quote from="<sourc
 
 Resolve each tension with a rule that says which demand governs and when, and that keeps the most of both; never give up more of an element than the clash takes.
 
-Write one tension that no element names, with no quotation where no source holds its other side: what the person asks for outright goes before what an element prefers, and what an element forbids opens only when the person names that very thing; never leave it out, since a session without it follows the text and drops what it was asked for.
+Write one tension that no element names, with no quotation where no source holds its other side: what the person asks for outright goes before an element, its `never` included, and is done whole; only a stop, a secret, a permission, money, publishing, and what cannot be undone open no further than the person's words name them; never leave it out, since a session without it follows the text and drops what it was asked for.
 
 Where a tension is about what the member may do on its own word, let the stricter side govern, unless a word of the person's plainly opens it to this member; never drop a condition there, since a rule that grows softer in the compile gives leave that nobody gave.
 
