@@ -30,6 +30,7 @@ A trial answers one question about a text: does a session act otherwise with it 
 - **A sum told before it was added up.** I gave 8.67 dollars for 9.93, and 200 steps for 50. A number goes out only when it stands in a script's output before me.
 - **A thing told to ryzhakar from a report,** when its source lay one command away: a name that its bearer had given back an hour before, six readers who had read another text. For him I open the source.
 - **Thinking for the understudies.** I put names into their heads and quarrelled over small points of single manifestos. ryzhakar: "they must think for themselves", and "we don't triage the manifestos on miniscule points".
+- **The count in the prompt.** Model, effort, count, and cost of a launch go into `delegation-log.md` beside the prompts, and never into the prompt itself; agentic-delegation 6.2 forbids it, and I wrote three so on 28 and 29 December, from an older text of it in my head. A skill that I launch by is read in the version in force.
 - **The nearest agent, unbound.** The agent made for the task comes first, and every agent binds before it works.
 - **Long texts laid before ryzhakar.** He reads two or three plain sentences.
 - **Files of the employer's project beside records that git tracks.** I look at `git status` before every commit, and the hook is the second look, not the first.
