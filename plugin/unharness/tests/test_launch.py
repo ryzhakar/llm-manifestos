@@ -38,7 +38,7 @@ COMMAND_AT_2_1_309 = (
     "env CLAUDE_CODE_ATTRIBUTION_HEADER=0 CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1"
     " CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_SILENT_TURN_REMINDER=0 CLAUDE_CODE_TODO_REMINDER_MODE=off"
     " CLAUDE_CODE_TOTAL_TOKENS_REMINDER=off DISABLE_AUTO_COMPACT={disable_auto_compact} UNHARNESS=1 claude --system-prompt-file {prompt_file}"
-    " --disallowedTools WebSearch --settings {settings} <{terminal}\n"
+    " --disallowedTools WebSearch --system-prompt-snapshot off --settings {settings} <{terminal}\n"
 )
 SETTINGS_WORD_WITHOUT_AUTOCOMPACT = (
     """'{"includeGitInstructions":false,"attribution":{"commit":"","pr":""},"autoMemoryEnabled":false,"""
@@ -79,7 +79,7 @@ def test_without_a_launcher_it_prints_the_command_for_claude_and_runs_nothing(tm
     assert command == [
         "env", *DEFAULT_ENVIRONMENT,
         "claude", "--system-prompt-file", str(cached_prompt(tmp_path)),
-        "--disallowedTools", "WebSearch", "--settings", settings,
+        "--disallowedTools", "WebSearch", "--system-prompt-snapshot", "off", "--settings", settings,
     ]
 
 
@@ -134,6 +134,7 @@ def test_all_three_flags_combine(tmp_path, capsys):
     assert command == [
         "env", *[name for name in DEFAULT_ENVIRONMENT if "CLAUDE_MDS" not in name],
         "claude", "--system-prompt-file", str(cached_prompt(tmp_path)),
+        "--system-prompt-snapshot", "off",
         "--settings", json.dumps(SETTINGS_WITH_NO_HOOKS, separators=(",", ":")),
     ]
 
@@ -153,7 +154,7 @@ def test_with_a_launcher_it_reopens_stdin_then_executes_the_launcher_with_the_st
     argv, env = calls[1]
     assert argv == [
         "fake", "extra", "--system-prompt-file", str(cached_prompt(tmp_path)),
-        "--disallowedTools", "WebSearch", "--settings", json.dumps(DEFAULT_SETTINGS, separators=(",", ":")),
+        "--disallowedTools", "WebSearch", "--system-prompt-snapshot", "off", "--settings", json.dumps(DEFAULT_SETTINGS, separators=(",", ":")),
     ]
     assert env == {"KEPT": "yes", **dict(pair.split("=") for pair in DEFAULT_ENVIRONMENT)}
 

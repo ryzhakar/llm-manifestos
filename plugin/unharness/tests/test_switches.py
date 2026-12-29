@@ -15,6 +15,7 @@ SHIPPED_NAMES = [
     "CLAUDE_CODE_TODO_REMINDER_MODE",
     "CLAUDE_CODE_TOTAL_TOKENS_REMINDER",
     "--disallowedTools",
+    "--system-prompt-snapshot",
     "includeGitInstructions",
     "attribution",
     "autoMemoryEnabled",
