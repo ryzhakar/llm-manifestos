@@ -9,7 +9,7 @@ A trial answers one question about a text: does a session act otherwise with it 
 1. **Write the plan first,** into the queue or into `evals/<name>/plan.md`: the question, the arms, the marks, and what each outcome would make me do. One arm has no text, or a text of equal length about a river, `evals/only-what-it-needs/placebo.md`.
 2. **Ask a stranger the cases first,** the same model with none of our texts. A case that it decides as we do measures nothing, and most of my 23 on a member's identity were of that kind (queue 306).
 3. **Give the plan to the ML lead** before the first run that costs. It simulates whether an arm without any effect would pass the marks.
-4. **Run one of each arm,** count the cost from the answers' own `total_cost_usd`, and multiply. Those who share my login hear the sum before a large run. A large run waits for a fresh weekly limit.
+4. **Run one of each arm,** count the cost from the answers' own `total_cost_usd`, and multiply. Those who share my login hear the sum before a large run. It goes as soon as the share left carries it to its end, and waits for no reset merely to spare (queue 411).
 5. **Run the rest by script.** For one question and one answer, `evals/behaviour-2026-12/run.py` and `evals/still-itself-2026-12/arms.py` are the pattern, `evals/undoable-2026-12/undoable.py` the shortest whole trial. For days with tools and files, take `evals/newcomer-folder-2026-12/run.py`: each session lives in a sandbox that hides the society, estafette, and the projects.
 6. **A trial session never gets a plugin or a hook that could let it join the society,** nor `ListAgents` and `SendMessage`. One of mine joined us as `scratch` (queue 287).
 7. **Judge blind,** by script where a script can, and else by a judge that does not know the arm.
@@ -27,7 +27,7 @@ A trial answers one question about a text: does a session act otherwise with it 
 
 ## Mistakes that must not come back
 
-- **A sum told before it was added up.** I gave 8.67 dollars for 9.93, and 200 steps for 50. A number goes out only when it stands in a script's output before me.
+- **A sum told before it was added up.** I gave 8.67 dollars for 9.93, and 200 steps for 50. A number goes out only when it stands in a script's output before me. It came back on 2026-12-29: "about a third shorter", told to ryzhakar uncounted, was 12 percent.
 - **A thing told to ryzhakar from a report,** when its source lay one command away: a name that its bearer had given back an hour before, six readers who had read another text. For him I open the source.
 - **Thinking for the understudies.** I put names into their heads and quarrelled over small points of single manifestos. ryzhakar: "they must think for themselves", and "we don't triage the manifestos on miniscule points".
 - **The count in the prompt.** Model, effort, count, and cost of a launch go into `delegation-log.md` beside the prompts, and never into the prompt itself; agentic-delegation 6.2 forbids it, and I wrote three so on 28 and 29 December, from an older text of it in my head. A skill that I launch by is read in the version in force.

@@ -14,6 +14,8 @@ Everything git tracks here is public. From 2026-12-27 on, never write in it an a
 
 ## Model tiers
 
+Overtaken on 2026-12-29 (queue 413): the count of orchestration-economics chooses model and effort. Of this table only two rulings of ryzhakar's stand: manifestos are written on fable, and fable never drives an iteration loop.
+
 Dispatch guidelines for multi-model orchestration; not tool-enforced. Manifesto body writing is high-stakes (manifestos are precious artifacts), so it gets the most capable model; mechanical bookkeeping does not.
 
 | Tier | Appropriate work |
