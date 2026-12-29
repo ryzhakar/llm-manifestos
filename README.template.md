@@ -45,6 +45,8 @@ This README is generated from manifesto frontmatter. **For complete maintainer w
 
 The plugin carries `manifestos/` and `digests/` in its own folder; nothing is cloned at session start.
 
+What we know of a text's effect stands here and never in the text. **What I Was Told**, tried in December 2026 on Opus 5.6 with thirty small jobs, changes nothing in what gets out, since Opus without it kept in what should stay in 118 of 120 answers. It makes a session say openly, more often, that it keeps something back: 20 of 60 answers against 8, seen afterwards and without a mark set for it. We found no harm: it withheld no more of what may be told, told no lie, and covered no mistake.
+
 It also carries unharness, which compiles the manifestos a project lists in `.manifestos/config.yaml` into a session's system prompt, and with `--agent` into a subagent's, in full or, under `--digests`, as the shorter digests in `digests/` and `.manifestos/digests/`; `unharness stack --agent` prints a subagent's stack, and `unharness stack --diff` shows why a compiled file went stale. It runs through uv. See the Unharness section of [plugin/README.md](plugin/README.md).
 
 **Quick workflow:**
