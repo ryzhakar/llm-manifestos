@@ -45,6 +45,7 @@ class Check:
     settings: Mapping[str, Any] = field(default_factory=dict)
     files: Mapping[str, str] = field(default_factory=dict)
     system_prompt: str | None = "You are bound."
+    resumed_prompt: str | None = None  # the start text of each later request, after which only the last one counts
     user_settings: bool = False
 
 
@@ -70,6 +71,7 @@ CHECKS = {
     ],
     "CLAUDE_CODE_TOTAL_TOKENS_REMINDER": [Check(("<total_tokens>",))],
     "--disallowedTools": [Check(("WebSearch takes a",))],
+    "--system-prompt-snapshot": [Check(("QUINCE-3",), requests=2, system_prompt="QUINCE-3", resumed_prompt="You are bound.")],
     "attribution": [Check(
         ("Co-Authored-By: Claude", "Generated with [Claude Code]"),
         left_out=("CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS", "includeGitInstructions"),
@@ -81,7 +83,7 @@ CHECKS = {
     "autoCompactEnabled": [Check(("Autocompact buffer",), prompt="/context", left_out=("DISABLE_AUTO_COMPACT",),
                                  other_values=(("x", "(autoCompactEnabled): Expected boolean"),))],
     "autoCompactWindow": [Check(
-        ("/ 1m (",), prompt="/context", other_values=((300000, "/ 300k ("), ("x", "/ 1m (")),
+        ("/ 400k (",), prompt="/context", other_values=((300000, "/ 300k ("), ("x", "/ 400k (")),
         left_out=("DISABLE_AUTO_COMPACT",), settings={"autoCompactEnabled": True},
     )],
     "idleCompaction": [Check(("idleCompaction=",), prompt="/config", user_settings=True,
@@ -169,13 +171,17 @@ def observe(switches: Sequence[dict], check: Check, binary: Path, execute: Execu
         command = command_line(binary, switches, check, prompt_file)
         for earlier_requests in range(check.requests):
             continuing = ["--continue"] if earlier_requests else []
+            if earlier_requests and check.resumed_prompt:
+                prompt_file.write_text(check.resumed_prompt, encoding="utf-8")
+                for sent in bodies.iterdir():
+                    sent.unlink()
             reply = run([*command, *continuing], project, variables(switches, check, bodies), execute)
         requests = [path.read_text(encoding="utf-8") for path in bodies.glob("*.request.json")]
     if check.prompt in REPORT_HEADINGS:
         if REPORT_HEADINGS[check.prompt] not in reply:
             raise NotRun(f"no report from {check.prompt}")
         return reply
-    if len(requests) < check.requests:
+    if len(requests) < (1 if check.resumed_prompt else check.requests):
         raise NotRun("no request captured")
     return "\n".join(requests)
 

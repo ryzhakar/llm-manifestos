@@ -24,7 +24,7 @@ Read its one line for each entry, `confirmed`, `failed`, or `not run`; it exits 
 Run an entry that reads `not run` again with `--only NAME`; never count it as failed.
 Before you call an entry failed, read what Claude Code shows without the switch, and correct the entry's row in `CHECKS` when the text was only reworded; never report a reworded text as a failed switch.
 Give every new registry entry a row in `CHECKS`; never add an entry without one, since it then reads `not run: no check`.
-Name in your report the six session folders each whole run leaves under the login's `projects/`, whose records hold the owner's email; never commit or quote them.
+Name in your report the eight session folders each whole run leaves under the login's `projects/`, whose records hold the owner's email; never commit or quote them.
 </confirm-the-registry>
 
 <capture-each-candidate>

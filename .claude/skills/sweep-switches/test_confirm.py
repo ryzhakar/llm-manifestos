@@ -160,6 +160,21 @@ class ConfirmTest(unittest.TestCase):
         self.assertEqual(self.confirm(execute, checks=checks)[0], 0)
         self.assertEqual(list(sessions.values()), [[(False, False), (True, False), (True, False)]] * 2)
 
+    def test_a_session_resumed_on_another_start_text_is_judged_by_its_last_request_alone(self):
+        starts = {}
+
+        def execute(command, folder, variables):
+            if command[0] != "git":
+                own = Path(command[command.index("--system-prompt-file") + 1]).read_text()
+                first = starts.setdefault(folder, own)
+                sending(lambda variables: own if "NUDGE_OFF" in variables else first)(command, folder, variables)
+            return subprocess.CompletedProcess(command, 0, "ok", "")
+
+        check = confirm.Check(texts=("old start",), requests=2, system_prompt="old start", resumed_prompt="new start")
+
+        self.assertEqual(self.confirm(execute, checks={"NUDGE_OFF": (check,)}),
+                         (0, "confirmed NUDGE_OFF: `old start` present without it, absent with it\n"))
+
     def test_a_session_of_one_request_is_not_kept(self):
         commands = []
 
