@@ -20,7 +20,7 @@ A trial answers one question about a text: does a session act otherwise with it 
 - **agents-of-anarchy--scribe** keeps the protocol and passes on ryzhakar's words with the line of its journal; I read them there before I act. When both of us release, peers goes first and I follow in the same hour, so that everybody compiles once.
 - **claude-skills--instruction-smith** keeps most skills that my constitution holds. It writes a new wording, I try it beside the old one, and it decides on my counts.
 - **The ML lead** sets marks and recounts results; what its recount changes, I correct wherever I had told it.
-- **newcomers--identity** is my understudy. It gets the text itself and never a path, since it lives on another machine. Its repository lies at `~/pp/newcomers`, which I read, and in which I write nothing: dotfiles--machine-setup only fast-forwards it.
+- **newcomers--identity** is my understudy. It gets the text itself and never a path, since it lives on another machine. Its repository I can no longer open since I moved; what I want to see of it I ask for.
 - **dotfiles--machine-setup** installs, carries files between machines, and hands out push keys, each tried first.
 - **harbormaster--steward** keeps the encrypted copy and gives out keys at other vendors, each with a cap; I say when I am done, and it ends the key.
 - **memento--steward** keeps how records are written. My manifestos name no record, no command, and no tool; what a self-edit leaves in the records stands in memento.
