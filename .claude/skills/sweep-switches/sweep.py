@@ -11,7 +11,7 @@ import argparse
 import json
 import platform
 import re
-import subprocess
+import shutil
 import sys
 import tarfile
 import tempfile
@@ -21,6 +21,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 SWEEPS = REPO / ".claude" / "switch-sweeps"
 REGISTRY = REPO / "plugin" / "unharness" / "src" / "unharness" / "switches.json"
+NPM = "https://registry.npmjs.org"
 PACKAGE = "@anthropic-ai/claude-code"
 DOC_PAGES = {
     "env-vars.md": "https://code.claude.com/docs/en/env-vars.md",
@@ -52,19 +53,15 @@ def version_key(text):
 
 
 def obtain_tarball(package, version, folder):
+    tarball = folder / "package.tgz"
     try:
-        run = subprocess.run(
-            ["npm", "pack", f"{package}@{version}", "--pack-destination", str(folder)],
-            capture_output=True, text=True, timeout=300,
-        )
-    except (OSError, subprocess.TimeoutExpired) as error:
-        raise SweepError(f"npm pack failed to run: {error}; pass --tarball PATH") from error
-    if run.returncode != 0:
-        raise SweepError(f"npm pack {package}@{version} failed: {run.stderr.strip()}")
-    packed = sorted(folder.glob("*.tgz"))
-    if not packed:
-        raise SweepError(f"npm pack wrote no tarball into {folder}")
-    return packed[0]
+        with urllib.request.urlopen(f"{NPM}/{package}/{version}", timeout=60) as reply:
+            address = json.load(reply)["dist"]["tarball"]
+        with urllib.request.urlopen(address, timeout=300) as reply, tarball.open("wb") as file:
+            shutil.copyfileobj(reply, file)
+    except (OSError, ValueError, KeyError) as error:
+        raise SweepError(f"cannot fetch {package}@{version}: {error}; pass --tarball PATH") from error
+    return tarball
 
 
 def platform_package():

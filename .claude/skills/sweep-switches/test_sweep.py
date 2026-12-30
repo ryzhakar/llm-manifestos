@@ -1,6 +1,6 @@
 """Tests for sweep.py. Run with `python3 -m pytest` or `python3 test_sweep.py` from this folder.
 
-No test touches npm or the network; each run uses --tarball and --docs.
+No test touches the network; each run uses --tarball and --docs.
 """
 
 import contextlib
