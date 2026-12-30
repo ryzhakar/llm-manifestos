@@ -69,6 +69,7 @@ MINIFIED_FLAG = "--minified"
 AGENT_FLAG = "--agent"
 DIFF_FLAG = "--diff"
 FORCE_FLAG = "--force"
+WITHOUT_PAIR_FLAG = "--without-pair"
 MODE_FLAGS = (DIGESTS_FLAG, STACK_DIGESTS_FLAG, OVERLAP_FLAG, MINIFIED_FLAG)
 LAUNCHER_SEPARATOR = "--"
 
@@ -104,6 +105,7 @@ def _run(argv: list[str]) -> int:
     for flag in MODE_FLAGS:
         prompt_parser.add_argument(flag, action="store_true")
     prompt_parser.add_argument(FORCE_FLAG, action="store_true")
+    prompt_parser.add_argument(WITHOUT_PAIR_FLAG, action="store_true")
     stamp_parser = verbs.add_parser(STAMP_VERB)
     stamp_parser.add_argument("digest", type=Path)
     stamp_parser.add_argument("--config", type=Path, default=CONFIG_PATH)
@@ -235,6 +237,8 @@ def _text_notes(elements: list[Element], documents: list[Document], recorded: li
 def _output(arguments: argparse.Namespace, login: Path) -> str:
     verb = arguments.verb
     mode = digest_mode(arguments.digests, arguments.stack_digests, arguments.overlap) if verb == PROMPT_VERB else None
+    if verb == PROMPT_VERB and arguments.without_pair and arguments.minified:
+        raise UnharnessError(f"{WITHOUT_PAIR_FLAG} and {MINIFIED_FLAG} contradict each other")
     config = load(arguments.config)
     if verb == STACK_VERB and arguments.slugs:
         if arguments.agent is not None:
@@ -246,12 +250,13 @@ def _output(arguments: argparse.Namespace, login: Path) -> str:
         return stack_view(documents)
     blocks = [resolve_block(block, agent_path(key), config.directory) for block in agent.blocks]
     session_files = _session_files(key, arguments.minified)
+    interplay, commitments = (None if arguments.without_pair else read_if_present(config.directory / path) for path in session_files.paths)
     on_fault = _warn_of_fault if arguments.force else stop_at_fault
     return compile_prompt(
         documents,
         load_preamble(config.directory).text,
-        read_if_present(config.directory / session_files.interplay),
-        read_if_present(config.directory / session_files.commitments),
+        interplay,
+        commitments,
         constitution_blocks(agent.stack, documents, config.directory, manifesto_plugin_dir(config.registry, login), mode, on_fault),
         session_files,
         blocks,

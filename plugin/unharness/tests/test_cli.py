@@ -311,6 +311,41 @@ def test_the_full_mode_ignores_the_minified_files_even_when_they_are_stale_or_ab
     assert FAULTY_BODIES[STALE] not in run.stdout and "Agree.\n" in run.stdout
 
 
+def test_a_prompt_without_the_pair_is_that_of_a_project_that_has_none(login, project):
+    write_session_files(project, login)
+
+    flagged = unharness(login, "prompt", "--without-pair", cwd=project)
+    for name in SESSION_PARTS:
+        (project / ".manifestos" / name).unlink()
+    pairless = unharness(login, "prompt", cwd=project)
+
+    assert (flagged.returncode, flagged.stdout, flagged.stderr) == (0, pairless.stdout, "")
+
+
+def test_a_stale_pair_neither_stops_nor_warns_a_prompt_without_the_pair(login, project):
+    write_session_files_in_states(project, login, interplay_state=STALE, commitments_state=STALE)
+
+    run = unharness(login, "prompt", "--without-pair", cwd=project)
+
+    assert (run.returncode, run.stderr) == (0, "")
+    assert run.stdout.endswith("</constitution>\n")
+
+
+def test_a_prompt_without_the_pair_reads_neither_file(login, project):
+    for name in SESSION_PARTS:
+        (project / ".manifestos" / name).write_bytes(NOT_UTF_8_BYTES)
+
+    run = unharness(login, "prompt", "--without-pair", cwd=project)
+
+    assert (run.returncode, run.stderr) == (0, "")
+
+
+def test_without_pair_and_minified_contradict_each_other(login, project):
+    run = unharness(login, "prompt", "--without-pair", "--minified", cwd=project)
+
+    assert (run.returncode, run.stdout, run.stderr) == (1, "", "unharness: --without-pair and --minified contradict each other\n")
+
+
 @pytest.mark.parametrize("arguments", [("stack",), ("prompt",), ("launch", "Be bound.", "--claude-version", "2.1.309"), ("doctor",)])
 def test_every_verb_exits_quietly_with_status_0_when_its_reader_closes_stdout(login, project, tmp_path, arguments):
     write_session_files(project, login)

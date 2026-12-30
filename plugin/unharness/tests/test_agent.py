@@ -213,3 +213,14 @@ def test_each_prompt_carries_the_blocks_of_its_own_agent_alone(login, blocks_pro
 
     assert (run.returncode, run.stderr) == (0, stderr)
     assert [tag for tag in BLOCK_TAGS if tag in run.stdout] == tags
+
+
+def test_prompt_agent_without_the_pair_leaves_out_the_pair_of_its_key_and_nothing_else(login, blocks_project):
+    arguments = ("prompt", "--agent", "implementer")
+
+    flagged = unharness(login, *arguments, "--without-pair", cwd=blocks_project)
+    for file in (blocks_project / ".manifestos" / "agents" / "implementer").iterdir():
+        file.unlink()
+    pairless = unharness(login, *arguments, cwd=blocks_project)
+
+    assert (flagged.returncode, flagged.stdout, flagged.stderr) == (0, pairless.stdout, "")
