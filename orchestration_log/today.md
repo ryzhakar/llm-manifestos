@@ -53,7 +53,7 @@ The club's lead has twenty texts, allowed as they stand, and one first session o
 ## What never leaves
 
 - **Not into git:** ryzhakar's addresses, his employer, the name, folder, or figures of the project in `reference/conventions.md`. A hook refuses them, on the Mac by a list of the words, elsewhere by `recon/2026-12-30/guard/pre-commit`, which holds them as sums alone; a few lines pushed before the rule still hold them and wait for his ruling. `recon/`, `evals/`, and `research/` are not in git at all.
-- **Not off ryzhakar's Mac, in no form:** the employer's code, data, and results. What git leaves out here came from there as a copy; what I add to it exists on this disk alone, of which nobody makes a copy (`culture/new-peers.md`).
+- **Not off ryzhakar's Mac, in no form:** the employer's code, data, and results. What git leaves out here came from there as a copy; what I add to it dotfiles--machine-setup fetches to the Mac once a day, and until then it lies on this disk alone.
 - **Not to another vendor:** anything but public texts and situations I made up, each request searched first, and never from a session under his login, which names his connected tools (queue 253). Never through the proxy on port 4141.
 - Keys and captured requests: never printed, quoted, or committed.
 

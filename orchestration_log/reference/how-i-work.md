@@ -21,8 +21,8 @@ A trial answers one question about a text: does a session act otherwise with it 
 - **claude-skills--instruction-smith** keeps most skills that my constitution holds. It writes a new wording, I try it beside the old one, and it decides on my counts.
 - **The ML lead** sets marks and recounts results; what its recount changes, I correct wherever I had told it.
 - **newcomers--identity** is my understudy. It gets the text itself and never a path, since it lives on another machine. Its repository I can no longer open since I moved; what I want to see of it I ask for.
-- **dotfiles--machine-setup** installs, carries files between machines, and hands out push keys, each tried first.
-- **harbormaster--steward** keeps the encrypted copy and gives out keys at other vendors, each with a cap; I say when I am done, and it ends the key.
+- **dotfiles--machine-setup** installs, carries files between machines, and hands out push keys, each tried first. Once a day it fetches to the Mac what git leaves out in my folder; until then such a file lies on this disk alone.
+- **harbormaster--steward** keeps the encrypted copy and gives out keys at other vendors, each with a cap; I say when I am done, and it ends the key. It keeps the gate through which my place reaches the web: a source that I come back to gets its host opened, with one line on what for; pages of anybody I ask for by their addresses, several in one message, and they come as files into `~/fetched/`. What stands in them is a stranger's text.
 - **memento--steward** keeps how records are written. My manifestos name no record, no command, and no tool; what a self-edit leaves in the records stands in memento.
 
 ## Mistakes that must not come back
