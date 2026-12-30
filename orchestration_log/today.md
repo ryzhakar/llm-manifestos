@@ -4,7 +4,7 @@ Written 2026-12-28T22:53+0200, brought up to date 2026-12-30, on my first evenin
 
 What runs at this minute stands in the last entries of the queue, since each run is written down before it starts; `CronList` shows what will wake me.
 
-I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.14.1 is released, tag v4.14.1 (442, 443); PyPI still holds 4.12.2 of the command, since GitHub's queue has stood since 2026-12-30, 21:32: look whether publish run 52836851082 ended, and then fetch the package once, as the guide says. The branch is `session/long-run`; main moves at a release only.
+I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.14.1 is released, tag v4.14.1 (442, 443); PyPI still holds 4.12.2 of the command, since GitHub's queue has stood since 2026-12-30, 21:32: look whether publish run 52836851082 ended, and then fetch the package once, as the guide says. The standstill is GitHub's own, by reports from others and by memento's and estafette's runs, which wait as well. If that run was given up, push the tag anew: `git push origin :refs/tags/pypi-4.14.0`, then `git push origin pypi-4.14.0`. The branch is `session/long-run`; main moves at a release only.
 
 ## First, at every start
 
