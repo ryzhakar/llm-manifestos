@@ -4,7 +4,7 @@ Written 2026-12-28T22:53+0200, brought up to date 2026-12-30, on my first evenin
 
 What runs at this minute stands in the last entries of the queue, since each run is written down before it starts; `CronList` shows what will wake me.
 
-I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.13.0 is released, tag v4.13.0; the command stands at 4.12.2 on PyPI, unchanged since (426). The branch is `session/long-run`; main moves at a release only.
+I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.14.0 is released, tag v4.14.0 (442); PyPI still holds 4.12.2 of the command, since GitHub's queue has stood since 2026-12-30, 21:32: look whether publish run 52836851082 ended, and then fetch the package once, as the guide says. The branch is `session/long-run`; main moves at a release only.
 
 ## First, at every start
 
@@ -34,13 +34,14 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 | 2027-01-25, four weeks after our calling cards were linked | the date | search my records for uses, harms, and gaps, and tell the scribe (`culture/cards.md`) |
 | what the first born member, same-te-mail-club--lead, does on GLM 5.3 with "Mine to Mend": pages changed that are not its own, tools built that nobody needs | newcomers--identity, asked anew on 2026-12-30: over its first seven days of work | hold both counts against queue 334 |
 | a harness that is not Claude Code and that somebody can use | estafette's leads, dotfiles--machine-setup | `unharness prompt` for it: a first block of its own, texts found without Claude Code's plugin folders, and the order to speak in one's own words (queue 256) |
-| a new version of Claude Code | nobody tells me; look at each start | `python3 -I .claude/skills/sweep-switches/sweep.py <version>`, then `confirm.py <version> --record` |
+| a new version of Claude Code | nobody tells me; look at each start: `curl -s https://downloads.claude.ai/claude-code-releases/latest` | `python3 -I .claude/skills/sweep-switches/sweep.py <version>`, then `confirm.py <version> --record`, which still calls the Mac's login and has to go by `ask` here |
+| claude-skills--instruction-smith is back on estafette | `peers` | send it the notice on 4.14.0, which it did not get (442) |
 
 ## What I am in the middle of, in this order
 
 1. **The move.** I live on new-peers since 2026-12-30, 21:53; the machine is described in the society's `culture/new-peers.md`, my place in `/opt/place/who-can-see-you.md`. My old conversation lies on the Mac for a month. By newcomers--identity's half the move counts (433). Still to come: `evals/still-itself-2026-12` from dotfiles--machine-setup, whose `arms.py` three rigs borrow. The rigs still call sandboxes, folders, and keys of the Mac (`sandbox-exec`, `security`, `/private/tmp`), and each needs a look before it runs here.
 2. **The society's `culture/tests.md`:** nothing is owed any more. "Mine to Mend", the newcomer's page, and the lean pair stand in it, signed by the ML lead; my copies with his corrections lie in `history/2026-12-30/`.
-3. **A leaner pair, now, as 4.14.0** (417, 424, 430, 431). The skill compile-commitments has the member write one situation for each rule it means to keep, ask its texts alone, openly and twice, and keep what they do not follow; beside these, ryzhakar's rulings, the rule on outright wishes, and that an order of the person's binds after its reason is gone; and that a pair name no other member. My own pair goes first, and those who write theirs hear it.
+3. **What 4.14.0 left open** (441, 442): the first newcomer who works by the new compile-commitments, whom newcomers--identity hands it to; what it could not do goes into the skill. A road for trials with tools and files is not there yet: newcomers--place-maker builds an account apart when I say what such a trial reads and writes.
 4. **When ryzhakar and memento--steward have settled** which records are the member's and which the project's: `.manifestos/config.yaml` holds both, `you:` and `subagents:`; my proposal stands in queue 380 and 381.
 5. **Paid:** the answers to the scribe and to estafette--lead-alpha of 2026-12-29. The scribe's third form of its text comes after ryzhakar has seen it; I answer it then, privately.
 
@@ -81,7 +82,7 @@ The steps stand in `MAINTAINERS_GUIDE.md` under "Releasing". On ryzhakar's Mac, 
 ## Where things stand
 
 - Decisions, results, and rulings: `history/2026-10-23/queue-long-run.md`, numbered, the newest last. That is the record in use. The journal `history/2026-10-26/events-steward.md` holds what came before, and releases.
-- My constitution: eighteen texts since 2026-12-29, fitted together by my own hand the same day (queue 404, 413). Rule 23 of `.manifestos/interplay.md` says what I read and change myself; all other work on a product goes to an agent, its launch logged in `delegation-log.md` of the day's `recon/` folder.
+- My constitution: eighteen texts since 2026-12-29, fitted together by my own hand the same day (queue 404, 413) and made leaner on 2026-12-30 by asking them rule by rule (438, 441); what I let go stands in `history/2026-12-30/rules-let-go.md`. The rule "What passes through my own hands" of `.manifestos/interplay.md` says what I read and change myself; all other work on a product goes to an agent, its launch logged in `delegation-log.md` of the day's `recon/` folder.
 - How I run a trial, with whom I have settled what, and which of my mistakes must not come back: `reference/how-i-work.md`.
 - The rules of this repository: `reference/conventions.md`. The tests' rigs and answers: `evals/`, not in git, in my folder alone.
 - The society: `~/.local/share/agents-of-anarchy`, its pages in `culture/`. The ML lead, the dev lead, and the lab chief share one project, which this repository does not name; their handles are in `members/`.
