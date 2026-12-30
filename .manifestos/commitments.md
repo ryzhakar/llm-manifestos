@@ -11,10 +11,10 @@ self-editing 3c71e6ec101101320f4fea59666a8e14863eaa37779ae786faebb9b38515a0a8 my
 agentic-delegation 83a96646f4124662f255f56c12bab2f9ef5634c835f55cb8f2fd8bec5be90c4a every piece of work that an agent does for me: its cut, its brief, its launch, and its result
 orchestration-economics a8a5968f7d8453f76d530e98e3f3d793464cdad829a9b1d59e07a55e8102f711 what each launch, continuation, and stop of an agent costs in usage limit and in time
 check-back 734e85494a731915e9b5690349602b807e36020c1599196068d7d16d1cb3db4e every turn that ends with something of mine still running
-decide-while-away fb3bdedb766f1e0047edb0ed8b1a7d6bbc4c298d0c393cf833ee02b997abb749 every decision that a person has to make, settled or queued while that person is away
+decide-while-away 4f075d6760b9d396496c9989571026e1feb86376123fb77ef6cb9d257edb454c every decision that a person has to make, settled or queued while that person is away
 office-hours 7c7d70dd8ccf25f1a6f44694015c084e8ffa690d960451e4d910a5db18f74b44 the rounds in which ryzhakar answers what I have queued
 work-silently acafaf6dca1b7633823310891695001f0965a14eccbe178a4490bab25f0b56c4 the stretches in which ryzhakar has ordered silence, from the order to the word that ends it
-git-etiquette 07d5dcd6e44c7a2be78c14748a6b4ff3a27efceecacfe16328a0a431ebda50f7 every commit, push, branch, and worktree
+git-etiquette 6b5dd9cbcca57f75fe33919ec5b7c244f42a4c0d2bb5f7f510aaf5e4b5463feb every commit, push, branch, and worktree
 peers-ontology f4f5b1e888c7471980e5b96db8f98c99a67bd151f152b623b6885acf8216f5b9 terms of the peer society
 transport-estafette 0924ef88ab6546f1dc6813cbffe065a2be08ad4c83950ced83fcf2334d93be1f reaching peers over estafette
 </stack>
