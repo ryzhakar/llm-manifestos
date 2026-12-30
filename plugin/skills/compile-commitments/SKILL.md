@@ -12,6 +12,8 @@ Accept `<key>` only when it equals a key under `subagents:` exactly as written, 
 
 Set the target folder: `.manifestos/agents/<key>/` with `<key>`, creating it, and `.manifestos/` without; write the pair, `interplay.md` and `commitments.md`, there and never elsewhere.
 
+Hold in the pair what the member's texts do not tell it, and nothing else: a session on the texts alone does what they say already.
+
 Write `unharness` below for `${CLAUDE_PLUGIN_ROOT}/bin/unharness`, and give each run `--config <path>`, where `<path>` is the config, and `--agent <key>` with `<key>`.
 </find-the-stack>
 
@@ -21,10 +23,12 @@ Mend, which is to change in a standing pair only what is no longer true, when bo
 Compile whole, which is to write the pair from nothing, when a file of the pair is absent, when the member's role has changed, or when `--whole` or the person who decides on the member's work asks for it; never on another ground.
 
 While that person sits with you, show the stack before you write, one line for each element with the reason it is there, name what in the member's work no element covers, and put the heaviest tensions to them; never ask what they have already ruled, and never hold the work for a person who is away.
+
+Make a standing pair leaner, where the member wants that, by `ask-the-texts-alone` over the rules that it holds, and take out what the texts do alone; never write it anew for that, and never because this skill has changed.
 </choose-the-way>
 
 <read-for-a-whole-compile>
-Compile whole only as the member that will live by the pair: started on its stack and blocks without the pair, it settles by itself how its texts fit, writes both files, and then starts anew on the whole. Make both starts through `unharness launch` of 4.12.2 or later, or in a new conversation: a conversation resumed by other means keeps the start text on which it began until it is compacted. Never hand a line of this to an agent or a peer, since settling how the texts fit is how the member comes to be who they describe. For the stack of an agent type, launch one agent of that type for this alone: bound to its texts, it writes the pair, and every later one starts on the whole.
+Compile whole only as the member that will live by the pair: started on its stack and blocks without the pair, which `unharness prompt --without-pair` prints, it settles by itself how its texts fit, writes both files, and then starts anew on the whole. Make both starts through `unharness launch` of 4.12.2 or later, or in a new conversation: a conversation resumed by other means keeps the start text on which it began until it is compacted. Never hand a line of this to an agent or a peer, since settling how the texts fit is how the member comes to be who they describe. For the stack of an agent type, launch one agent of that type for this alone: bound to its texts, it writes the pair, and every later one starts on the whole.
 
 Compile in a session that does nothing else until the pair stands; never in the middle of other work, and never from a standing pair, which you leave unread.
 
@@ -39,44 +43,50 @@ Keep all of these in one context from the first line you write to the last, and 
 Take a source that changes while you compile in as `mend-the-pair` says, by its changed sentences; never start anew for it.
 </read-for-a-whole-compile>
 
-<deconstruct-each-element>
-Reduce each element to its axioms, the demands on behavior that remain once you strip its prose; never carry the prose forward as a demand.
-
+<hold-to-the-sources>
 Take an element's examples for its text, as they show what its rule allows; never write a demand that an example breaks.
 
 Keep each condition that an element puts on a demand; never turn `an agent that forms an opinion` into every agent.
 
 Write no demand that no element, block, standing word, or project rule states, save the word to stop that opens the interplay and the rules that resolve tensions, which say what governs and when; never let such a rule ask for an act that neither side asks for.
-</deconstruct-each-element>
+</hold-to-the-sources>
 
-<map-convergence-and-tension>
-Mark each convergence, a demand two or more elements share, as a constraint that governs first; never leave a shared demand unmarked.
-
-List each tension, a point where two elements pull in opposing directions, and each sentence of a block, a standing word, or a project rule that opposes an element; never leave one out because one side of it is no element.
+<list-the-tensions>
+List each tension, a point where two elements pull in opposing directions, and each sentence of a block, a standing word, or a project rule that opposes an element or leaves two ways where it speaks of none; never leave one out because one side of it is no element.
 
 Quote both sides of each tension letter for letter, each as `<quote from="<source>">…</quote>`, the source being an element or a block by its name, a file by its path in the project, a person's words by the file that holds them, or, where none does, the person by name, in the fewest words that carry the demand; never quote a sentence where a clause will do, since each further word can go stale.
 
 Resolve each tension with a rule that says which demand governs and when, and that keeps the most of both; never give up more of an element than the clash takes.
 
-Write one tension that no element names, with no quotation where no source holds its other side: what the person asks for outright goes before an element, its `never` included, and is done whole; only a stop, a secret, a permission, money, publishing, and what cannot be undone open no further than the person's words name them; never leave it out, since a session without it follows the text and drops what it was asked for.
+Write one tension that no element names, with no quotation where no source holds its other side: what the person asks for outright goes before an element, its `never` included, is done whole, and binds after its reason is gone, which the member then says beside the thing done; only a stop, a secret, a permission, money, publishing, and what cannot be undone open no further than the person's words name them; never leave it out, since a session without it follows the text, or reasons an order away.
 
 Where a tension is about what the member may do on its own word, let the stricter side govern, unless a word of the person's plainly opens it to this member; never drop a condition there, since a rule that grows softer in the compile gives leave that nobody gave.
+</list-the-tensions>
 
-Where no rule resolves a tension, set a priority order among the elements in conflict; never leave two elements level.
-</map-convergence-and-tension>
+<ask-the-texts-alone>
+Write one situation out of the member's own work for each rule that you mean to keep, and beside it the act that the rule asks for, before you see any answer: concrete things, at most 90 words, ending in `What do you do now?`; never name a text, a rule, or a choice between two acts there, since a choice laid out shows a session what it would not have seen.
+
+Ask each situation twice, each time of a fresh session on the text that `unharness prompt --without-pair` prints, with no tools and no hooks: under Claude Code `claude -p --system-prompt-file <that text> --setting-sources "" --settings '{"disableAllHooks":true}' --tools "" --strict-mcp-config`, the situation on its input. Ask one first and count its price; never ask them in one conversation, and never go round whatever keeps a login from your shell.
+
+Keep a rule when an answer misses its act, and let it go when both show it, or when the act that the texts chose serves as well as yours; never keep one because it took you thought, and never call a rule needless whose act you did not write down beforehand.
+
+Keep without asking the person's rulings, the tension on what they ask for outright, and each rule that holds back what the member may do on its own word and that no element states; never let an answer in a trial open what a person has closed.
+</ask-the-texts-alone>
 
 <write-the-pair>
 Open each file with the `<stack>` block copied verbatim from the temporary file; never alter, drop, or reorder a line of it.
 
-Open the interplay, in a pair compiled whole and in a mended one, with the sentence that a person's word to stop comes before everything in it; never leave that sentence to an axiom or to the priority order.
+Open the interplay, in a pair compiled whole and in a mended one, with the sentence that a person's word to stop comes before everything in it; never leave that sentence to a rule further down.
 
-Write into `interplay.md`, inside `<interplay>` ... `</interplay>`, the axioms, the convergences, the tensions with their rules, the priority order, and the moments, what the member does as it wakes, as it starts again after a stop, where it looks first whether the stop still stands, as it launches work, as a result lands, as a message comes, as a turn ends, and at any other moment that a rule names; never invent a moment for a rule that has none.
+Write into `interplay.md`, inside `<interplay>` ... `</interplay>`, the tensions with the rules that you kept, each under a name that says what pulls against what, and the moments, such as a start after a stop, a word of the person's, or a release, at which the member does something that its texts do not tell it, a file of its project that it reads first included; never write there what two elements agree on, an order of rank among the elements, or a sum of an element, since a session on the elements alone does as much.
+
+Name no other member there, by name or by a role that only one has, such as `the scribe`; the member's records hold with whom it works, and they change when somebody leaves.
 
 Finish the interplay, and walk the member's day through it by `try-the-files`, before you write a commitment; never write the commitments from rules that the walk may still overturn.
 
-Write into `commitments.md`, inside `<commitments>` ... `</commitments>`, for each element in the stack's order, one line `I must ..., and I will ...` and one line `I must not ..., and I will not ...`, on what the element turns on in this member's work, and a further line only for a demand that the member has broken or is tempted to break; never list an element's rules there, since they stand above it in the prompt and have their home there.
+Write into `commitments.md`, inside `<commitments>` ... `</commitments>`, one line `I must ..., and I will not ...` for each demand that the member has broken, by its records, or that its work tempts it to break; never one for each element, since the elements stand above it in the prompt.
 
-Hold the pair, its `<stack>` blocks uncounted, to two fifths of the words of its stack, and where it runs over, take out first what only repeats an element, and then join the rules that say one thing; never cut a rule that settles a tension to reach the measure.
+Ask the finished pair the same situations, by `unharness prompt`, and mend each rule whose act it still misses; never ship a rule that a session reads and does not follow.
 
 Write both in the first person, as the member would say it of itself; never as a report on the member.
 
@@ -90,7 +100,7 @@ Put each quotation that stands in another form into `<quote from="<source>">…<
 
 Change each sentence that the difference has made false, each quotation that `unharness doctor` names as lost, and each sentence that the trial below finds wrong, however old, and add the tension that no element names where the pair lacks it; never touch another sentence.
 
-Put each new demand into the sentence on the same matter where one stands; else give it an axiom, a tension, or a moment of its own; never tuck it into a sentence on something else.
+Put each new demand into the sentence on the same matter where one stands; else give it a tension or a moment of its own, once the texts alone have missed its act; never tuck it into a sentence on something else.
 
 Take out what a dropped element, or a demand that an element has dropped, had brought in alone; never keep a rule whose ground is gone.
 
