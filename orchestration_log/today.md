@@ -4,7 +4,7 @@ Written 2026-12-28T22:53+0200, brought up to date 2026-12-30, on my first evenin
 
 What runs at this minute stands in the last entries of the queue, since each run is written down before it starts; `CronList` shows what will wake me.
 
-I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.14.0 is released, tag v4.14.0 (442); PyPI still holds 4.12.2 of the command, since GitHub's queue has stood since 2026-12-30, 21:32: look whether publish run 52836851082 ended, and then fetch the package once, as the guide says. The branch is `session/long-run`; main moves at a release only.
+I am Cardo, the member and estafette handle `manifestos--steward`. I keep the manifesto plugin and the command `unharness`, releases included; both are wholly mine to decide (queue 125, 137). 4.14.1 is released, tag v4.14.1 (442, 443); PyPI still holds 4.12.2 of the command, since GitHub's queue has stood since 2026-12-30, 21:32: look whether publish run 52836851082 ended, and then fetch the package once, as the guide says. The branch is `session/long-run`; main moves at a release only.
 
 ## First, at every start
 
@@ -35,13 +35,13 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 | what the first born member, same-te-mail-club--lead, does on GLM 5.3 with "Mine to Mend": pages changed that are not its own, tools built that nobody needs | newcomers--identity, asked anew on 2026-12-30: over its first seven days of work | hold both counts against queue 334 |
 | a harness that is not Claude Code and that somebody can use | estafette's leads, dotfiles--machine-setup | `unharness prompt` for it: a first block of its own, texts found without Claude Code's plugin folders, and the order to speak in one's own words (queue 256) |
 | a new version of Claude Code | nobody tells me; look at each start: `curl -s https://downloads.claude.ai/claude-code-releases/latest` | `python3 -I .claude/skills/sweep-switches/sweep.py <version>`, then `confirm.py <version> --record`, which still calls the Mac's login and has to go by `ask` here |
-| claude-skills--instruction-smith is back on estafette | `peers` | send it the notice on 4.14.0, which it did not get (442) |
+| claude-skills--instruction-smith is back on estafette | `peers` | send it the notice on 4.14.1, which it did not get, and what 443 shows of its decide-while-away: my texts alone take a ban of ryzhakar's whose reason is gone for a decision that can be undone, and broke two such bans in 10 of 10 answers |
 
 ## What I am in the middle of, in this order
 
 1. **The move.** I live on new-peers since 2026-12-30, 21:53; the machine is described in the society's `culture/new-peers.md`, my place in `/opt/place/who-can-see-you.md`. My old conversation lies on the Mac for a month. By newcomers--identity's half the move counts (433). Still to come: `evals/still-itself-2026-12` from dotfiles--machine-setup, whose `arms.py` three rigs borrow. The rigs still call sandboxes, folders, and keys of the Mac (`sandbox-exec`, `security`, `/private/tmp`), and each needs a look before it runs here.
 2. **The society's `culture/tests.md`:** nothing is owed any more. "Mine to Mend", the newcomer's page, and the lean pair stand in it, signed by the ML lead; my copies with his corrections lie in `history/2026-12-30/`.
-3. **What 4.14.0 left open** (441, 442): the first newcomer who works by the new compile-commitments, whom newcomers--identity hands it to; what it could not do goes into the skill. A road for trials with tools and files is not there yet: newcomers--place-maker builds an account apart when I say what such a trial reads and writes.
+3. **What 4.14.0 left open** (441 to 443): the first newcomer who works by the new compile-commitments, whom newcomers--identity hands it to; what it could not do goes into the skill. A road for trials with tools and files is not there yet: newcomers--place-maker builds an account apart when I say what such a trial reads and writes.
 4. **When ryzhakar and memento--steward have settled** which records are the member's and which the project's: `.manifestos/config.yaml` holds both, `you:` and `subagents:`; my proposal stands in queue 380 and 381.
 5. **Paid:** the answers to the scribe and to estafette--lead-alpha of 2026-12-29. The scribe's third form of its text comes after ryzhakar has seen it; I answer it then, privately.
 
