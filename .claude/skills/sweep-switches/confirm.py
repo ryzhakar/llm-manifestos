@@ -17,10 +17,11 @@ from typing import Any
 
 REGISTRY = Path(__file__).resolve().parents[3] / "plugin" / "unharness" / "src" / "unharness" / "switches.json"
 BINARIES = Path.home() / ".local" / "share" / "claude" / "versions"
-LOGIN = "/Users/ryzhakar/.claudes/meta"
-HOST_VARIABLES = ("HOME", "USER", "LOGNAME", "PATH", "SHELL", "TERM", "TMPDIR", "LANG")
+INSTALLED = Path.home() / ".local" / "bin" / "claude"
+ASKS = (Path("/opt/place/ask"), Path.home() / ".local" / "bin" / "ask")
+HOST_VARIABLES = ("HOME", "USER", "LOGNAME", "PATH", "SHELL", "TERM", "TMPDIR", "LANG", "HTTPS_PROXY", "NO_PROXY")
 VERSION = re.compile(r"\d+\.\d+\.\d+")
-RUNS_AT_ONCE = 6
+RUNS_AT_ONCE = 4
 RUN_SECONDS, WHOLE_CHECK_SECONDS = 60, 570
 
 CONFIRMED, FAILED, NOT_RUN = "confirmed", "failed", "not run"
@@ -236,13 +237,15 @@ def main() -> int:
     parser.add_argument("--only", metavar="NAME", help="check this one entry")
     parser.add_argument("--record", action="store_true", help="add the version to the verified list of each confirmed entry")
     args = parser.parse_args()
-    binary = BINARIES / args.version
-    if not VERSION.fullmatch(args.version) or not binary.is_file():
-        parser.error(f"{binary} is no installed version")
+    if not VERSION.fullmatch(args.version) or INSTALLED.resolve() != BINARIES / args.version:
+        parser.error(f"{INSTALLED} is {INSTALLED.resolve().name}, not {args.version}")
+    ask = next((path for path in ASKS if path.is_file()), None)  # `claude -p` of the installed version, on this place's login
+    if ask is None:
+        parser.error(f"none of {', '.join(map(str, ASKS))} is there")
     host = {name: os.environ[name] for name in HOST_VARIABLES if name in os.environ}
-    host |= {"CLAUDE_CONFIG_DIR": LOGIN, "DISABLE_AUTOUPDATER": "1"}
+    host |= {"DISABLE_AUTOUPDATER": "1"}
     execute = partial(run_until, time.monotonic() + WHOLE_CHECK_SECONDS, host)
-    return confirm_switches(args.version, binary, REGISTRY, CHECKS, execute, args.record, args.only)
+    return confirm_switches(args.version, ask, REGISTRY, CHECKS, execute, args.record, args.only)
 
 
 if __name__ == "__main__":
