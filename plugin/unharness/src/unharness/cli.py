@@ -32,7 +32,7 @@ from unharness.config import (
     subagent_match,
 )
 from unharness.digests import DIGESTS_FLAG, OVERLAP_FLAG, STACK_DIGESTS_FLAG, constitution_blocks, digest_mode, stamp_digest
-from unharness.doctor import Modes, claude_version, doctor, has_failed
+from unharness.doctor import Modes, Status, claude_version, doctor
 from unharness.launch import (
     Options,
     cache_home,
@@ -196,8 +196,11 @@ def _stamp(arguments: argparse.Namespace, login: Path) -> str:
 def _doctor(arguments: argparse.Namespace) -> int:
     modes = Modes(arguments.digests, arguments.stack_digests, arguments.overlap, arguments.minified, arguments.agent)
     findings = doctor(arguments.config, modes, login_dir(os.environ, Path.home()), os.environ, claude_version, shipped_switches(), arguments.claude_version)
-    print("\n".join(finding.line for finding in findings))
-    return 1 if has_failed(findings) else 0
+    print("\n".join(finding.line for finding in findings), flush=True)
+    failed = [finding.name for finding in findings if finding.status is Status.FAIL]
+    if failed:
+        print(f"unharness: {len(failed)} of {len(findings)} checks failed: {', '.join(dict.fromkeys(failed))}", file=sys.stderr)
+    return 1 if failed else 0
 
 
 def _plugins(arguments: argparse.Namespace) -> str:

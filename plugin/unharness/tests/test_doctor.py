@@ -77,6 +77,18 @@ def finding(lines: list[str], name: str) -> str:
     return next(line for line in lines if line.startswith(f"{name}: ", line.index(" ") + 1))
 
 
+def test_the_failed_checks_are_named_once_more_on_stderr(host, missing_config, capsys):
+    assert main(["doctor", *missing_config]) == 1
+    captured = capsys.readouterr()
+    assert captured.err == f"unharness: 1 of {len(captured.out.splitlines())} checks failed: config\n"
+
+    write(host / "project" / ".manifestos.yaml", CONFIG)
+    write(host / "project" / ".manifestos.preamble.md", "Mine.\n")
+    assert main(["doctor", *missing_config]) == 1
+    captured = capsys.readouterr()
+    assert captured.err == f"unharness: 3 of {len(captured.out.splitlines())} checks failed: layout\n"
+
+
 def test_an_old_layout_fails_one_line_per_move_and_leaves_out_the_config_checks(host, capsys):
     project = host / "project"
     write(project / ".manifestos.yaml", CONFIG)
