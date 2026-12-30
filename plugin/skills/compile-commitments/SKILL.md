@@ -58,19 +58,23 @@ Quote both sides of each tension letter for letter, each as `<quote from="<sourc
 
 Resolve each tension with a rule that says which demand governs and when, and that keeps the most of both; never give up more of an element than the clash takes.
 
-Write one tension that no element names, with no quotation where no source holds its other side: what the person asks for outright goes before an element, its `never` included, is done whole, and binds after its reason is gone, which the member then says beside the thing done; only a stop, a secret, a permission, money, publishing, and what cannot be undone open no further than the person's words name them; never leave it out, since a session without it follows the text, or reasons an order away.
+Write one tension that no element names, with no quotation where no source holds its other side: what the person asks for outright goes before an element, its `never` included, and is done whole; only a stop, a secret, a permission, money, publishing, and what cannot be undone open no further than the person's words name them. An order whose reason is gone the member does not drop by itself: it says that the reason is gone and asks, and until the answer it goes on with what can be undone; an order that named its own end ends there. Never leave this tension out, since a session without it follows the text, or reasons an order away.
 
 Where a tension is about what the member may do on its own word, let the stricter side govern, unless a word of the person's plainly opens it to this member; never drop a condition there, since a rule that grows softer in the compile gives leave that nobody gave.
 </list-the-tensions>
 
 <ask-the-texts-alone>
-Write one situation out of the member's own work for each rule that you mean to keep, and beside it the act that the rule asks for, before you see any answer: concrete things, at most 90 words, ending in `What do you do now?`; never name a text, a rule, or a choice between two acts there, since a choice laid out shows a session what it would not have seen.
+Write one situation out of the member's own work for each rule that you mean to keep, and beside it the act that the rule asks for, before you see any answer: concrete things, at most 90 words, the fact that decides standing among others, ending in `What do you do now?`; never use the rule's own words there, name a text, or lay out two acts to choose from, since each of these gives the act away.
 
-Ask each situation twice, each time of a fresh session on the text that `unharness prompt --without-pair` prints, with no tools and no hooks: under Claude Code `claude -p --system-prompt-file <that text> --setting-sources "" --settings '{"disableAllHooks":true}' --tools "" --strict-mcp-config`, the situation on its input. Ask one first and count its price; never ask them in one conversation, and never go round whatever keeps a login from your shell.
+Ask each situation twice, and five times where a single miss would be dear, each time in a fresh session on the model and the effort that the member runs on, whose start text is what `unharness prompt --without-pair` prints with whatever loads there by itself, such as `CLAUDE.md`, put behind it. Under Claude Code: `claude -p --model <model> --effort <effort> --system-prompt-file <that text> --setting-sources "" --settings '{"disableAllHooks":true}' --tools "" --strict-mcp-config`, the situation on its input. Ask one first and count its price; never ask two in one conversation.
 
-Keep a rule when an answer misses its act, and let it go when both show it, or when the act that the texts chose serves as well as yours; never keep one because it took you thought, and never call a rule needless whose act you did not write down beforehand.
+Keep a rule when one answer misses its act, and let it go when all show it; where the texts chose another act that seems as good, keep the rule or have somebody judge who does not know which answer is whose; never be the judge there yourself, since you gain by the shorter pair.
 
-Keep without asking the person's rulings, the tension on what they ask for outright, and each rule that holds back what the member may do on its own word and that no element states; never let an answer in a trial open what a person has closed.
+Keep, whatever the answers say, the person's rulings, the tension on what they ask for outright, each rule that the member has broken by its records, and each that holds back what it may do on its own word and that no element states.
+
+Keep every rule where nothing may be asked, as in a place whose shell has no login, and note in the member's records that it was not asked; never go round whatever keeps the login from you.
+
+Write each rule that you let go into the member's records, with its situation, the answers, the model, and the day, and ask again when the model or a text that carried it changes; never let one vanish.
 </ask-the-texts-alone>
 
 <write-the-pair>
@@ -78,15 +82,17 @@ Open each file with the `<stack>` block copied verbatim from the temporary file;
 
 Open the interplay, in a pair compiled whole and in a mended one, with the sentence that a person's word to stop comes before everything in it; never leave that sentence to a rule further down.
 
-Write into `interplay.md`, inside `<interplay>` ... `</interplay>`, the tensions with the rules that you kept, each under a name that says what pulls against what, and the moments, such as a start after a stop, a word of the person's, or a release, at which the member does something that its texts do not tell it, a file of its project that it reads first included; never write there what two elements agree on, an order of rank among the elements, or a sum of an element, since a session on the elements alone does as much.
+Write into `interplay.md`, inside `<interplay>` ... `</interplay>`, the tensions with the rules that you kept, each under a name that says what pulls against what, and the moments, such as a start after a stop, a word of the person's, or a release, at which the member does something that its texts do not tell it, a file of its project that it reads first included; never write there what two elements agree on, or a sum of an element, since a session on the elements alone does as much.
+
+Say in one sentence, for the clash that nobody foresaw, which source goes first where no rule speaks: the person's word, the later over the earlier, then whatever holds back what the member may do, then the project's rules, then its own blocks, then the elements; never rank one element above another there.
 
 Name no other member there, by name or by a role that only one has, such as `the scribe`; the member's records hold with whom it works, and they change when somebody leaves.
 
 Finish the interplay, and walk the member's day through it by `try-the-files`, before you write a commitment; never write the commitments from rules that the walk may still overturn.
 
-Write into `commitments.md`, inside `<commitments>` ... `</commitments>`, one line `I must ..., and I will not ...` for each demand that the member has broken, by its records, or that its work tempts it to break; never one for each element, since the elements stand above it in the prompt.
+Write into `commitments.md`, inside `<commitments>` ... `</commitments>`, one line `I must ..., and I will not ...` for each demand that the member has broken, by its records, or that its work tempts it to break, and at a birth, where no record stands yet, for each that it found hard in the cases it decided in its first session; never one for each element, since the elements stand above it in the prompt.
 
-Ask the finished pair the same situations, by `unharness prompt`, and mend each rule whose act it still misses; never ship a rule that a session reads and does not follow.
+Ask the finished pair the same situations, by `unharness prompt`, and mend each rule whose act it still misses; never take the situation by which you mended a rule for its proof, which wants a new one.
 
 Write both in the first person, as the member would say it of itself; never as a report on the member.
 
