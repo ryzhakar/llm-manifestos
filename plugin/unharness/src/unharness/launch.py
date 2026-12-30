@@ -19,6 +19,8 @@ from unharness.switches import SIZE_PLACEHOLDER, VALUED_OPTION, Switch, choose_v
 CACHE_FOLDER = "unharness"
 CACHE_VARIABLE = "XDG_CACHE_HOME"
 DEFAULT_SHELL = "/bin/sh"
+PATH_VARIABLE = "PATH"
+ACTIVATED_ENVIRONMENT_VARIABLE = "VIRTUAL_ENV"
 FOLDER_MODE = 0o700
 FILE_MODE = 0o600
 DEFAULT_LAUNCHER = "claude"
@@ -65,6 +67,8 @@ def launch(
     execute: Callable[[list[str], dict[str, str]], int],
     version_of: Callable[[list[str], Mapping[str, str]], str],
     read_file: Callable[[str], str],
+    prefix: str | None = None,
+    scripts_folder: str | None = None,
 ) -> int:
     """Cache the prompt, then print the launch command, or run the launcher and return its status."""
     autocompact_tokens = _autocompact_tokens(options.autocompact)
@@ -82,7 +86,8 @@ def launch(
         print(shlex.join(["env", *assignments, DEFAULT_LAUNCHER, *arguments]), f"<{terminal}")
         return 0
     reopen_stdin(terminal)
-    return execute([*options.launcher[:1], *owner_words, *arguments], {**environ, **variables})
+    launcher_environment = _without_own_scripts_folder({**environ, **variables}, prefix, scripts_folder)
+    return execute([*options.launcher[:1], *owner_words, *arguments], launcher_environment)
 
 
 def cache_home(environ: Mapping[str, str], home: Path) -> Path:
@@ -148,11 +153,19 @@ def _autocompact_tokens(size: str | None) -> int | None:
 
 
 def _on_path(program: str, environ: Mapping[str, str]) -> bool:
-    return bool(shutil.which(program, path=environ.get("PATH")))
+    return bool(shutil.which(program, path=environ.get(PATH_VARIABLE)))
 
 
 def _through_shell(argv: list[str], environ: Mapping[str, str]) -> list[str]:
     return [environ.get("SHELL", DEFAULT_SHELL), INTERACTIVE_COMMAND_FLAG, shlex.join(argv)]
+
+
+def _without_own_scripts_folder(environ: Mapping[str, str], prefix: str | None, scripts_folder: str | None) -> dict[str, str]:
+    """Return the environment with the scripts folder off the head of PATH, unless the environment at the prefix is activated."""
+    first, _, rest = environ.get(PATH_VARIABLE, "").partition(os.pathsep)
+    if first != scripts_folder or environ.get(ACTIVATED_ENVIRONMENT_VARIABLE) == prefix:
+        return dict(environ)
+    return {**environ, PATH_VARIABLE: rest}
 
 
 def _chosen_version(

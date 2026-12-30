@@ -3,6 +3,7 @@
 import argparse
 import os
 import sys
+import sysconfig
 from pathlib import Path
 
 from unharness.compile import (
@@ -165,6 +166,8 @@ def _launch(arguments: argparse.Namespace, launcher: list[str]) -> int:
         execute_launcher,
         version_output,
         read_text_file,
+        prefix=sys.prefix,
+        scripts_folder=sysconfig.get_path("scripts") if sys.prefix != sys.base_prefix else None,
     )
 
 

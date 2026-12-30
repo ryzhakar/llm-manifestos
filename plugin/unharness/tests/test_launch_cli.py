@@ -4,6 +4,7 @@ import pty
 import shlex
 import subprocess
 import sys
+import sysconfig
 from hashlib import sha256
 from pathlib import Path
 
@@ -12,6 +13,10 @@ from helpers import write
 from unharness.switches import newest_version, registry_versions, shipped_switches
 
 LAUNCH_COMMAND = [sys.executable, "-m", "unharness.cli", "launch"]
+OWN_SCRIPTS_FOLDER = sysconfig.get_path("scripts")
+SYSTEM_PYTHON = "/usr/bin/python3"
+SOURCE_FOLDER = str(Path(__file__).parents[1] / "src")
+SCRIPTS_FOLDER_OF_A_PYTHON_THAT_RUNS_UNHARNESS = 'import sysconfig, unharness.cli; print(sysconfig.get_path("scripts"))'
 CLOSED_STDIN_SCRIPT = 'exec "$0" "$@" <&-'
 HANG_TIMEOUT_SECONDS = 20
 PROMPT = "You are bound.\n"
@@ -39,9 +44,11 @@ def launch_environment(tmp_path: Path, extra_env: dict[str, str]) -> dict[str, s
     }
 
 
-def run_launch(tmp_path: Path, *arguments: str, stdin: str = "", **extra_env: str) -> subprocess.CompletedProcess:
+def run_launch(
+    tmp_path: Path, *arguments: str, stdin: str = "", interpreter: str = sys.executable, **extra_env: str,
+) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [*LAUNCH_COMMAND, *arguments],
+        [interpreter, *LAUNCH_COMMAND[1:], *arguments],
         input=stdin, capture_output=True, text=True, env=launch_environment(tmp_path, extra_env),
     )
 
@@ -73,6 +80,59 @@ def fake_launcher(tmp_path: Path) -> None:
 
 def cached(tmp_path: Path, prompt: str = PROMPT) -> Path:
     return tmp_path / "cache" / "unharness" / f"{sha256(prompt.encode()).hexdigest()}.md"
+
+
+def launched_path(tmp_path: Path, *folders: str, **extra_env: str) -> list[str]:
+    """Return the folders on the PATH of a launcher that launch starts from a PATH of the given folders."""
+    fake_launcher(tmp_path)
+    run = run_launch(tmp_path, PROMPT, "--", LAUNCHER_NAME, PATH=":".join(folders), **extra_env)
+    assert run.returncode == LAUNCHER_STATUS
+    lines = (tmp_path / "env").read_text().splitlines()
+    return next(line for line in lines if line.startswith("PATH=")).removeprefix("PATH=").split(":")
+
+
+def test_the_launcher_starts_without_the_scripts_folder_of_unharness_at_the_head_of_path(tmp_path):
+    rest = [str(tmp_path / "bin"), "/usr/bin", "/bin"]
+
+    assert launched_path(tmp_path, OWN_SCRIPTS_FOLDER, *rest) == rest
+
+
+def test_an_activated_environment_that_holds_unharness_stays_on_path(tmp_path):
+    folders = [OWN_SCRIPTS_FOLDER, str(tmp_path / "bin"), "/usr/bin", "/bin"]
+
+    assert launched_path(tmp_path, *folders, VIRTUAL_ENV=sys.prefix) == folders
+
+
+def test_an_environment_activated_elsewhere_stays_on_path_without_the_scripts_folder_of_unharness(tmp_path):
+    activated = tmp_path / "venv"
+    rest = [str(activated / "bin"), str(tmp_path / "bin"), "/usr/bin", "/bin"]
+
+    assert launched_path(tmp_path, OWN_SCRIPTS_FOLDER, *rest, VIRTUAL_ENV=str(activated)) == rest
+
+
+def test_another_folder_at_the_head_of_path_leaves_path_as_it_is(tmp_path):
+    folders = [str(tmp_path / "bin"), OWN_SCRIPTS_FOLDER, "/usr/bin", "/bin"]
+
+    assert launched_path(tmp_path, *folders) == folders
+
+
+def system_scripts_folder() -> str:
+    """Return the scripts folder of the system's Python, skipping the test where that Python cannot run unharness."""
+    if not Path(SYSTEM_PYTHON).exists():
+        pytest.skip(f"needs {SYSTEM_PYTHON}")
+    probe = subprocess.run(
+        [SYSTEM_PYTHON, "-c", SCRIPTS_FOLDER_OF_A_PYTHON_THAT_RUNS_UNHARNESS],
+        capture_output=True, text=True, env={"PYTHONPATH": SOURCE_FOLDER},
+    )
+    if probe.returncode:
+        pytest.skip(f"{SYSTEM_PYTHON} cannot run unharness")
+    return probe.stdout.strip()
+
+
+def test_unharness_outside_a_virtual_environment_leaves_path_as_it_is(tmp_path):
+    folders = [system_scripts_folder(), str(tmp_path / "bin"), "/usr/bin", "/bin"]
+
+    assert launched_path(tmp_path, *folders, interpreter=SYSTEM_PYTHON, PYTHONPATH=SOURCE_FOLDER) == folders
 
 
 def test_a_launcher_on_the_path_replaces_the_process_and_its_status_comes_back(tmp_path):
@@ -112,6 +172,15 @@ def test_without_a_launcher_the_verb_prints_the_command_and_runs_nothing(tmp_pat
     assert run.returncode == 0
     line = shlex.split(run.stdout.removesuffix(" </dev/tty\n"))
     assert line[0] == "env" and "claude" in line and str(cached(tmp_path)) in line
+
+
+def test_the_printed_command_sets_no_path(tmp_path):
+    head_of_path = f"{OWN_SCRIPTS_FOLDER}:/usr/bin:/bin"
+
+    run = run_launch(tmp_path, PROMPT, PATH=head_of_path)
+
+    assert run.returncode == 0
+    assert not any(word.startswith("PATH=") for word in shlex.split(run.stdout))
 
 
 def test_a_launcher_not_on_the_path_runs_through_the_shell_with_the_quoted_command(tmp_path):
