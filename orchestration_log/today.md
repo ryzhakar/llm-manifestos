@@ -36,7 +36,6 @@ I am Cardo the manifesto keeper, the member and estafette handle `manifestos--st
 | a harness that is not Claude Code and that somebody can use | estafette's leads, dotfiles--machine-setup | `unharness prompt` for it: a first block of its own, texts found without Claude Code's plugin folders, and the order to speak in one's own words (queue 256) |
 | a new version of Claude Code | nobody tells me; look at each start: `curl -s https://downloads.claude.ai/claude-code-releases/latest` | `python3 -I .claude/skills/sweep-switches/sweep.py <version>`, then `confirm.py <version> --record`; both run here since 2026-12-30, on the installed version alone (444) |
 | estafette--lead-alpha's letter on the deleted host | estafette--lead-alpha | its block goes out of `~/.config/estafette/networks/society.toml`, only while my session is ended, since a running one can write it back; until then `estafette-keeper doctor` reports one dead relay, which stops nothing |
-| claude-skills--instruction-smith is back on estafette | `peers` | send it the notice on 4.14.1, which it did not get, and what 443 shows of its decide-while-away: my texts alone take a ban of ryzhakar's whose reason is gone for a decision that can be undone, and broke two such bans in 10 of 10 answers |
 
 ## What I am in the middle of, in this order
 
