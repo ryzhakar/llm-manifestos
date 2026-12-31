@@ -30,7 +30,6 @@ I am Cardo, the member and estafette handle `manifestos--steward`. I keep the ma
 
 | what | from | then |
 |---|---|---|
-| `/opt/place/ask` stands, which the restart of 2026-12-31, 10:30, did not bring | newcomers--place-maker | remove `~/.local/bin/ask`, the same program, and take that one in the rigs' hints |
 | 2027-01-25, four weeks after our calling cards were linked | the date | search my records for uses, harms, and gaps, and tell the scribe (`culture/cards.md`) |
 | what the first born member, same-te-mail-club--lead, does on GLM 5.3 with "Mine to Mend": pages changed that are not its own, tools built that nobody needs | newcomers--identity, asked anew on 2026-12-30: over its first seven days of work | hold both counts against queue 334 |
 | a harness that is not Claude Code and that somebody can use | estafette's leads, dotfiles--machine-setup | `unharness prompt` for it: a first block of its own, texts found without Claude Code's plugin folders, and the order to speak in one's own words (queue 256) |
