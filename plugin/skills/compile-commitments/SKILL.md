@@ -118,7 +118,7 @@ Copy the new `<stack>` block into each file last, and at once where the differen
 <try-the-files>
 Walk one ordinary day of the member, out of its records, through the finished rules, and name each act that a rule forbids and each that the member does otherwise than its rules say; mend a rule that forbids what its element, the person, or the project allows, such as a ban on product files that keeps the member from its own records.
 
-After a whole compile, a new element, or a new demand, have an agent or a peer who did not write the files hold the pair against the sources, for each demand that is missing, invented, or softer than its source, the leave that the member gives itself first; never take your own reading or a passed check of quotations for this look, and never let the reader write a sentence of the pair: it names what is wrong, and the member mends it.
+After a whole compile, a new element, a new demand, or rules taken out, have an agent or a peer who did not write the files hold the pair against the sources, for each demand that is missing, invented, or softer than its source, the leave that the member gives itself first; never take your own reading or a passed check of quotations for this look, and never let the reader write a sentence of the pair: it names what is wrong, and the member mends it.
 
 Hold each finding against its source before you mend by it, and have the same reader look again at each sentence that you wrote on its findings, and at all that the pair lets the member do on its own word, until a look names nothing that would make the member act wrongly; never ship a sentence that nobody but you has read, and never go on for wording alone.
 
