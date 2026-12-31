@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LAUNCHER = os.path.join(PLUGIN_ROOT, "bin", "unharness")
 GIT_SOURCE = "git+https://example.com/repo@v1#subdirectory=plugin/unharness"
 UV = f"""#!/bin/sh
