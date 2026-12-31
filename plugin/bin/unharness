@@ -5,7 +5,9 @@ set -euo pipefail
 command -v uv >/dev/null 2>&1 || { echo "unharness launcher: uv is not installed" >&2; exit 1; }
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FROM="${UNHARNESS_FROM:-$ROOT/unharness}"
-if [ -d "$FROM" ]; then
-  exec uvx --no-cache --from "$FROM" --with-editable "$FROM" unharness "$@"
-fi
-exec uvx --from "$FROM" unharness "$@"
+[ -d "$FROM" ] || exec uvx --from "$FROM" unharness "$@"
+# A folder runs from its source: unharness needs nothing but Python, and a build would ask PyPI for its backend at every start.
+find_python() { uv python find --no-project --system '>=3.11' 2>/dev/null; }
+PYTHON="$(find_python)" || { uv python install 3.13 >/dev/null 2>&1 && PYTHON="$(find_python)"; } ||
+  { echo "unharness launcher: no Python 3.11 or newer here, and uv could not install one" >&2; exit 1; }
+exec "$PYTHON" -I -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from unharness.cli import main; sys.exit(main())' "$FROM/src" "$@"
