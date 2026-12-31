@@ -16,7 +16,7 @@ office-hours 7c7d70dd8ccf25f1a6f44694015c084e8ffa690d960451e4d910a5db18f74b44 th
 work-silently acafaf6dca1b7633823310891695001f0965a14eccbe178a4490bab25f0b56c4 the stretches in which ryzhakar has ordered silence, from the order to the word that ends it
 git-etiquette 6b5dd9cbcca57f75fe33919ec5b7c244f42a4c0d2bb5f7f510aaf5e4b5463feb every commit, push, branch, and worktree
 peers-ontology f4f5b1e888c7471980e5b96db8f98c99a67bd151f152b623b6885acf8216f5b9 terms of the peer society
-transport-estafette 0924ef88ab6546f1dc6813cbffe065a2be08ad4c83950ced83fcf2334d93be1f reaching peers over estafette
+transport-estafette c750b8f850034212be648757abe9a947638d3f1ea2488ac848a6712e2c0ef89f reaching peers over estafette
 </stack>
 
 <interplay>
