@@ -18,7 +18,7 @@ from typing import Any
 REGISTRY = Path(__file__).resolve().parents[3] / "plugin" / "unharness" / "src" / "unharness" / "switches.json"
 BINARIES = Path.home() / ".local" / "share" / "claude" / "versions"
 INSTALLED = Path.home() / ".local" / "bin" / "claude"
-ASKS = (Path("/opt/place/ask"), Path.home() / ".local" / "bin" / "ask")
+ASK = Path("/opt/place/ask")  # `claude -p` of the installed version, on this place's login
 HOST_VARIABLES = ("HOME", "USER", "LOGNAME", "PATH", "SHELL", "TERM", "TMPDIR", "LANG", "HTTPS_PROXY", "NO_PROXY")
 VERSION = re.compile(r"\d+\.\d+\.\d+")
 RUNS_AT_ONCE = 4
@@ -245,13 +245,12 @@ def main() -> int:
     args = parser.parse_args()
     if not VERSION.fullmatch(args.version) or INSTALLED.resolve() != BINARIES / args.version:
         parser.error(f"{INSTALLED} is {INSTALLED.resolve().name}, not {args.version}")
-    ask = next((path for path in ASKS if path.is_file()), None)  # `claude -p` of the installed version, on this place's login
-    if ask is None:
-        parser.error(f"none of {', '.join(map(str, ASKS))} is there")
+    if not ASK.is_file():
+        parser.error(f"{ASK} is not there")
     host = {name: os.environ[name] for name in HOST_VARIABLES if name in os.environ}
     host |= {"DISABLE_AUTOUPDATER": "1"}
     execute = partial(run_until, time.monotonic() + WHOLE_CHECK_SECONDS, host)
-    return confirm_switches(args.version, ask, REGISTRY, CHECKS, execute, args.record, args.only)
+    return confirm_switches(args.version, ASK, REGISTRY, CHECKS, execute, args.record, args.only)
 
 
 if __name__ == "__main__":
