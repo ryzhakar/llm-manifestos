@@ -207,10 +207,10 @@ Run it from the package, or from git at a tag:
 
 ```
 uvx unharness
-uvx --from "git+https://github.com/ryzhakar/llm-manifestos@v4.14.1#subdirectory=plugin/unharness" unharness
+uvx --from "git+https://github.com/ryzhakar/llm-manifestos@v4.15.0#subdirectory=plugin/unharness" unharness
 ```
 
-Inside a session, `bin/unharness` runs the copy bundled with the plugin; `UNHARNESS_FROM`, a path or a git URL, runs another source.
+Inside a session, `bin/unharness` runs the copy bundled with the plugin, from its source and without a build, so it needs no network once a Python from 3.11 on is there; `UNHARNESS_FROM`, a path or a git URL, runs another source.
 
 To get the same prompt on any machine and in any month, with Claude Code or without it, clone this repository into the project as `texts/`, check out one commit, set `manifesto_dir: texts/plugin`, and run the command out of the clone with Python 3.11 or later:
 
