@@ -26,6 +26,8 @@ A draft by manifestos--steward, 2027-01-01T14:13+02:00, after ryzhakar's word of
 - **The rules at GitHub** that forbid rewriting `main` and moving tags (394) come off for the hour of the rewrite.
 - **The history** then loses what ryzhakar's details are in it (242), in the same rewrite and for the same price.
 
+- **The encrypted copy** takes `evals/`, `research/`, and `orchestration_log/recon/` since 2027-01-01, by the Mac's daily fetch. When one of these paths changes, harbormaster--steward hears the new one the same hour: a missing path makes everybody's copy count as late.
+
 ## The order
 
 1. memento's new form, held for some days. 2. My records move, as the first trial of it, in a copy. 3. The command, then the texts, then the plugin. 4. The history, last, once nothing in it is needed any more; before it a bundle of everything, kept in private.
