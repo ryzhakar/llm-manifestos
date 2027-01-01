@@ -180,7 +180,7 @@ In a line, `<agent>` stands for `you` or `subagents.<key>`, and `<list>` for an 
 | `old layout in <project folder>; run these there:` and then one command per line | an old path such as `.manifestos.yaml` or `.claude/digests` exists in the project folder; a `# both <old> and <new> exist; keep one and delete the other` line stands for a pair whose new path exists |
 | `key 'K' holds a block scalar; block scalars are not supported; write the value on one line`, `the line 'L' holds a block scalar; ...` | a value that is `>` or `|` with an optional `-` or `+` and digit, as a mapping value or a list item, in the config or in manifesto frontmatter |
 | `subagents key 'K' cannot name a folder` | a `subagents:` key that holds `/` or is `.` or `..` |
-| `the stack is empty` | `unharness prompt`, or `stack` with no slug, and no element in `you` |
+| `the stack is empty` | `unharness prompt`, `stack` with no slug, or `stamp` of a session file of `you`, and no element in `you` |
 | `<file> is stale (...)`, `<file> has no <stack> block` | a session file of `unharness prompt`, the min pair under `--minified`, that is stale or holds no `<stack>` block; each names the file by its path under the project folder and ends `run /compile-commitments`, or `run /compile-commitments <key>` for `.manifestos/agents/<key>/` under `--agent` |
 | `<file> is missing; run /compile-commitments`, `<file> is missing; run /compile-commitments <key>` | not an error: the detail of doctor's WARN for an absent session file; the WARN stops nothing. Doctor leaves out an absent file of the min pair unless it runs under `--minified` for that stack |
 | `<source> no longer holds "<words>"` | not an error: the detail of doctor's WARN `quotes <file>`, one line for each `<quote from="<source>">` of a session file whose words the source no longer holds, line breaks aside; the source is an element or a block of the same stack by its name, or a file by its path in the project folder, and an OK line counts and names the quotes from any other |
@@ -196,10 +196,11 @@ In a line, `<agent>` stands for `you` or `subagents.<key>`, and `<list>` for an 
 | `no digest for <slug>: tried <local path> and <plugin path>; run /compile-digest <slug>` | a digest flag, and no single or stack digest covers the manifesto |
 | `<digest path> has no entry in <index path>; run unharness stamp <digest path>` | a digest the flags load, and its index lacks its stem or holds an entry for other slugs |
 | `<digest path> is stale (changed: <slug>, ...); run /compile-digest <slug> ...` | a manifesto changed since its digest was stamped |
-| `<path> cannot be read: <reason>` | a digest or an `index.json` that a digest flag makes `prompt` read, or the `index.json` that `unharness stamp` updates, when the system refuses to open the file or it is not UTF-8 text; `<reason>` is the system's error text, or `not UTF-8 text` |
+| `<path> cannot be read: <reason>` | a digest or an `index.json` that a digest flag makes `prompt` read, or the `index.json` that `unharness stamp` updates, or a session file it stamps, when the system refuses to open the file, as it does for an absent session file, or it is not UTF-8 text; `<reason>` is the system's error text, or `not UTF-8 text` |
 | `<index path> is not a JSON object of stems to slug hashes; fix or delete it, then run unharness stamp on each digest it covers` | a malformed `index.json` |
 | `no cover without overlap; add --overlap or run /compile-digest <slug> for each of: <slugs>` | stack digests cover a manifesto that has no single digest, and every choice of them overlaps |
-| `no digest at <path>`, `<name> is not named by sorted, distinct slugs joined by +` | `unharness stamp` on a missing file, or on a stem with unsorted or repeated slugs |
+| `no digest at <path>`, `<name> is not named by sorted, distinct slugs joined by +` | `unharness stamp` on a path that is no session file of the config: a missing file, or a stem with unsorted or repeated slugs |
+| `<path> cannot be written: <reason>` | `unharness stamp`, when the system refuses to write the new content of a session file or an `index.json`; no file is changed |
 
 ---
 

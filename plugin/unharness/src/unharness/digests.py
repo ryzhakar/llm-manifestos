@@ -9,7 +9,7 @@ from pathlib import Path
 from stat import S_ISREG
 from typing import TypeVar
 
-from unharness.config import DIGESTS_PATH, TEXT_ENCODING, Element, FaultHandler, UnharnessError, stop_at_fault
+from unharness.config import DIGESTS_PATH, Element, FaultHandler, UnharnessError, stop_at_fault
 from unharness.resolve import Document, manifesto_elements, manifesto_slug, read_text, resolve_stack
 
 PLUGIN_FOLDER = "digests"
@@ -283,15 +283,17 @@ def _stack_block(digest: Digest, members: list[Document]) -> Document:
     return Document(STEM_SEPARATOR.join(member.name for member in members), PURPOSE_SEPARATOR.join(purposes) or None, digest.text)
 
 
-def stamp_digest(digest: Path, registry: Path | None, login: Path) -> Path:
-    """Write the digest's entry into its index with the current source hashes, and return the index path."""
+def digest_entry(digest: Path, registry: Path | None, login: Path) -> dict[str, str]:
+    """Return the entry the digest takes in its index: the current source hash of each manifesto it covers."""
     if not digest.is_file():
         raise UnharnessError(f"no digest at {digest}")
     slugs = slugs_of(digest.stem)
     if slugs != sorted(set(slugs)) or "" in slugs:
         raise UnharnessError(f"{digest.name} is not named by sorted, distinct slugs joined by {STEM_SEPARATOR}")
     documents = resolve_stack(manifesto_elements(slugs), digest.parent, registry, login)
-    index_path = index_path_of(digest)
-    index = read_index(index_path) | {digest.stem: {document.name: document.sha256 for document in documents}}
-    index_path.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n", encoding=TEXT_ENCODING)
-    return index_path
+    return {document.name: document.sha256 for document in documents}
+
+
+def index_text(index: dict[str, dict[str, str]]) -> str:
+    """Return the text an index file holds for the index."""
+    return json.dumps(index, indent=2, sort_keys=True) + "\n"

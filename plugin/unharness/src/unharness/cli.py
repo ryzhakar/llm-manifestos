@@ -2,8 +2,10 @@
 
 import argparse
 import os
+import shutil
 import sys
 import sysconfig
+from collections import defaultdict
 from pathlib import Path
 
 from unharness.compile import (
@@ -14,11 +16,14 @@ from unharness.compile import (
     compile_prompt,
     recorded_hashes,
     session_file_diff,
+    stack_change,
     stack_view,
+    with_stack_block,
 )
 from unharness.config import (
     CONFIG_PATH,
     EMPTY_STACK_MESSAGE,
+    TEXT_ENCODING,
     Agent,
     Config,
     Element,
@@ -31,7 +36,17 @@ from unharness.config import (
     stop_at_fault,
     subagent_match,
 )
-from unharness.digests import DIGESTS_FLAG, OVERLAP_FLAG, STACK_DIGESTS_FLAG, constitution_blocks, digest_mode, stamp_digest
+from unharness.digests import (
+    DIGESTS_FLAG,
+    OVERLAP_FLAG,
+    STACK_DIGESTS_FLAG,
+    constitution_blocks,
+    digest_entry,
+    digest_mode,
+    index_path_of,
+    index_text,
+    read_index,
+)
 from unharness.doctor import Modes, Status, claude_version, doctor
 from unharness.launch import (
     Options,
@@ -51,6 +66,7 @@ from unharness.resolve import (
     login_dir,
     manifesto_elements,
     manifesto_plugin_dir,
+    read_text,
     resolve_block,
     resolve_stack,
     stack_plugins,
@@ -107,7 +123,7 @@ def _run(argv: list[str]) -> int:
     prompt_parser.add_argument(FORCE_FLAG, action="store_true")
     prompt_parser.add_argument(WITHOUT_PAIR_FLAG, action="store_true")
     stamp_parser = verbs.add_parser(STAMP_VERB)
-    stamp_parser.add_argument("digest", type=Path)
+    stamp_parser.add_argument("files", nargs="+", type=Path, metavar="FILE")
     stamp_parser.add_argument("--config", type=Path, default=CONFIG_PATH)
     plugins_parser = verbs.add_parser(PLUGINS_VERB)
     plugins_parser.add_argument("--config", type=Path, default=CONFIG_PATH)
@@ -139,7 +155,7 @@ def _run(argv: list[str]) -> int:
         login = login_dir(os.environ, Path.home())
         if arguments.verb == STACK_VERB and arguments.diff:
             return _diff(arguments, login)
-        print(_stamp(arguments, login) if arguments.verb == STAMP_VERB else _output(arguments, login))
+        print(_stamp(arguments, login, os.getpid()) if arguments.verb == STAMP_VERB else _output(arguments, login))
     except UnharnessError as error:
         return fail(error)
     return 0
@@ -188,9 +204,68 @@ def _prompt_to_launch(argument: str | None) -> str:
     return prompt
 
 
-def _stamp(arguments: argparse.Namespace, login: Path) -> str:
-    index = stamp_digest(arguments.digest, load(arguments.config).registry, login)
-    return f"stamped {arguments.digest.stem} in {index}"
+def _stamp(arguments: argparse.Namespace, login: Path, process_id: int) -> str:
+    """Stamp every file or none, and return one line for each and then where each changed text lies."""
+    config = load(arguments.config)
+    places = _session_file_places(config)
+    lines: list[str] = []
+    texts: dict[Path, str] = {}
+    indexes: dict[Path, dict[str, dict[str, str]]] = {}
+    recorded: defaultdict[str | None, list[dict[str, str]]] = defaultdict(list)
+    for file in arguments.files:
+        target = file.resolve()
+        if target in places:
+            name, key = places[target]
+            _, documents = _stack_of(config, key, login)
+            line, stamped, old_hashes = _session_file_stamp(file, name, documents)
+            if stamped is not None:
+                texts[target] = stamped
+                recorded[key].append(old_hashes)
+        else:
+            entry = digest_entry(file, config.registry, login)
+            index_path = index_path_of(file)
+            resolved_index_path = index_path.resolve()
+            indexes[resolved_index_path] = (indexes.get(resolved_index_path) or read_index(index_path)) | {file.stem: entry}
+            line = f"stamped {file.stem} in {index_path}"
+        lines.append(line)
+    notes = [note for key, hashes in recorded.items() for note in _text_notes(*_stack_of(config, key, login), hashes, config, login)]
+    _write_all_or_none(texts | {index_path: index_text(index) for index_path, index in indexes.items()}, process_id)
+    return "\n".join([*lines, *dict.fromkeys(notes)])
+
+
+def _stack_of(config: Config, key: str | None, login: Path) -> tuple[list[Element], list[Document]]:
+    """Return the elements of the main stack, or of the subagents key, and the documents they resolve to."""
+    agent, _ = _agent_to_bind(config, key)
+    return agent.stack, resolve_stack(agent.stack, config.directory, config.registry, login)
+
+
+def _session_file_stamp(file: Path, name: str, documents: list[Document]) -> tuple[str, str | None, dict[str, str]]:
+    """Return the session file's line, its new text unless it is current, and the hashes its old block records."""
+    text = read_text(file)
+    change = stack_change(text, documents)
+    if change is None:
+        return f"{name} is current", None, {}
+    stamped = with_stack_block(file.read_bytes().decode(TEXT_ENCODING), documents)
+    return f"stamped {name} ({change})", stamped, recorded_hashes(text)
+
+
+def _write_all_or_none(contents: dict[Path, str], process_id: int) -> None:
+    """Give each file its new content whole, or change no file when the system refuses to write one."""
+    drafts: dict[Path, Path] = {}
+    try:
+        for path, content in contents.items():
+            draft = path.with_name(f".{path.name}.{process_id}")
+            with draft.open("xb") as file:
+                drafts[draft] = path
+                file.write(content.encode(TEXT_ENCODING))
+            if path.exists():
+                shutil.copymode(path, draft)
+    except OSError as error:
+        for draft in drafts:
+            draft.unlink()
+        raise UnharnessError(f"{path} cannot be written: {error.strerror}") from None
+    for draft, path in drafts.items():
+        draft.replace(path)
 
 
 def _doctor(arguments: argparse.Namespace) -> int:
@@ -217,7 +292,7 @@ def _diff(arguments: argparse.Namespace, login: Path) -> int:
     config = load(arguments.config)
     agent, key = _agent_to_bind(config, arguments.agent)
     documents = resolve_stack(agent.stack, config.directory, config.registry, login)
-    names = [name for minified in (False, True) for name in _session_files(key, minified).paths]
+    names = _session_file_names(key)
     texts = {name: read_if_present(config.directory / name) for name in names}
     differences = [line for name, text in texts.items() for line in session_file_diff(name, text, documents)]
     if differences:
@@ -288,6 +363,16 @@ def _agent_to_bind(config: Config, agent_type: str | None) -> tuple[Agent, str |
     if not config.subagents[key].stack:
         raise UnharnessError(empty_key_message(key))
     return config.subagents[key], key
+
+
+def _session_file_places(config: Config) -> dict[Path, tuple[str, str | None]]:
+    """Return, for the resolved path of each session file the config has a place for, its name in the project folder and its subagents key."""
+    return {(config.directory / name).resolve(): (name, key) for key in (None, *config.subagents) for name in _session_file_names(key)}
+
+
+def _session_file_names(key: str | None) -> list[str]:
+    """Return the names of the four session files of the main stack, or of the subagents key, the full pair first."""
+    return [name for minified in (False, True) for name in _session_files(key, minified).paths]
 
 
 def _session_files(key: str | None, minified: bool) -> SessionFiles:

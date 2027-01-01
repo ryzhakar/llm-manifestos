@@ -18,7 +18,7 @@ from unharness.config import (
 from unharness.resolve import Document
 
 QUOTE = re.compile(r'<quote from="([^"\n]+)">(.*?)</quote>', re.S)
-STACK_BLOCK = re.compile(r"\A<stack>\n(.*?)\n</stack>\n*", re.S)
+STACK_BLOCK = re.compile(r"\A<stack>\r?\n(.*?)\r?\n</stack>(?:\r?\n)*", re.S)
 DOUBLE_QUOTE = '"'
 SINGLE_QUOTE = "'"
 WRITING_SKILL = "/compile-commitments"
@@ -74,6 +74,13 @@ def stack_block(documents: list[Document]) -> str:
     return "<stack>\n" + "\n".join(_stack_lines(documents)) + "\n</stack>"
 
 
+def with_stack_block(text: str, documents: list[Document]) -> str:
+    """Return the text with the documents' stack block in place of the one it opens with, or in front of it when it opens with none."""
+    recorded = STACK_BLOCK.match(text)
+    rest = text[len(recorded.group().rstrip()):] if recorded else f"\n\n{text}"
+    return stack_block(documents) + rest
+
+
 def constitution_block(blocks: Sequence[Document]) -> str:
     """Return the constitution block: one tagged text per block, in order."""
     return "<constitution>\n" + "\n".join(_tagged(block) for block in blocks) + "\n</constitution>"
@@ -92,6 +99,15 @@ def _difference(recorded_lines: list[str], current_lines: list[str]) -> str:
     recorded, current = Counter(recorded_lines), Counter(current_lines)
     changed = sorted({line.split(" ")[0] for line in (recorded - current) + (current - recorded)})
     return f"changed: {', '.join(changed)}" if changed else "reordered"
+
+
+def stack_change(text: str, documents: list[Document]) -> str | None:
+    """Return the words for how the text's stack block differs from the documents', None when it is theirs."""
+    recorded = STACK_BLOCK.match(text)
+    if not recorded:
+        return "no <stack> block before"
+    recorded_lines, current_lines = recorded.group(1).split("\n"), _stack_lines(documents)
+    return None if recorded_lines == current_lines else _difference(recorded_lines, current_lines)
 
 
 def session_file_diff(file_name: str, text: str | None, documents: list[Document]) -> list[str]:
@@ -126,10 +142,8 @@ def session_file_problem(file_name: str, text: str | None, documents: list[Docum
     """Return why the session file is not current, None when it is."""
     if text is None:
         return f"{file_name} is missing; run {fix_command}"
-    recorded = STACK_BLOCK.match(text)
-    if not recorded:
+    if not STACK_BLOCK.match(text):
         return f"{file_name} has no <stack> block; run {fix_command}"
-    recorded_lines, current_lines = recorded.group(1).split("\n"), _stack_lines(documents)
-    if recorded_lines != current_lines:
-        return f"{file_name} is stale ({_difference(recorded_lines, current_lines)}); run {fix_command}"
+    if change := stack_change(text, documents):
+        return f"{file_name} is stale ({change}); run {fix_command}"
     return None
