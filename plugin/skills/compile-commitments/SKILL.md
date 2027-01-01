@@ -78,8 +78,6 @@ Write each rule that you let go into the member's records, with its situation, t
 </ask-the-texts-alone>
 
 <write-the-pair>
-Run `unharness stamp` with the paths of both files once their bodies are written, which sets the `<stack>` block in front of each; never type or copy that block by hand.
-
 Open the interplay, in a pair compiled whole and in a mended one, with the sentence that a person's word to stop comes before everything in it; never leave that sentence to a rule further down.
 
 Write into `interplay.md`, inside `<interplay>` ... `</interplay>`, the tensions with the rules that you kept, each under a name that says what pulls against what, and the moments, such as a start after a stop, a word of the person's, or a release, at which the member does something that its texts do not tell it, a file of its project that it reads first included; never write there what two elements agree on, or a sum of an element, since a session on the elements alone does as much.
@@ -97,6 +95,8 @@ Ask the finished pair the same situations, by `unharness prompt`, and mend each 
 Write both in the first person, as the member would say it of itself; never as a report on the member.
 
 Keep out every seam, a sentence that names the config, the file, the tool, or the way the prompt was made, and everything that may change within a session, such as a recipe's name, an id, or a figure that somebody measured; never drop a figure that an element demands, nor a file of the project that a rule sends the member to.
+
+Run `unharness stamp` with the paths of both files last, which sets the `<stack>` block in front of each; never type or copy that block by hand.
 </write-the-pair>
 
 <mend-the-pair>
