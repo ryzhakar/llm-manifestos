@@ -69,7 +69,7 @@ The system prompt that `unharness prompt` compiles carries the stack and carries
 
 A project keeps every file of ours in `.manifestos/`, and the project folder is the folder that holds it. `.manifestos/` holds:
 
-- `config.yaml`, which lists the stacks and whose schema is in [SCHEMA.md](SCHEMA.md); `--config PATH` names another config file, and its folder's parent becomes the project folder.
+- `config.yaml`, which lists the stacks and whose schema is in [SCHEMA.md](SCHEMA.md); `--config PATH` names another config file, and its folder's parent becomes the project folder. So a session that works in several projects can keep its own stack outside all of them, and the config of each project then holds `subagents:` alone.
 - `interplay.md` and `commitments.md`, optional, written by `/compile-commitments`, each opening with a `<stack>` block that lists every element with its sha256.
 - `interplay.min.md` and `commitments.min.md`, the optional min pair, which `/compile-commitments` writes when somebody asks, each opening with the same `<stack>` block and holding in its body, the text after that block, at most a third of the words of its full counterpart's body. `--minified` loads them in place of the full pair.
 - `agents/<key>/`, optional, one folder per `subagents:` key, holding the same four files for that key's stack, each optional, written by `/compile-commitments <key>`.

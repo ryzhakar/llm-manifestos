@@ -79,6 +79,7 @@ MARKETPLACE_SEPARATOR = "@"
 STACKS_WITH_OVERLAP = DigestMode(stacks=True, overlap=True)
 NO_DIGESTS = "none"
 ONE_LINE = "one line"
+SUBAGENTS_ALONE = "none; this config binds subagents alone, and no session starts from it"
 MAIN_PAIRS = (FULL_FILES, MINIFIED_FILES)
 
 IndexReading = dict[str, dict[str, str]] | UnharnessError
@@ -170,7 +171,8 @@ def doctor(
         *layout,
         Finding(Status.OK, "config", str(config_path.resolve())),
         *[finding for finding, _ in outcomes],
-        _stack_finding(_elements_problem(outcomes, EMPTY_STACK_MESSAGE), len(outcomes), loaded=loads_you),
+        Finding(Status.OK, "stack you", SUBAGENTS_ALONE) if config.subagents and not outcomes
+        else _stack_finding(_elements_problem(outcomes, EMPTY_STACK_MESSAGE), len(outcomes), loaded=loads_you),
         *skills,
         *on_stack,
         *_agent_match_findings(modes.agent, match, list(config.subagents)),

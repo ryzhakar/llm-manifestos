@@ -1058,6 +1058,15 @@ def test_an_empty_stack_fails_the_you_stack_line_as_prompt_would(project, capsys
     assert status == 1
 
 
+def test_a_config_that_binds_subagents_alone_passes_without_a_you_stack(project, capsys):
+    write(project, "subagents:\n  implementer:\n    - name: dry\n")
+
+    status, lines = doctor(capsys, "--config", str(project))
+
+    assert finding(lines, "stack you") == "OK stack you: none; this config binds subagents alone, and no session starts from it"
+    assert status == 0
+
+
 def test_an_element_that_does_not_resolve_fails_the_you_stack_line_with_its_message(host, project, capsys):
     write(project, CONFIG + "  - name: kiss\n")
 
