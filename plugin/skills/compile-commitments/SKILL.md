@@ -78,7 +78,7 @@ Write each rule that you let go into the member's records, with its situation, t
 </ask-the-texts-alone>
 
 <write-the-pair>
-Open each file with the `<stack>` block copied verbatim from the temporary file; never alter, drop, or reorder a line of it.
+Run `unharness stamp` with the paths of both files once their bodies are written, which sets the `<stack>` block in front of each; never type or copy that block by hand.
 
 Open the interplay, in a pair compiled whole and in a mended one, with the sentence that a person's word to stop comes before everything in it; never leave that sentence to a rule further down.
 
@@ -112,7 +112,7 @@ Take out what a dropped element, or a demand that an element has dropped, had br
 
 Mend the purpose of an element in the config where a change has made it false, since the `<stack>` block and the prompt carry it; never leave a word there that the pair no longer uses.
 
-Copy the new `<stack>` block into each file last, and at once where the difference moved no demand; never copy it over a change that you have not read.
+Run `unharness stamp` with the paths of both files last, which puts the new `<stack>` block into each, and at once where the difference moved no demand; never stamp over a change that you have not read.
 </mend-the-pair>
 
 <try-the-files>
