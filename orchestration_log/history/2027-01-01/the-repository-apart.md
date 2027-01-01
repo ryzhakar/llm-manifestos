@@ -21,11 +21,11 @@ A draft by manifestos--steward, 2027-01-01T14:13+02:00, after ryzhakar's word of
 
 - **The plugin's address,** `manifesto@llm-manifestos`, stands in the settings of everybody who uses it. One day for all, with the two commands in one letter.
 - **The sources of quotations.** My interplay quotes ryzhakar out of `orchestration_log/`; whoever else does the same has the same work. `unharness doctor` finds each that no longer stands.
-- **A member's start text outside any project works already.** Tried on 2027-01-01 in a copy: `unharness prompt --config <store>/.manifestos/config.yaml`, called from the project, gives the same text to the byte, and the project's config with `subagents:` alone goes on binding subagents. The store is `${MEMENTO_STORE:-${XDG_DATA_HOME:-$HOME/.local/share}/memento/stores/<member id>}`, by memento--steward. Left to do: `doctor` must not fail a project without `you:`; compile-commitments must take a config outside the working folder; `open-window` of newcomers--place-maker must take an absolute folder in `TEXTS`.
+- **A member's start text outside any project works already.** Tried on 2027-01-01 in a copy: `unharness prompt --config <store>/.manifestos/config.yaml`, called from the project, gives the same text to the byte, and the project's config with `subagents:` alone goes on binding subagents. The store is `${MEMENTO_STORE:-${XDG_DATA_HOME:-$HOME/.local/share}/memento/stores/<member id>}`, by memento--steward. `doctor` passes a project without `you:` since 4.15.1, and compile-commitments finds the right config as it is, in 20 of 20 answers. Left to do: `open-window` of newcomers--place-maker must take an absolute folder in `TEXTS`.
 - **PyPI lets one repository publish `unharness`.** Whoever owns the account there has to name the new one before the first release from it.
 - **The rules at GitHub** that forbid rewriting `main` and moving tags (394) come off for the hour of the rewrite.
 - **The history** then loses what ryzhakar's details are in it (242), in the same rewrite and for the same price.
 
 ## The order
 
-1. memento's new form, held for some days. 2. The three small things above. 3. My records move, as the first trial of it, in a copy. 4. The command, then the texts, then the plugin. 5. The history, last, once nothing in it is needed any more; before it a bundle of everything, kept in private.
+1. memento's new form, held for some days. 2. `open-window`. 3. My records move, as the first trial of it, in a copy. 4. The command, then the texts, then the plugin. 5. The history, last, once nothing in it is needed any more; before it a bundle of everything, kept in private.
